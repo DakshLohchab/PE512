@@ -1,0 +1,16 @@
+...................................
+----------------------------------------------------------------------
+Ran 35 tests in 3.599s
+
+OK
+Service controls complete
+nominal 601020 540 [115, 115] 626 17 []
+worst 600750 570 [115, 115] 625 17 []
+vary 600655 570 [115, 115] 625 17 []
+stretch 601020 540 [115, 115] 626 16 []
+nack 601020 540 [115, 115] 626 1 [(12163, 'fault', 3, 65)]
+timeout 601020 540 [115, 115] 626 0 [(7063, 'timeout', 3, 14)]
+reverse 601020 540 [115, 115] 626 17 []
+nops 600750 570 [115, 115] 625 17 []
+Loopback {'words': 4096, 'rising': 65536, 'falling': 65536, 'half_ticks': 15, 'word_ticks': 480, 'frames': 7334, 'seed': 4096, 'seconds': 19.704, 'trailing_polls_cycles': 28740}
+PASS artifacts/summary.json 67.574 s

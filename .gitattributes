@@ -1,0 +1,3 @@
+evidence/*.md -text
+*.bin binary
+*.zip binary
