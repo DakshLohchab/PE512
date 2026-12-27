@@ -19,7 +19,7 @@ CFG = {
     base(0): 0x1047,
     base(1): 0x1047,
     base(1) + 1: 0,
-    base(1) + 2: 320,
+    base(1) + 2: 0,  # Normal UART listening permits an arbitrarily long idle.
     base(2): 256,
     base(3): 10 << 8,
     base(3) + 1: 10,
@@ -239,6 +239,7 @@ def score(bus, s, w, tx, rx, a, variant, start, ms, phase):
     compare(
         "I2C events", actual, expected_events if bad else expected_events[: len(actual)]
     )
+    assert len(ic.sr_setup) == actual.count("Sr")
     if bad:
         assert w.bus.oe == 0
         if variant == "timeout":
@@ -248,6 +249,7 @@ def score(bus, s, w, tx, rx, a, variant, start, ms, phase):
     else:
         assert actual.count("P") >= ms and a.count(3, "RX") >= ms * 2
         assert ic.free and ic.setup and ic.period
+        assert ic.sr_setup
         # Address/data octets are pulled before transmission. Controller RX is
         # pushed just before the ACK. Only one byte can straddle the cutoff.
         writes = sum(i % 9 in (1, 2, 3, 5) for i in range(len(actual)))
@@ -294,10 +296,12 @@ def score(bus, s, w, tx, rx, a, variant, start, ms, phase):
         "spi_wire_bps": QHZ // (spi.edges[2][0] - spi.edges[0][0]),
         "spi_edges": len(spi.edges),
         "spi_partial_bits": spi.partial,
+        "i2c_sr_count": actual.count("Sr"),
+        "i2c_sr_setup_q": ic.sr_setup,
         "i2c_stops": actual.count("P"),
         "i2c_min_q": {
             k: min(v) if v else None
-            for k in ("low", "high", "free", "setup", "period")
+            for k in ("low", "high", "free", "setup", "period", "sr_setup")
             for v in [getattr(ic, k)]
         },
         "i2c_period_max_q": max(ic.period, default=0),

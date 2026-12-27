@@ -4,7 +4,7 @@ from unittest import TestCase
 
 from pe512.asm import assemble
 from pe512.chip import Chip
-from pe512.devices import I2CTarget, World
+from pe512.devices import I2CMonitor, I2CTarget, World
 from pe512.host import Bus, Scheduler, StreamError
 from pe512.proof import service
 from pe512.spec import frame
@@ -94,11 +94,74 @@ class Regression(TestCase):
             lambda q: World(i2c=I2CTarget([0xAA, 0xBB], stretch=161), rise=5),
             [0xA000, 0x5A00, 0x3300, 0xA100],
         )
-        b.advance(b.q + 71600)
+        b.advance(b.q + 76000)
         b.world.i2c.verify()
         self.assertEqual(len(b.world.bus.target.stretches), 6)
         self.assertIn("P", [event for _, event in b.world.i2c.events])
-        self.assertEqual(min(b.world.i2c.period), 1200)
+        self.assertGreaterEqual(min(b.world.i2c.period), 1200)
+        self.assertEqual(len(b.world.i2c.sr_setup), 1)
+        self.assertGreaterEqual(b.world.i2c.sr_setup[0], 564)
+
+    def test_repeated_start_setup_threshold(self):
+        # S, SCL low, SDA released, resolved SCL rise, Sr. No other limit fails.
+        for setup in (563, 564):
+            with self.subTest(setup=setup):
+                monitor = I2CMonitor()
+                for q, line in [
+                    (0, 2),
+                    (600, 0),
+                    (700, 1),
+                    (1200, 3),
+                    (1200 + setup, 2),
+                ]:
+                    monitor.sample(q, line)
+                self.assertEqual(monitor.sr_setup, [setup])
+                if setup == 563:
+                    with self.assertRaisesRegex(AssertionError, "repeated START setup"):
+                        monitor.verify()
+                else:
+                    monitor.verify()
+
+    def test_stretch_on_each_clock_and_repeated_start_setup(self):
+        # One quantum is 1/120 us. Sweep the target release phase on all bit positions.
+        for rise in (0, 5, 34, 60, 120):
+            for clock in range(1, 10):
+                with self.subTest(rise=rise, clock=clock):
+                    b = device(
+                        3,
+                        "i2c",
+                        lambda q, rise=rise, clock=clock: World(
+                            i2c=I2CTarget([0xAA, 0xBB], stretch=161, stretch_on=clock),
+                            rise=rise,
+                        ),
+                        [0xA000, 0x5A00, 0x3300, 0xA100],
+                    )
+                    b.advance(b.q + 90000)
+                    m = b.world.i2c
+                    self.assertTrue(b.world.bus.target.stretches)
+                    self.assertEqual(len(m.sr_setup), 1)
+                    self.assertEqual(
+                        [v for _, v in m.events[:9]],
+                        [
+                            "S",
+                            "A0 ACK",
+                            "5A ACK",
+                            "33 ACK",
+                            "Sr",
+                            "A1 ACK",
+                            "AA ACK",
+                            "BB NACK",
+                            "P",
+                        ],
+                    )
+                    self.assertEqual(
+                        len(m.sr_setup), sum(v == "Sr" for _, v in m.events)
+                    )
+                    self.assertTrue(m.low and m.high and m.setup and m.free)
+                    self.assertEqual(m.bytes[-2:], [(0xAA, 0), (0xBB, 1)])
+                    self.assertGreaterEqual(min(m.period), 1200)
+                    self.assertGreaterEqual(min(m.sr_setup), 564)
+                    m.verify()
 
     def test_explicit_epoch(self):
         src = [list(range(10)) for i in range(4)]

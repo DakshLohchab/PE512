@@ -223,6 +223,7 @@ class I2CMonitor:
         self.setup = []
         self.free = []
         self.period = []
+        self.sr_setup = []
         self.active = False
         self.prev = 3
         self.fall = self.rise = self.sda = self.stop = None
@@ -246,6 +247,9 @@ class I2CMonitor:
                     self.active = False
                     self.stop = q
                 else:
+                    if self.active:
+                        assert self.rise is not None
+                        self.sr_setup.append(q - self.rise)
                     self.events.append((q, "Sr" if self.active else "S"))
                     if not self.active and self.stop is not None:
                         self.free.append(q - self.stop)
@@ -280,6 +284,7 @@ class I2CMonitor:
             ("setup", self.setup, 30),
             ("free", self.free, 564),
             ("period", self.period, 1200),
+            ("repeated START setup", self.sr_setup, 564),
         ]:
             if a:
                 assert min(a) >= limit, (name, min(a), limit)

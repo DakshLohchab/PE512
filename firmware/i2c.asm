@@ -9,7 +9,7 @@ write: PIN SCL LOW
        SETX 7
 wbit:  OUT SDA LEFT [13]
        PIN SCL RELEASE
-       WAIT SCL 1 [12]
+       WAIT SCL 1 [13]
        PIN SCL LOW
        DJX wbit
        PIN SDA RELEASE [13]
@@ -20,14 +20,14 @@ wbit:  OUT SDA LEFT [13]
        PIN SCL LOW [1]
        PIN SDA RELEASE [13]
        PIN SCL RELEASE
-       WAIT SCL 1 [12]
+       WAIT SCL 1 [15]
        PIN SDA LOW [13] ; repeated START
        PIN SCL LOW
        PULL
        SETX 7
 addr:  OUT SDA LEFT [13]
        PIN SCL RELEASE
-       WAIT SCL 1 [12]
+       WAIT SCL 1 [13]
        PIN SCL LOW
        DJX addr
        PIN SDA RELEASE [13]
@@ -41,7 +41,7 @@ read:  SETX 7
 rbit:  NOP [13]
        PIN SCL RELEASE
        WAIT SCL 1 [5]
-       IN SDA LEFT [6]
+       IN SDA LEFT [7]
        PIN SCL LOW
        DJX rbit
        PUSH
