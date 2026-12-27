@@ -16,6 +16,7 @@ Setup creates a local .venv for the pinned Verilator wheel and cocotb. It uses I
 | `make sim` | Icarus SystemVerilog 2012 compilation and self-checking SV testbench |
 | `make verify` | cocotb via Icarus VPI, including the Python reference import |
 | `make check` | All three HDL checks and the quick Python tests |
+| `make check-fifo` | [Phase 2.1](phase-2-1.md) FIFO and TX0/RX2 fixture lint, native simulation, vector generation, replay and stress |
 | `make full` | Full Python model suite including integrated pin simulation |
 
 The smoke fixture in verification/smoke exercises an enabled register. The SV test checks synchronous reset, capture and hold. The Python test runs 256 rising edges with seed 512, using the model's reset output as initial stimulus. This checks simulator integration only. No PE-512 design equivalence, synthesis or timing result is implied. Icarus supports a subset of SystemVerilog. Use immediate assertions or Python checks for portable simulation. Full SVA and UVM support is outside this setup.

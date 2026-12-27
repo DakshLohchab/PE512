@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1798389256" />
+    <testcase name="register_scoreboard" classname="check_register" file="/workspace/PE512/verification/smoke/check_register.py" lineno="12" time="0.030414581298828125" sim_time_ns="2560.0" ratio_time="84170.1542706635" />
+  </testsuite>
+</testsuites>

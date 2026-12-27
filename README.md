@@ -6,7 +6,7 @@ A cycle-stepped Python model of a four-lane programmable protocol emulator. The 
 
 ## SystemVerilog workspace
 
-Run `make setup` once and `make check` for Verilator lint, Icarus simulation, cocotb verification and the Python quick suite. [Development instructions](docs/systemverilog.md) cover dependencies, custom modules and waveforms. Production sources belong in [rtl/](rtl/). The included register is a simulator fixture only.
+Run `make setup` once and `make check` for Verilator lint, Icarus simulation, cocotb verification and the Python quick suite. [Development instructions](docs/systemverilog.md) cover dependencies, custom modules and waveforms. Production sources belong in [rtl/](rtl/). The default register test is a simulator fixture. Run `make check-fifo` to verify the [Phase 2.1 FIFO and XFER fixture](docs/phase-2-1.md).
 
 ## Timing review
 

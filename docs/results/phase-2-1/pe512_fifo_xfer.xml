@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1798389270" />
+    <testcase name="fifo_xfer" classname="verification.check_fifo_xfer" file="/workspace/PE512/verification/check_fifo_xfer.py" lineno="321" time="5.791962623596191" sim_time_ns="217666.293" ratio_time="37580.74890076767" />
+  </testsuite>
+</testsuites>

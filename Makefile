@@ -11,7 +11,7 @@ VERILATOR ?= verilator-cli
 
 .PHONY: help setup doctor lint sim verify check quick full
 help:
-	@echo 'make setup | doctor | lint | sim | verify | check | quick | full'
+	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | quick | full'
 	@echo 'See docs/systemverilog.md for custom DUTs and waveform locations.'
 
 setup:
@@ -47,3 +47,32 @@ quick:
 
 full:
 	python -m pe512 full --out artifacts
+
+FIFO_TOP := pe512_fifo_xfer
+FIFO_SOURCES := rtl/pe512_fifo.sv verification/pe512_fifo_xfer.sv
+FIFO_ARGS := TOP=$(FIFO_TOP) SOURCES="$(FIFO_SOURCES)"
+FIFO_BUILD := build/$(FIFO_TOP)
+
+.PHONY: fifo-vectors check-fifo
+fifo-vectors:
+	python verification/vectors/prepare.py
+
+ifeq ($(TEST_MODULE),verification.check_fifo_xfer)
+verify: fifo-vectors
+endif
+
+check-fifo:
+	$(MAKE) lint TOP=pe512_fifo SOURCES="rtl/pe512_fifo.sv"
+	$(MAKE) lint $(FIFO_ARGS)
+	mkdir -p $(FIFO_BUILD)
+	rm -f $(FIFO_BUILD)/fifo_xfer.vcd $(FIFO_BUILD)/results.xml $(FIFO_BUILD)/cocotb/$(FIFO_TOP).fst
+	$(MAKE) sim $(FIFO_ARGS) TB_TOP=tb_pe512_fifo_xfer TB=verification/tb_pe512_fifo_xfer.sv > $(FIFO_BUILD)/native.log 2>&1 || { cat $(FIFO_BUILD)/native.log; exit 1; }
+	cat $(FIFO_BUILD)/native.log
+	grep -q '^PASS: native FIFO XFER cycles=14' $(FIFO_BUILD)/native.log
+	$(MAKE) verify $(FIFO_ARGS) TEST_MODULE=verification.check_fifo_xfer > $(FIFO_BUILD)/verify.log 2>&1 || { cat $(FIFO_BUILD)/verify.log; exit 1; }
+	cat $(FIFO_BUILD)/verify.log
+	grep -q 'PASS: FIFO XFER cases=400 directed=pass stress=10000 seed=512' $(FIFO_BUILD)/verify.log
+	grep -Eq 'TESTS=1 +PASS=1 +FAIL=0 +SKIP=0' $(FIFO_BUILD)/verify.log
+	test -s $(FIFO_BUILD)/fifo_xfer.vcd && test -s $(FIFO_BUILD)/cocotb/$(FIFO_TOP).fst
+	python -c 'import xml.etree.ElementTree as ET; case, = ET.parse("$(FIFO_BUILD)/results.xml").iter("testcase"); assert case.get("name") == "fifo_xfer" and len(case) == 0'
+	@echo "PASS: Phase 2.1 FIFO checks"
