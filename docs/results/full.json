@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-26T18:30:03.629711+00:00",
+  "utc": "2026-12-27T09:04:37.095157+00:00",
   "python": "3.12.14",
   "system": "Linux",
   "command": "python -m pe512 full --out artifacts",
@@ -8,7 +8,7 @@
   "results": {
     "nominal": {
       "variant": "normal",
-      "seconds": 4.803,
+      "seconds": 5.785,
       "cycles": 601020,
       "run_cycle": 2046155,
       "phase_q": 17,
@@ -78,16 +78,16 @@
           "misses": 0
         },
         "3.TX.attempt": {
-          "count": 70,
-          "min": 5460,
-          "last": 600103,
+          "count": 68,
+          "min": 5620,
+          "last": 593823,
           "first": 663,
           "misses": 0
         },
         "3.TX.commit": {
-          "count": 70,
-          "min": 5460,
-          "last": 600103,
+          "count": 68,
+          "min": 5620,
+          "last": 593823,
           "first": 663,
           "misses": 0
         },
@@ -120,17 +120,17 @@
           "misses": 0
         },
         "3.RX.attempt": {
-          "count": 34,
-          "min": 5480,
-          "last": 592743,
-          "first": 28223,
+          "count": 32,
+          "min": 5640,
+          "last": 574123,
+          "first": 29083,
           "misses": 0
         },
         "3.RX.commit": {
-          "count": 34,
-          "min": 5480,
-          "last": 592743,
-          "first": 28223,
+          "count": 32,
+          "min": 5640,
+          "last": 574123,
+          "first": 29083,
           "misses": 0
         }
       },
@@ -180,19 +180,20 @@
           "pc": 7
         },
         {
-          "accepted": 73,
-          "pulled": 70,
-          "pushed": 34,
-          "returned": 34,
+          "accepted": 72,
+          "pulled": 68,
+          "pushed": 32,
+          "returned": 32,
           "tx": [
+            40960,
+            50944,
             25856,
-            41216,
-            40960
+            41216
           ],
           "rx": [],
-          "osr": 7168,
+          "osr": 0,
           "isr": 0,
-          "pc": 8
+          "pc": 40
         }
       ],
       "pending_reports": 0,
@@ -202,7 +203,7 @@
         "SPI_TX": 999900.17,
         "SPI_RX": 999900.17,
         "I2C_write": 27153.84,
-        "I2C_read": 27153.84
+        "I2C_read": 25556.55
       },
       "uart_baud": 115190.8328,
       "uart_bytes": [
@@ -214,32 +215,50 @@
       "spi_wire_bps": 1000000,
       "spi_edges": 20033,
       "spi_partial_bits": 1,
-      "i2c_stops": 17,
+      "i2c_sr_count": 17,
+      "i2c_sr_setup_q": [
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675
+      ],
+      "i2c_stops": 16,
       "i2c_min_q": {
         "low": 645,
-        "high": 555,
+        "high": 595,
         "free": 715,
         "setup": 525,
-        "period": 1200
+        "period": 1240,
+        "sr_setup": 675
       },
       "i2c_period_max_q": 1320,
       "i2c_stretches": 0,
       "i2c_partial": [
-        1
+        0,
+        0,
+        0
       ],
-      "abort_edges": [
-        [
-          5,
-          3
-        ]
-      ],
-      "i2c_period_mean_q": 1212.6,
-      "core_trace_sha256": "995889fe8647a7e65075eeedd249652b624113956f70cf08560311591105ff2c",
+      "abort_edges": [],
+      "i2c_period_mean_q": 1248.115,
+      "core_trace_sha256": "2f8581216002e58da003001f9f5b33c6db57b5fd059f8f02acf82627e12948ae",
       "host_nops": 0
     },
     "worst": {
       "variant": "normal",
-      "seconds": 4.421,
+      "seconds": 4.868,
       "cycles": 600750,
       "run_cycle": 2046155,
       "phase_q": 0,
@@ -309,16 +328,16 @@
           "misses": 0
         },
         "3.TX.attempt": {
-          "count": 70,
-          "min": 5460,
-          "last": 600103,
+          "count": 68,
+          "min": 5620,
+          "last": 593823,
           "first": 663,
           "misses": 0
         },
         "3.TX.commit": {
-          "count": 70,
-          "min": 5460,
-          "last": 600103,
+          "count": 68,
+          "min": 5620,
+          "last": 593823,
           "first": 663,
           "misses": 0
         },
@@ -351,17 +370,17 @@
           "misses": 0
         },
         "3.RX.attempt": {
-          "count": 34,
-          "min": 5480,
-          "last": 592743,
-          "first": 28223,
+          "count": 32,
+          "min": 5640,
+          "last": 574123,
+          "first": 29083,
           "misses": 0
         },
         "3.RX.commit": {
-          "count": 34,
-          "min": 5480,
-          "last": 592743,
-          "first": 28223,
+          "count": 32,
+          "min": 5640,
+          "last": 574123,
+          "first": 29083,
           "misses": 0
         }
       },
@@ -410,17 +429,19 @@
         },
         {
           "accepted": 72,
-          "pulled": 70,
-          "pushed": 34,
-          "returned": 34,
+          "pulled": 68,
+          "pushed": 32,
+          "returned": 32,
           "tx": [
+            40960,
+            50944,
             25856,
             41216
           ],
           "rx": [],
-          "osr": 7168,
+          "osr": 0,
           "isr": 0,
-          "pc": 8
+          "pc": 39
         }
       ],
       "pending_reports": 0,
@@ -430,7 +451,7 @@
         "SPI_TX": 998751.56,
         "SPI_RX": 998751.56,
         "I2C_write": 27166.04,
-        "I2C_read": 27166.04
+        "I2C_read": 25568.04
       },
       "uart_baud": 115190.8328,
       "uart_bytes": [
@@ -442,32 +463,54 @@
       "spi_wire_bps": 1000000,
       "spi_edges": 20024,
       "spi_partial_bits": 12,
-      "i2c_stops": 17,
+      "i2c_sr_count": 17,
+      "i2c_sr_setup_q": [
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675
+      ],
+      "i2c_stops": 16,
       "i2c_min_q": {
         "low": 645,
-        "high": 555,
+        "high": 595,
         "free": 715,
         "setup": 525,
-        "period": 1200
+        "period": 1240,
+        "sr_setup": 675
       },
       "i2c_period_max_q": 1320,
       "i2c_stretches": 0,
       "i2c_partial": [
-        1
+        0,
+        0
       ],
       "abort_edges": [
         [
           5,
-          3
+          2
         ]
       ],
-      "i2c_period_mean_q": 1212.6,
-      "core_trace_sha256": "74a1f2e154674f585d62200e8b4003a7ce013cc832b5d165875928a40e987d0d",
+      "i2c_period_mean_q": 1248.124,
+      "core_trace_sha256": "792a467dd5c520b98d7fddd20e7fee4f723b9d1e602ccbab50247d204850fbea",
       "host_nops": 0
     },
     "vary": {
       "variant": "normal",
-      "seconds": 4.201,
+      "seconds": 4.753,
       "cycles": 600655,
       "run_cycle": 2046155,
       "phase_q": 1,
@@ -537,16 +580,16 @@
           "misses": 0
         },
         "3.TX.attempt": {
-          "count": 70,
-          "min": 5460,
-          "last": 600103,
+          "count": 68,
+          "min": 5620,
+          "last": 593823,
           "first": 663,
           "misses": 0
         },
         "3.TX.commit": {
-          "count": 70,
-          "min": 5460,
-          "last": 600103,
+          "count": 68,
+          "min": 5620,
+          "last": 593823,
           "first": 663,
           "misses": 0
         },
@@ -579,17 +622,17 @@
           "misses": 0
         },
         "3.RX.attempt": {
-          "count": 34,
-          "min": 5480,
-          "last": 592743,
-          "first": 28223,
+          "count": 32,
+          "min": 5640,
+          "last": 574123,
+          "first": 29083,
           "misses": 0
         },
         "3.RX.commit": {
-          "count": 34,
-          "min": 5480,
-          "last": 592743,
-          "first": 28223,
+          "count": 32,
+          "min": 5640,
+          "last": 574123,
+          "first": 29083,
           "misses": 0
         }
       },
@@ -638,19 +681,20 @@
           "pc": 7
         },
         {
-          "accepted": 73,
-          "pulled": 70,
-          "pushed": 34,
-          "returned": 34,
+          "accepted": 72,
+          "pulled": 68,
+          "pushed": 32,
+          "returned": 32,
           "tx": [
+            40960,
+            50944,
             25856,
-            41216,
-            40960
+            41216
           ],
           "rx": [],
-          "osr": 36352,
+          "osr": 0,
           "isr": 0,
-          "pc": 10
+          "pc": 42
         }
       ],
       "pending_reports": 0,
@@ -660,7 +704,7 @@
         "SPI_TX": 998909.52,
         "SPI_RX": 998909.52,
         "I2C_write": 27170.34,
-        "I2C_read": 27170.34
+        "I2C_read": 25572.08
       },
       "uart_baud": 115190.8328,
       "uart_bytes": [
@@ -672,27 +716,49 @@
       "spi_wire_bps": 1000000,
       "spi_edges": 20021,
       "spi_partial_bits": 11,
-      "i2c_stops": 17,
+      "i2c_sr_count": 17,
+      "i2c_sr_setup_q": [
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675
+      ],
+      "i2c_stops": 16,
       "i2c_min_q": {
         "low": 645,
-        "high": 555,
+        "high": 595,
         "free": 715,
         "setup": 525,
-        "period": 1200
+        "period": 1240,
+        "sr_setup": 675
       },
       "i2c_period_max_q": 1320,
       "i2c_stretches": 0,
       "i2c_partial": [
-        1
+        0,
+        0
       ],
       "abort_edges": [],
-      "i2c_period_mean_q": 1212.6,
-      "core_trace_sha256": "047905099c54799e6b2fa31144b4038fe56b231c30b7c1a9c4fd29edc21307ce",
+      "i2c_period_mean_q": 1248.124,
+      "core_trace_sha256": "b8eafb59882b26b75b18ea1a71b5a5cba68f089c80a4ebbfcad0be9673d4ff93",
       "host_nops": 0
     },
     "stretch": {
       "variant": "stretch",
-      "seconds": 4.286,
+      "seconds": 4.888,
       "cycles": 601020,
       "run_cycle": 2046155,
       "phase_q": 17,
@@ -762,16 +828,16 @@
           "misses": 0
         },
         "3.TX.attempt": {
-          "count": 68,
-          "min": 5540,
-          "last": 584883,
+          "count": 67,
+          "min": 5700,
+          "last": 595103,
           "first": 663,
           "misses": 0
         },
         "3.TX.commit": {
-          "count": 68,
-          "min": 5540,
-          "last": 584883,
+          "count": 67,
+          "min": 5700,
+          "last": 595103,
           "first": 663,
           "misses": 0
         },
@@ -804,17 +870,17 @@
           "misses": 0
         },
         "3.RX.attempt": {
-          "count": 34,
-          "min": 5560,
-          "last": 600823,
-          "first": 28543,
+          "count": 32,
+          "min": 5720,
+          "last": 581723,
+          "first": 29403,
           "misses": 0
         },
         "3.RX.commit": {
-          "count": 34,
-          "min": 5560,
-          "last": 600823,
-          "first": 28543,
+          "count": 32,
+          "min": 5720,
+          "last": 581723,
+          "first": 29403,
           "misses": 0
         }
       },
@@ -864,22 +930,20 @@
           "pc": 7
         },
         {
-          "accepted": 72,
-          "pulled": 68,
-          "pushed": 34,
-          "returned": 33,
+          "accepted": 71,
+          "pulled": 67,
+          "pushed": 32,
+          "returned": 32,
           "tx": [
+            41216,
             40960,
             50944,
-            25856,
-            41216
+            25856
           ],
-          "rx": [
-            27
-          ],
+          "rx": [],
           "osr": 0,
           "isr": 0,
-          "pc": 47
+          "pc": 19
         }
       ],
       "pending_reports": 0,
@@ -889,7 +953,7 @@
         "SPI_TX": 999900.17,
         "SPI_RX": 999900.17,
         "I2C_write": 27153.84,
-        "I2C_read": 27153.84
+        "I2C_read": 25556.55
       },
       "uart_baud": 115190.8328,
       "uart_bytes": [
@@ -901,34 +965,45 @@
       "spi_wire_bps": 1000000,
       "spi_edges": 20033,
       "spi_partial_bits": 1,
+      "i2c_sr_count": 16,
+      "i2c_sr_setup_q": [
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675
+      ],
       "i2c_stops": 16,
       "i2c_min_q": {
         "low": 645,
-        "high": 555,
+        "high": 594,
         "free": 715,
         "setup": 560,
-        "period": 1200
+        "period": 1239,
+        "sr_setup": 675
       },
-      "i2c_period_max_q": 1401,
-      "i2c_stretches": 102,
-      "i2c_partial": [
-        0,
-        0,
-        0,
-        1,
-        1,
-        0,
-        1,
-        1
-      ],
+      "i2c_period_max_q": 1441,
+      "i2c_stretches": 99,
+      "i2c_partial": [],
       "abort_edges": [
         [
-          166,
+          5,
           3
         ]
       ],
-      "i2c_period_mean_q": 1230.175,
-      "core_trace_sha256": "5a4809f14b57e36537c824175e777dbed3342df5b51801acce4480a6781daa4b",
+      "i2c_period_mean_q": 1265.889,
+      "core_trace_sha256": "188780388b0fff426f2638cf3e20ebe6ffe43c77c14f572bb14af715f6ae3db2",
       "isolation": {
         "changes_compared": 26223,
         "differences": 0,
@@ -938,7 +1013,7 @@
     },
     "nack": {
       "variant": "nack",
-      "seconds": 4.38,
+      "seconds": 4.784,
       "cycles": 601020,
       "run_cycle": 2046155,
       "phase_q": 17,
@@ -1009,15 +1084,15 @@
         },
         "3.TX.attempt": {
           "count": 2,
-          "min": 5460,
-          "last": 6123,
+          "min": 5620,
+          "last": 6283,
           "first": 663,
           "misses": 0
         },
         "3.TX.commit": {
           "count": 2,
-          "min": 5460,
-          "last": 6123,
+          "min": 5620,
+          "last": 6283,
           "first": 663,
           "misses": 0
         },
@@ -1052,13 +1127,13 @@
       },
       "errors": [
         [
-          12163,
+          12483,
           512
         ]
       ],
       "faults": [
         [
-          12163,
+          12483,
           "fault",
           3,
           65
@@ -1143,20 +1218,23 @@
       "spi_wire_bps": 1000000,
       "spi_edges": 20033,
       "spi_partial_bits": 1,
+      "i2c_sr_count": 0,
+      "i2c_sr_setup_q": [],
       "i2c_stops": 1,
       "i2c_min_q": {
         "low": 645,
-        "high": 555,
+        "high": 595,
         "free": null,
         "setup": 560,
-        "period": 1200
+        "period": 1240,
+        "sr_setup": null
       },
       "i2c_period_max_q": 1320,
       "i2c_stretches": 0,
       "i2c_partial": [],
       "abort_edges": [],
-      "i2c_period_mean_q": 1208.889,
-      "core_trace_sha256": "d6c283784c75eb48d0ef1eb1cb5a897c4aa4b53b73cca23865e54b080fe31d20",
+      "i2c_period_mean_q": 1244.444,
+      "core_trace_sha256": "44c97f07ab283ac8eb7a440c03a1d336510078d84b34bbaa72feb2af460c9d91",
       "isolation": {
         "changes_compared": 26223,
         "differences": 0,
@@ -1166,7 +1244,7 @@
     },
     "timeout": {
       "variant": "timeout",
-      "seconds": 6.7,
+      "seconds": 6.125,
       "cycles": 601020,
       "run_cycle": 2046155,
       "phase_q": 17,
@@ -1280,13 +1358,13 @@
       },
       "errors": [
         [
-          7063,
+          7223,
           8704
         ]
       ],
       "faults": [
         [
-          7063,
+          7223,
           "timeout",
           3,
           14
@@ -1371,15 +1449,18 @@
       "spi_wire_bps": 1000000,
       "spi_edges": 20033,
       "spi_partial_bits": 1,
+      "i2c_sr_count": 0,
+      "i2c_sr_setup_q": [],
       "i2c_stops": 0,
       "i2c_min_q": {
         "low": 645,
-        "high": 555,
+        "high": 595,
         "free": null,
         "setup": 560,
-        "period": 1200
+        "period": 1240,
+        "sr_setup": null
       },
-      "i2c_period_max_q": 1200,
+      "i2c_period_max_q": 1240,
       "i2c_stretches": 1,
       "i2c_partial": [
         1,
@@ -1392,8 +1473,8 @@
         0
       ],
       "abort_edges": [],
-      "i2c_period_mean_q": 1200.0,
-      "core_trace_sha256": "c2c0da6cfd704c1e7de18f1efa8ca639c0a3d71473ff3e59db7d9046a774eb30",
+      "i2c_period_mean_q": 1240.0,
+      "core_trace_sha256": "62ad2ce63b18dec41d109461d62661c2d76d883f22fcd3e4a7641653d5d17a0f",
       "isolation": {
         "changes_compared": 26223,
         "differences": 0,
@@ -1403,7 +1484,7 @@
     },
     "reverse": {
       "variant": "normal",
-      "seconds": 4.701,
+      "seconds": 5.008,
       "cycles": 601020,
       "run_cycle": 2046155,
       "phase_q": 17,
@@ -1473,16 +1554,16 @@
           "misses": 0
         },
         "3.TX.attempt": {
-          "count": 70,
-          "min": 5460,
-          "last": 600103,
+          "count": 68,
+          "min": 5620,
+          "last": 593823,
           "first": 663,
           "misses": 0
         },
         "3.TX.commit": {
-          "count": 70,
-          "min": 5460,
-          "last": 600103,
+          "count": 68,
+          "min": 5620,
+          "last": 593823,
           "first": 663,
           "misses": 0
         },
@@ -1515,17 +1596,17 @@
           "misses": 0
         },
         "3.RX.attempt": {
-          "count": 34,
-          "min": 5480,
-          "last": 592743,
-          "first": 28223,
+          "count": 32,
+          "min": 5640,
+          "last": 574123,
+          "first": 29083,
           "misses": 0
         },
         "3.RX.commit": {
-          "count": 34,
-          "min": 5480,
-          "last": 592743,
-          "first": 28223,
+          "count": 32,
+          "min": 5640,
+          "last": 574123,
+          "first": 29083,
           "misses": 0
         }
       },
@@ -1575,19 +1656,20 @@
           "pc": 7
         },
         {
-          "accepted": 73,
-          "pulled": 70,
-          "pushed": 34,
-          "returned": 34,
+          "accepted": 72,
+          "pulled": 68,
+          "pushed": 32,
+          "returned": 32,
           "tx": [
+            40960,
+            50944,
             25856,
-            41216,
-            40960
+            41216
           ],
           "rx": [],
-          "osr": 7168,
+          "osr": 0,
           "isr": 0,
-          "pc": 8
+          "pc": 40
         }
       ],
       "pending_reports": 0,
@@ -1597,7 +1679,7 @@
         "SPI_TX": 999900.17,
         "SPI_RX": 999900.17,
         "I2C_write": 27153.84,
-        "I2C_read": 27153.84
+        "I2C_read": 25556.55
       },
       "uart_baud": 115190.8328,
       "uart_bytes": [
@@ -1609,27 +1691,45 @@
       "spi_wire_bps": 1000000,
       "spi_edges": 20033,
       "spi_partial_bits": 1,
-      "i2c_stops": 17,
+      "i2c_sr_count": 17,
+      "i2c_sr_setup_q": [
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675
+      ],
+      "i2c_stops": 16,
       "i2c_min_q": {
         "low": 645,
-        "high": 555,
+        "high": 595,
         "free": 715,
         "setup": 525,
-        "period": 1200
+        "period": 1240,
+        "sr_setup": 675
       },
       "i2c_period_max_q": 1320,
       "i2c_stretches": 0,
       "i2c_partial": [
-        1
+        0,
+        0,
+        0
       ],
-      "abort_edges": [
-        [
-          5,
-          3
-        ]
-      ],
-      "i2c_period_mean_q": 1212.6,
-      "core_trace_sha256": "995889fe8647a7e65075eeedd249652b624113956f70cf08560311591105ff2c",
+      "abort_edges": [],
+      "i2c_period_mean_q": 1248.115,
+      "core_trace_sha256": "2f8581216002e58da003001f9f5b33c6db57b5fd059f8f02acf82627e12948ae",
       "isolation": {
         "changes_compared": 26223,
         "differences": 0,
@@ -1639,7 +1739,7 @@
     },
     "nops": {
       "variant": "normal",
-      "seconds": 4.588,
+      "seconds": 5.073,
       "cycles": 600750,
       "run_cycle": 2046155,
       "phase_q": 0,
@@ -1709,16 +1809,16 @@
           "misses": 0
         },
         "3.TX.attempt": {
-          "count": 70,
-          "min": 5460,
-          "last": 600103,
+          "count": 68,
+          "min": 5620,
+          "last": 593823,
           "first": 663,
           "misses": 0
         },
         "3.TX.commit": {
-          "count": 70,
-          "min": 5460,
-          "last": 600103,
+          "count": 68,
+          "min": 5620,
+          "last": 593823,
           "first": 663,
           "misses": 0
         },
@@ -1751,17 +1851,17 @@
           "misses": 0
         },
         "3.RX.attempt": {
-          "count": 34,
-          "min": 5480,
-          "last": 592743,
-          "first": 28223,
+          "count": 32,
+          "min": 5640,
+          "last": 574123,
+          "first": 29083,
           "misses": 0
         },
         "3.RX.commit": {
-          "count": 34,
-          "min": 5480,
-          "last": 592743,
-          "first": 28223,
+          "count": 32,
+          "min": 5640,
+          "last": 574123,
+          "first": 29083,
           "misses": 0
         }
       },
@@ -1810,17 +1910,19 @@
         },
         {
           "accepted": 72,
-          "pulled": 70,
-          "pushed": 34,
-          "returned": 34,
+          "pulled": 68,
+          "pushed": 32,
+          "returned": 32,
           "tx": [
+            40960,
+            50944,
             25856,
             41216
           ],
           "rx": [],
-          "osr": 7168,
+          "osr": 0,
           "isr": 0,
-          "pc": 8
+          "pc": 39
         }
       ],
       "pending_reports": 0,
@@ -1830,7 +1932,7 @@
         "SPI_TX": 998751.56,
         "SPI_RX": 998751.56,
         "I2C_write": 27166.04,
-        "I2C_read": 27166.04
+        "I2C_read": 25568.04
       },
       "uart_baud": 115190.8328,
       "uart_bytes": [
@@ -1842,31 +1944,53 @@
       "spi_wire_bps": 1000000,
       "spi_edges": 20024,
       "spi_partial_bits": 12,
-      "i2c_stops": 17,
+      "i2c_sr_count": 17,
+      "i2c_sr_setup_q": [
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675
+      ],
+      "i2c_stops": 16,
       "i2c_min_q": {
         "low": 645,
-        "high": 555,
+        "high": 595,
         "free": 715,
         "setup": 525,
-        "period": 1200
+        "period": 1240,
+        "sr_setup": 675
       },
       "i2c_period_max_q": 1320,
       "i2c_stretches": 0,
       "i2c_partial": [
-        1
+        0,
+        0
       ],
       "abort_edges": [
         [
           5,
-          3
+          2
         ]
       ],
-      "i2c_period_mean_q": 1212.6,
-      "core_trace_sha256": "e2dec442a2b36c4e4ba5a2efff003758ff7d1a615b2f07e6a72565830d4b5100",
+      "i2c_period_mean_q": 1248.124,
+      "core_trace_sha256": "3af4050ff690428eb90361c7fb4098d1aa67268a559ae3f6da3cb8993a492d19",
       "host_nops": 44
     }
   },
-  "unit_tests": 35,
+  "unit_tests": 39,
   "encodings": 65536,
   "legal": 24416,
   "random_seeds": [
@@ -2615,11 +2739,11 @@
       "deficit_per_s": 13888.88888888889
     }
   },
-  "seconds": 67.574,
+  "seconds": 83.257,
   "boot": {
     "cycles": 2045655,
     "frames": 1066,
-    "seconds": 2.342,
+    "seconds": 2.462,
     "words_written": 512,
     "words_compared": 512
   },
@@ -2631,7 +2755,7 @@
     "word_ticks": 480,
     "frames": 7334,
     "seed": 4096,
-    "seconds": 19.704,
+    "seconds": 19.776,
     "trailing_polls_cycles": 28740
   },
   "passed": true

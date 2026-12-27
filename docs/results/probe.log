@@ -1,0 +1,8 @@
+python tools/reproduce.py
+stdout
+clock=9 stretch=0 rise_q=41665 Sr_q=42340 setup=675 period=1240 measured=[675] verify=accepted
+clock=3 stretch=161 rise_q=42145 Sr_q=42820 setup=675 period=1239 measured=[675] verify=accepted
+run=2002 start=[122002] limit=0 wire=[85] error=0x0000 count=1 words=['0x5500']
+run=2002 start=[122002] limit=320 wire=[85] error=0x0880 count=0 words=[]
+stderr
+exit 0

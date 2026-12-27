@@ -81,12 +81,13 @@ def validate(args):
         (out / (src.stem + ".warnings")).write_text("\n".join(pr.warnings))
     t = perf_counter()
     template = boot(args.ms)
+    assert template.words_written == template.words_compared == 512
     report["boot"] = {
         "cycles": template.chip.cycle,
         "frames": template.frames,
         "seconds": round(perf_counter() - t, 3),
-        "words_written": 512,
-        "words_compared": 512,
+        "words_written": template.words_written,
+        "words_compared": template.words_compared,
     }
     cases = [
         ("nominal", 540, "normal", 17),

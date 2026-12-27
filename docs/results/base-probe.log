@@ -1,0 +1,4 @@
+clock=9 stretch=0 rise_q=40705 Sr_q=41260 setup=555 period=1200 measured=None verify=accepted
+clock=3 stretch=161 rise_q=41185 Sr_q=41740 setup=555 period=1199 measured=None verify=('period', 1199, 1200)
+run=2002 start=[122002] limit=320 wire=[85] error=0x0880 count=0 words=[]
+run=2002 start=[122002] limit=0 wire=[85] error=0x0000 count=1 words=['0x5500']

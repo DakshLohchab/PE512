@@ -129,5 +129,5 @@ def firmware(name):
         (
             Path(__file__).resolve().parents[1] / "firmware" / (name + ".asm")
         ).read_text(),
-        wait_max={"i2c": 64, "uart_rx": 320}.get(name, 0),
+        wait_max={"i2c": 64, "uart_rx": 0}.get(name, 0),
     )

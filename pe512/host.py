@@ -141,6 +141,7 @@ class Bus:
             self.issue(Cmd.RUN, d=1, status=Status.PARTIAL)
             self.issue(Cmd.RCFG, 1, value=32)
             self.issue(Cmd.CLEAR, d=32)
+        counts = [0, 0]
         for rd in (False, True):
             for i, prog in enumerate(programs):
                 for pc, w in enumerate(prog.image):
@@ -149,6 +150,7 @@ class Bus:
                         self.issue(Cmd.RA if i < 2 else Cmd.RB, a, value=w)
                     else:
                         self.issue(Cmd.WA if i < 2 else Cmd.WB, a, w)
+                    counts[rd] += 1
         for a, d in cfg.items():
             self.issue(Cmd.WCFG, a, d)
             self.issue(Cmd.RCFG, a, value=d)
@@ -157,6 +159,8 @@ class Bus:
                 self.issue(Cmd.TX, i, d)
         self.issue(Cmd.RCFG, 1, value=0)
         self.flush()
+        # Every pipelined reply has now been checked, including the last read.
+        self.words_written, self.words_compared = counts
         self.half = 15
 
 

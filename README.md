@@ -4,19 +4,27 @@ A cycle-stepped Python model of a four-lane programmable protocol emulator. The 
 
 [Verification report](docs/verification.md) · [Decisions and limitations](docs/decisions.md) · [Register map](docs/registers.md) · [Original specification](evidence/PE-512_Codex_Prompt.md)
 
+## Timing review
+
+The corrected firmware retains the 100 kHz Standard-mode target and the 60 MHz core. The wire monitor measures repeated START setup from resolved SCL rise to SDA fall. Normal UART RX waits indefinitely for a start bit. The assembler flags this intentional unbounded listener. The I²C watchdog remains at 64 attempts. HALT aborts active transfers immediately and leaves FIFO contents intact.
+
+[Results summary](docs/PE-512_Results_Summary.md) · [Baseline measurements](docs/results/baseline.csv) · [Corrected measurements](docs/results/sweep.csv)
+
 ## Run from the repository root
 
-Use Python 3.11 or later with assertions enabled. All runtime and test dependencies are in the standard library. On Windows, substitute `py -3.11` for `python` if necessary. Each command below runs independently and the parent process enforces a wall-clock timeout.
+Use Python 3.11 or later with assertions enabled. All runtime and test dependencies are in the standard library. On Windows, substitute `py -3.11` for `python` if necessary. Each command runs independently. The pe512 CLI enforces a wall-clock timeout. The standalone tools use bounded simulation windows.
 
 | Goal | Command |
 |---|---|
+| Independent wire sweep, nominal plus 45 stretched cases | `python tools/sweep_review.py > sweep.csv` |
+| Repeated START and delayed UART diagnostic | `python tools/reproduce.py` |
 | Full validation | `python -m pe512 full --out artifacts` |
 | Unit and short wire tests | `python -m pe512 quick` |
 | One 10 ms run with variable host spacing | `python -m pe512 scenario --gap vary --out artifacts-vary` |
 | Waveform around the stuck-clock timeout | `python -m pe512 scenario --variant timeout --wave 9000 --out artifacts-fault` |
 | Longer run | `python -m pe512 scenario --ms 30 --gap vary --wave 0 --out artifacts-long` |
 
-The full suite includes a 512-word write and readback, eight concurrent experiments, finite SPI modes, an independent 4,096-word loopback, and abstract service checks. The short tests identify fixtures that inject internal state. The integrated experiments begin with a serial boot. Repeated cases copy its checked halted state before RUN. Reverse order and loopback use fresh serial boots.
+The full suite runs the 45-case regression internally. The standalone sweep also reconstructs timing from the wire log and emits CSV. The full suite includes a 512-word write and readback, eight concurrent experiments, finite SPI modes, an independent 4,096-word loopback, and abstract service checks. The short tests identify fixtures that inject internal state. The integrated experiments begin with a serial boot. Repeated cases copy its checked halted state before RUN. Reverse order and loopback use fresh serial boots.
 
 ## Architecture
 

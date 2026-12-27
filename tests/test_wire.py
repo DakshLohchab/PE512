@@ -183,6 +183,42 @@ class Peripherals(TestCase):
             self.assertEqual([b.read(6, 1) for _ in data], [x << 8 for x in data])
             self.assertEqual(b.read(4, 1), 0)
 
+    def test_uart_idle_listener_and_bounded_profile(self):
+        wait_max = 0x1A  # Lane 1 base 0x18 plus WAIT_MAX offset 2.
+        self.assertEqual(CFG[wait_max], 0)
+        for limit in (0, 320):
+            with self.subTest(wait_max=limit):
+                b = device(
+                    1, "uart_rx", lambda q: World(), cfg={**CFG, wait_max: limit}
+                )
+                # Start exactly 1 ms after the synchronized RUN commit.
+                start = 2 * b.commits[-1] + 120_000
+                b.world.source = UARTSource([0x55], start)
+                b.advance(start + 13_000)
+                b.flush()
+                self.assertEqual(b.world.uart_in.starts, [start])
+                self.assertEqual(b.world.uart_in.words, [0x55])
+                self.assertEqual(b.read(4, 1), 0x0880 if limit else 0)
+                self.assertEqual(b.read(4, 0x1C) >> 4, 0 if limit else 1)
+                if not limit:
+                    self.assertEqual(b.read(6, 1), 0x5500)
+
+    def test_uart_short_start_pulse(self):
+        # Raw-pin unit stimulus. A quarter-bit pulse ends before start validation.
+        c = Chip()
+        load(c, 1, firmware("uart_rx").image)
+        for addr, value in CFG.items():
+            self.assertEqual(command(c, 3, addr, value), 0)
+        for _ in range(3):
+            c.step(12)
+        self.assertEqual(command(c, 7, d=2), 0)
+        source = UARTSource([0xA5], 16000)
+        for q in range(2, 28002, 2):
+            level = 0 if 200 <= q < 460 else source.at(q)
+            c.step(4 | level << 3)
+        self.assertEqual(c.error, 0)
+        self.assertEqual(list(c.lanes[1].rx), [0xA500])
+
     def test_bad_stop(self):
         b = device(1, "uart_rx", lambda q: World(UARTSource([85], q + 1301, bad=[0])))
         b.advance(b.q + 12000)

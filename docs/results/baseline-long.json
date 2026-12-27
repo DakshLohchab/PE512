@@ -1,0 +1,249 @@
+{
+  "utc": "2026-12-27T09:02:47.584335+00:00",
+  "python": "3.12.14",
+  "system": "Linux",
+  "command": "python -m pe512 scenario --ms 30 --gap vary --wave 0 --out artifacts-base",
+  "seed": 512,
+  "duration_ms": 30,
+  "results": {
+    "normal": {
+      "variant": "normal",
+      "seconds": 13.998,
+      "cycles": 1800685,
+      "run_cycle": 2046155,
+      "phase_q": 17,
+      "halt_cycle": 3846840,
+      "frames": 3245,
+      "max_gap": 570,
+      "min_gap": 540,
+      "first_gap": 540,
+      "missed_deadlines": 0,
+      "uart_frame_q": [
+        10416,
+        10420
+      ],
+      "fifo_tx_min_max_rx_min_max": [
+        [
+          2,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          4,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          0,
+          1
+        ]
+      ],
+      "demand": {
+        "0.TX.attempt": {
+          "count": 346,
+          "min": 5208,
+          "last": 1797020,
+          "first": 2,
+          "misses": 0
+        },
+        "0.TX.commit": {
+          "count": 346,
+          "min": 5208,
+          "last": 1797020,
+          "first": 2,
+          "misses": 0
+        },
+        "2.TX.attempt": {
+          "count": 1876,
+          "min": 960,
+          "last": 1800004,
+          "first": 4,
+          "misses": 0
+        },
+        "2.TX.commit": {
+          "count": 1876,
+          "min": 960,
+          "last": 1800004,
+          "first": 4,
+          "misses": 0
+        },
+        "3.TX.attempt": {
+          "count": 208,
+          "min": 5460,
+          "last": 1799863,
+          "first": 663,
+          "misses": 0
+        },
+        "3.TX.commit": {
+          "count": 208,
+          "min": 5460,
+          "last": 1799863,
+          "first": 663,
+          "misses": 0
+        },
+        "2.RX.attempt": {
+          "count": 1875,
+          "min": 960,
+          "last": 1800002,
+          "first": 962,
+          "misses": 0
+        },
+        "2.RX.commit": {
+          "count": 1875,
+          "min": 960,
+          "last": 1800002,
+          "first": 962,
+          "misses": 0
+        },
+        "1.RX.attempt": {
+          "count": 345,
+          "min": 5176,
+          "last": 1796923,
+          "first": 5243,
+          "misses": 0
+        },
+        "1.RX.commit": {
+          "count": 345,
+          "min": 5176,
+          "last": 1796923,
+          "first": 5243,
+          "misses": 0
+        },
+        "3.RX.attempt": {
+          "count": 102,
+          "min": 5480,
+          "last": 1780703,
+          "first": 28223,
+          "misses": 0
+        },
+        "3.RX.commit": {
+          "count": 102,
+          "min": 5480,
+          "last": 1780703,
+          "first": 28223,
+          "misses": 0
+        }
+      },
+      "errors": [],
+      "faults": [],
+      "trailing": [
+        {
+          "accepted": 349,
+          "pulled": 346,
+          "pushed": 0,
+          "returned": 0,
+          "tx": [
+            176,
+            192,
+            76
+          ],
+          "rx": [],
+          "osr": 2,
+          "isr": 0,
+          "pc": 4
+        },
+        {
+          "accepted": 0,
+          "pulled": 0,
+          "pushed": 345,
+          "returned": 345,
+          "tx": [],
+          "rx": [],
+          "osr": 0,
+          "isr": 49152,
+          "pc": 4
+        },
+        {
+          "accepted": 1877,
+          "pulled": 1876,
+          "pushed": 1875,
+          "returned": 1874,
+          "tx": [
+            57416
+          ],
+          "rx": [
+            38328
+          ],
+          "osr": 16384,
+          "isr": 255,
+          "pc": 5
+        },
+        {
+          "accepted": 211,
+          "pulled": 208,
+          "pushed": 102,
+          "returned": 102,
+          "tx": [
+            40960,
+            22272,
+            3072
+          ],
+          "rx": [],
+          "osr": 33792,
+          "isr": 0,
+          "pc": 26
+        }
+      ],
+      "pending_reports": 0,
+      "payload_bps": {
+        "UART_TX": 91965.0,
+        "UART_RX": 91965.0,
+        "SPI_TX": 999619.59,
+        "SPI_RX": 999619.59,
+        "I2C_write": 27722.78,
+        "I2C_read": 27189.65
+      },
+      "uart_baud": 115190.8328,
+      "uart_bytes": [
+        345,
+        345
+      ],
+      "spi_words": 1875,
+      "spi_half_q": 60,
+      "spi_wire_bps": 1000000,
+      "spi_edges": 60022,
+      "spi_partial_bits": 11,
+      "i2c_stops": 51,
+      "i2c_min_q": {
+        "low": 645,
+        "high": 555,
+        "free": 715,
+        "setup": 525,
+        "period": 1200
+      },
+      "i2c_period_max_q": 1320,
+      "i2c_stretches": 0,
+      "i2c_partial": [
+        1
+      ],
+      "abort_edges": [
+        [
+          5,
+          3
+        ]
+      ],
+      "i2c_period_mean_q": 1212.585,
+      "core_trace_sha256": "4d111ef3494d583ceba02bbaa010d1df6ce3e7f40c902fb92a0a36c5c6263d3c",
+      "host_nops": 0
+    }
+  },
+  "boot": {
+    "cycles": 2045655,
+    "frames": 1066,
+    "seconds": 1.829,
+    "words_written": 512,
+    "words_compared": 512
+  },
+  "seconds": 15.928,
+  "passed": true
+}
