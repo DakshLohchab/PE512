@@ -4,6 +4,10 @@ A cycle-stepped Python model of a four-lane programmable protocol emulator. The 
 
 [Verification report](docs/verification.md) · [Decisions and limitations](docs/decisions.md) · [Register map](docs/registers.md) · [Original specification](evidence/PE-512_Codex_Prompt.md)
 
+## SystemVerilog workspace
+
+Run `make setup` once and `make check` for Verilator lint, Icarus simulation, cocotb verification and the Python quick suite. [Development instructions](docs/systemverilog.md) cover dependencies, custom modules and waveforms. Production sources belong in [rtl/](rtl/). The included register is a simulator fixture only.
+
 ## Timing review
 
 The corrected firmware retains the 100 kHz Standard-mode target and the 60 MHz core. The wire monitor measures repeated START setup from resolved SCL rise to SDA fall. Normal UART RX waits indefinitely for a start bit. The assembler flags this intentional unbounded listener. The I²C watchdog remains at 64 attempts. HALT aborts active transfers immediately and leaves FIFO contents intact.

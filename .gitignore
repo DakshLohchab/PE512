@@ -3,3 +3,7 @@ __pycache__/
 artifacts*/
 .venv/
 .ruff_cache/
+
+# Local SystemVerilog toolchain and simulation products
+.tools/
+build/
