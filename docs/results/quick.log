@@ -1,0 +1,48 @@
+python -m pe512 quick
+stdout
+stderr
+test_all_encodings (tests.test_core.Assembly.test_all_encodings) ... ok
+test_errors (tests.test_core.Assembly.test_errors) ... ok
+test_bad_xfer_no_side_effects (tests.test_core.Queues.test_bad_xfer_no_side_effects) ... ok
+test_collisions (tests.test_core.Queues.test_collisions) ... ok
+test_config (tests.test_core.Queues.test_config) ... ok
+test_divider (tests.test_core.Timing.test_divider) ... ok
+test_jump_wrap_and_isolation (tests.test_core.Timing.test_jump_wrap_and_isolation) ... ok
+test_new_fault_wins (tests.test_core.Timing.test_new_fault_wins) ... ok
+test_order_and_ownership (tests.test_core.Timing.test_order_and_ownership) ... ok
+test_phase_both_banks (tests.test_core.Timing.test_phase_both_banks) ... ok
+test_preedge_snapshot_halt_reset (tests.test_core.Timing.test_preedge_snapshot_halt_reset) ... ok
+test_random_interpreter (tests.test_core.Timing.test_random_interpreter) ... ok
+test_raw_traps (tests.test_core.Timing.test_raw_traps) ... ok
+test_shift_branch (tests.test_core.Timing.test_shift_branch) ... ok
+test_watchdog (tests.test_core.Timing.test_watchdog) ... ok
+test_bank_owner_does_not_release_peer (tests.test_regressions.Regression.test_bank_owner_does_not_release_peer) ... ok
+test_disabled_bank_no_donation (tests.test_regressions.Regression.test_disabled_bank_no_donation) ... ok
+test_explicit_epoch (tests.test_regressions.Regression.test_explicit_epoch) ... ok
+test_legacy_collisions (tests.test_regressions.Regression.test_legacy_collisions) ... ok
+test_nonzero_high_tag_and_hold (tests.test_regressions.Regression.test_nonzero_high_tag_and_hold) ... ok
+test_phase_and_timeout_priority (tests.test_regressions.Regression.test_phase_and_timeout_priority) ... ok
+test_queue_no_duplicate_partial (tests.test_regressions.Regression.test_queue_no_duplicate_partial) ... ok
+test_repeated_start_setup_threshold (tests.test_regressions.Regression.test_repeated_start_setup_threshold) ... ok
+test_service_counterexample (tests.test_regressions.Regression.test_service_counterexample) ... ok
+test_short_period_reproducer (tests.test_regressions.Regression.test_short_period_reproducer) ... ok
+test_stretch_on_each_clock_and_repeated_start_setup (tests.test_regressions.Regression.test_stretch_on_each_clock_and_repeated_start_setup) ... ok
+test_untrusted_read_reset (tests.test_regressions.Regression.test_untrusted_read_reset) ... ok
+test_contract (tests.test_wire.Management.test_contract) ... ok
+test_fifo_legacy_and_xfer (tests.test_wire.Management.test_fifo_legacy_and_xfer) ... ok
+test_malformed (tests.test_wire.Management.test_malformed) ... ok
+test_registered_miso_ready (tests.test_wire.Management.test_registered_miso_ready) ... ok
+test_scheduler_rejects (tests.test_wire.Management.test_scheduler_rejects) ... ok
+test_address_nack (tests.test_wire.Peripherals.test_address_nack) ... ok
+test_bad_stop (tests.test_wire.Peripherals.test_bad_stop) ... ok
+test_resolver (tests.test_wire.Peripherals.test_resolver) ... ok
+test_spi_modes (tests.test_wire.Peripherals.test_spi_modes) ... ok
+test_uart_idle_listener_and_bounded_profile (tests.test_wire.Peripherals.test_uart_idle_listener_and_bounded_profile) ... ok
+test_uart_rx (tests.test_wire.Peripherals.test_uart_rx) ... ok
+test_uart_short_start_pulse (tests.test_wire.Peripherals.test_uart_short_start_pulse) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 15.344s
+
+OK
+exit 0

@@ -1,2 +1,6 @@
-normal 1800685 570 [345, 345] 1875 51 []
-PASS artifacts-long/summary.json 15.44 s
+python -m pe512 scenario --ms 30 --gap vary --wave 0 --out artifacts-long
+stdout
+normal 1800685 570 [345, 345] 1875 50 []
+PASS artifacts-long/summary.json 19.19 s
+stderr
+exit 0

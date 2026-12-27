@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-26T18:30:10.337818+00:00",
+  "utc": "2026-12-27T09:04:24.669018+00:00",
   "python": "3.12.14",
   "system": "Linux",
   "command": "python -m pe512 scenario --ms 30 --gap vary --wave 0 --out artifacts-long",
@@ -8,7 +8,7 @@
   "results": {
     "normal": {
       "variant": "normal",
-      "seconds": 13.239,
+      "seconds": 16.852,
       "cycles": 1800685,
       "run_cycle": 2046155,
       "phase_q": 17,
@@ -78,16 +78,16 @@
           "misses": 0
         },
         "3.TX.attempt": {
-          "count": 208,
-          "min": 5460,
-          "last": 1799863,
+          "count": 201,
+          "min": 5620,
+          "last": 1798663,
           "first": 663,
           "misses": 0
         },
         "3.TX.commit": {
-          "count": 208,
-          "min": 5460,
-          "last": 1799863,
+          "count": 201,
+          "min": 5620,
+          "last": 1798663,
           "first": 663,
           "misses": 0
         },
@@ -120,17 +120,17 @@
           "misses": 0
         },
         "3.RX.attempt": {
-          "count": 102,
-          "min": 5480,
-          "last": 1780703,
-          "first": 28223,
+          "count": 100,
+          "min": 5640,
+          "last": 1796763,
+          "first": 29083,
           "misses": 0
         },
         "3.RX.commit": {
-          "count": 102,
-          "min": 5480,
-          "last": 1780703,
-          "first": 28223,
+          "count": 100,
+          "min": 5640,
+          "last": 1796763,
+          "first": 29083,
           "misses": 0
         }
       },
@@ -179,19 +179,19 @@
           "pc": 5
         },
         {
-          "accepted": 211,
-          "pulled": 208,
-          "pushed": 102,
-          "returned": 102,
+          "accepted": 204,
+          "pulled": 201,
+          "pushed": 100,
+          "returned": 100,
           "tx": [
-            40960,
-            22272,
-            3072
+            8448,
+            28416,
+            41216
           ],
           "rx": [],
-          "osr": 33792,
+          "osr": 0,
           "isr": 0,
-          "pc": 26
+          "pc": 8
         }
       ],
       "pending_reports": 0,
@@ -200,8 +200,8 @@
         "UART_RX": 91965.0,
         "SPI_TX": 999619.59,
         "SPI_RX": 999619.59,
-        "I2C_write": 27722.78,
-        "I2C_read": 27189.65
+        "I2C_write": 26656.52,
+        "I2C_read": 26656.52
       },
       "uart_baud": 115190.8328,
       "uart_bytes": [
@@ -213,17 +213,73 @@
       "spi_wire_bps": 1000000,
       "spi_edges": 60022,
       "spi_partial_bits": 11,
-      "i2c_stops": 51,
+      "i2c_sr_count": 50,
+      "i2c_sr_setup_q": [
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675,
+        675
+      ],
+      "i2c_stops": 50,
       "i2c_min_q": {
         "low": 645,
-        "high": 555,
+        "high": 595,
         "free": 715,
         "setup": 525,
-        "period": 1200
+        "period": 1240,
+        "sr_setup": 675
       },
       "i2c_period_max_q": 1320,
       "i2c_stretches": 0,
       "i2c_partial": [
+        1,
+        0,
         1
       ],
       "abort_edges": [
@@ -232,18 +288,18 @@
           3
         ]
       ],
-      "i2c_period_mean_q": 1212.585,
-      "core_trace_sha256": "4d111ef3494d583ceba02bbaa010d1df6ce3e7f40c902fb92a0a36c5c6263d3c",
+      "i2c_period_mean_q": 1248.142,
+      "core_trace_sha256": "562574fa232b39660afe80385d465c1d79f53f4393357d0a7f111c992f287ce5",
       "host_nops": 0
     }
   },
   "boot": {
     "cycles": 2045655,
     "frames": 1066,
-    "seconds": 2.102,
+    "seconds": 2.235,
     "words_written": 512,
     "words_compared": 512
   },
-  "seconds": 15.44,
+  "seconds": 19.19,
   "passed": true
 }
