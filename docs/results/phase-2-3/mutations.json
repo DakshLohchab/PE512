@@ -1,0 +1,17 @@
+[
+  {
+    "mutation": "jbit-isr",
+    "exit": 2,
+    "first_failure": "jbit pc_next expected=37 observed=0 word=D0A5 valid=True inputs={'word': 53413, 'pc': 127, 'x': 255, 'y': 0, 'osr': 32769, 'isr': 16912, 'direct_bit': 0, 'jp_bit': 0, 'owner_ok': 1, 'tx_available': 1, 'rx_room': 1, 'tx_head': 51966, 'timeout_if_miss': 0} expected_fields={'pc_next': 37, 'x_next': 255, 'y_next': 0, 'osr_next': 32769, 'isr_next': 16912, 'delay_next': 0, 'legal': 1, 'commit': 1, 'blocked': False, 'fault': False, 'done': False, 'timeout': 0, 'pin_write': False, 'pull_req': False, 'push_req': False, 'opcode': 13, 'delay_field': 0, 'operand': 165, 'pin_id': 5} actual_fields={'pc_next': 0, 'x_next': 255, 'y_next': 0, 'osr_next': 32769, 'isr_next': 16912, 'delay_next': 0, 'legal': 1, 'commit': 1, 'blocked': 0, 'fault': 0, 'done': 0, 'timeout': 0, 'pin_write': 0, 'pull_req': 0, 'push_req': 0, 'opcode': 13, 'delay_field': 0, 'operand': 165, 'pin_id': 5}"
+  },
+  {
+    "mutation": "clear-blocked-push",
+    "exit": 2,
+    "first_failure": "denied-push isr_next expected=16912 observed=0 word=CF00 valid=True inputs={'word': 52992, 'pc': 127, 'x': 255, 'y': 0, 'osr': 32769, 'isr': 16912, 'direct_bit': 0, 'jp_bit': 1, 'owner_ok': 1, 'tx_available': 1, 'rx_room': 0, 'tx_head': 51966, 'timeout_if_miss': 0} expected_fields={'pc_next': 127, 'x_next': 255, 'y_next': 0, 'osr_next': 32769, 'isr_next': 16912, 'delay_next': 0, 'legal': 1, 'commit': 0, 'blocked': True, 'fault': False, 'done': False, 'timeout': 0, 'pin_write': False, 'pull_req': False, 'push_req': True, 'push_data': 16912, 'opcode': 12, 'delay_field': 15, 'operand': 0, 'pin_id': 0} actual_fields={'pc_next': 127, 'x_next': 255, 'y_next': 0, 'osr_next': 32769, 'isr_next': 0, 'delay_next': 0, 'legal': 1, 'commit': 0, 'blocked': 1, 'fault': 0, 'done': 0, 'timeout': 0, 'pin_write': 0, 'pull_req': 0, 'push_req': 1, 'push_data': 16912, 'opcode': 12, 'delay_field': 15, 'operand': 0, 'pin_id': 0}"
+  },
+  {
+    "mutation": "shift-before-owner",
+    "exit": 2,
+    "first_failure": "denied-out osr_next expected=32769 observed=16384 word=9005 valid=True inputs={'word': 36869, 'pc': 127, 'x': 255, 'y': 0, 'osr': 32769, 'isr': 16912, 'direct_bit': 0, 'jp_bit': 1, 'owner_ok': 0, 'tx_available': 1, 'rx_room': 1, 'tx_head': 51966, 'timeout_if_miss': 0} expected_fields={'pc_next': 127, 'x_next': 255, 'y_next': 0, 'osr_next': 32769, 'isr_next': 16912, 'delay_next': 0, 'legal': 1, 'commit': 0, 'blocked': False, 'fault': True, 'done': False, 'timeout': 0, 'pin_write': False, 'pull_req': False, 'push_req': False, 'opcode': 9, 'delay_field': 0, 'operand': 5, 'pin_id': 5} actual_fields={'pc_next': 127, 'x_next': 255, 'y_next': 0, 'osr_next': 16384, 'isr_next': 16912, 'delay_next': 0, 'legal': 1, 'commit': 0, 'blocked': 0, 'fault': 1, 'done': 0, 'timeout': 0, 'pin_write': 0, 'pull_req': 0, 'push_req': 0, 'opcode': 9, 'delay_field': 0, 'operand': 5, 'pin_id': 5}"
+  }
+]

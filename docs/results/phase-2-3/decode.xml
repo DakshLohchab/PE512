@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1798478957" />
+    <testcase name="decode" classname="verification.check_decode" file="/workspace/PE512/verification/check_decode.py" lineno="258" time="29.369174003601074" sim_time_ns="101344.0" ratio_time="3450.692892744406" />
+  </testsuite>
+</testsuites>

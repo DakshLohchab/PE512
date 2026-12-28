@@ -1,0 +1,273 @@
+{
+  "digest": "6d51e2b61be71e50b270d06ee154136ba17a974a5a5152e9bd8ae402716c4adf",
+  "profiles": [
+    {
+      "cases": 65536,
+      "legal": 24416,
+      "commit": 24192,
+      "blocked": 208,
+      "fault": 41136,
+      "done": 16,
+      "timeout": 0,
+      "pin_write": 960,
+      "pull_req": 16,
+      "push_req": 16
+    },
+    {
+      "cases": 24416,
+      "legal": 24416,
+      "commit": 24160,
+      "blocked": 240,
+      "fault": 16,
+      "done": 16,
+      "timeout": 0,
+      "pin_write": 960,
+      "pull_req": 16,
+      "push_req": 16
+    },
+    {
+      "cases": 1376,
+      "legal": 1376,
+      "commit": 208,
+      "blocked": 0,
+      "fault": 1168,
+      "done": 0,
+      "timeout": 208,
+      "pin_write": 0,
+      "pull_req": 0,
+      "push_req": 0
+    }
+  ],
+  "opcodes": {
+    "0": {
+      "cases": 4144,
+      "legal": 96,
+      "commit": 64,
+      "blocked": 0,
+      "fault": 4080,
+      "done": 32,
+      "timeout": 0,
+      "pin_write": 0,
+      "pull_req": 0,
+      "push_req": 0
+    },
+    "1": {
+      "cases": 6144,
+      "legal": 4096,
+      "commit": 4096,
+      "blocked": 0,
+      "fault": 2048,
+      "done": 0,
+      "timeout": 0,
+      "pin_write": 0,
+      "pull_req": 0,
+      "push_req": 0
+    },
+    "2": {
+      "cases": 6144,
+      "legal": 4096,
+      "commit": 4096,
+      "blocked": 0,
+      "fault": 2048,
+      "done": 0,
+      "timeout": 0,
+      "pin_write": 0,
+      "pull_req": 0,
+      "push_req": 0
+    },
+    "3": {
+      "cases": 6144,
+      "legal": 4096,
+      "commit": 4096,
+      "blocked": 0,
+      "fault": 2048,
+      "done": 0,
+      "timeout": 0,
+      "pin_write": 0,
+      "pull_req": 0,
+      "push_req": 0
+    },
+    "4": {
+      "cases": 8192,
+      "legal": 8192,
+      "commit": 8192,
+      "blocked": 0,
+      "fault": 0,
+      "done": 0,
+      "timeout": 0,
+      "pin_write": 0,
+      "pull_req": 0,
+      "push_req": 0
+    },
+    "5": {
+      "cases": 4928,
+      "legal": 1248,
+      "commit": 624,
+      "blocked": 416,
+      "fault": 3888,
+      "done": 0,
+      "timeout": 208,
+      "pin_write": 0,
+      "pull_req": 0,
+      "push_req": 0
+    },
+    "6": {
+      "cases": 8192,
+      "legal": 8192,
+      "commit": 8192,
+      "blocked": 0,
+      "fault": 0,
+      "done": 0,
+      "timeout": 0,
+      "pin_write": 0,
+      "pull_req": 0,
+      "push_req": 0
+    },
+    "7": {
+      "cases": 8192,
+      "legal": 8192,
+      "commit": 8192,
+      "blocked": 0,
+      "fault": 0,
+      "done": 0,
+      "timeout": 0,
+      "pin_write": 0,
+      "pull_req": 0,
+      "push_req": 0
+    },
+    "8": {
+      "cases": 5184,
+      "legal": 1632,
+      "commit": 1088,
+      "blocked": 0,
+      "fault": 4096,
+      "done": 0,
+      "timeout": 0,
+      "pin_write": 1088,
+      "pull_req": 0,
+      "push_req": 0
+    },
+    "9": {
+      "cases": 4928,
+      "legal": 1248,
+      "commit": 832,
+      "blocked": 0,
+      "fault": 4096,
+      "done": 0,
+      "timeout": 0,
+      "pin_write": 832,
+      "pull_req": 0,
+      "push_req": 0
+    },
+    "A": {
+      "cases": 4512,
+      "legal": 832,
+      "commit": 832,
+      "blocked": 0,
+      "fault": 3680,
+      "done": 0,
+      "timeout": 0,
+      "pin_write": 0,
+      "pull_req": 0,
+      "push_req": 0
+    },
+    "B": {
+      "cases": 4112,
+      "legal": 32,
+      "commit": 16,
+      "blocked": 16,
+      "fault": 4080,
+      "done": 0,
+      "timeout": 0,
+      "pin_write": 0,
+      "pull_req": 32,
+      "push_req": 0
+    },
+    "C": {
+      "cases": 4112,
+      "legal": 32,
+      "commit": 16,
+      "blocked": 16,
+      "fault": 4080,
+      "done": 0,
+      "timeout": 0,
+      "pin_write": 0,
+      "pull_req": 0,
+      "push_req": 32
+    },
+    "D": {
+      "cases": 8192,
+      "legal": 8192,
+      "commit": 8192,
+      "blocked": 0,
+      "fault": 0,
+      "done": 0,
+      "timeout": 0,
+      "pin_write": 0,
+      "pull_req": 0,
+      "push_req": 0
+    },
+    "E": {
+      "cases": 4112,
+      "legal": 32,
+      "commit": 32,
+      "blocked": 0,
+      "fault": 4080,
+      "done": 0,
+      "timeout": 0,
+      "pin_write": 0,
+      "pull_req": 0,
+      "push_req": 0
+    },
+    "F": {
+      "cases": 4096,
+      "legal": 0,
+      "commit": 0,
+      "blocked": 0,
+      "fault": 4096,
+      "done": 0,
+      "timeout": 0,
+      "pin_write": 0,
+      "pull_req": 0,
+      "push_req": 0
+    }
+  },
+  "total": {
+    "cases": 91328,
+    "legal": 50208,
+    "commit": 48560,
+    "blocked": 448,
+    "fault": 42320,
+    "done": 32,
+    "pin_write": 1920,
+    "pull_req": 32,
+    "push_req": 32,
+    "timeout": 208
+  },
+  "directed": 16,
+  "random": {
+    "seed": 512,
+    "counts": {
+      "cases": 10000,
+      "legal": 7958,
+      "commit": 6595,
+      "blocked": 593,
+      "fault": 2812,
+      "done": 170,
+      "timeout": 123,
+      "pin_write": 470,
+      "pull_req": 474,
+      "push_req": 515
+    },
+    "distinct": {
+      "pc": 128,
+      "x": 256,
+      "y": 256,
+      "osr_ends": 4,
+      "delay": 16,
+      "status": 4,
+      "samples": 16,
+      "tx_head": 9264
+    }
+  }
+}

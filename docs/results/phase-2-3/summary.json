@@ -1,0 +1,61 @@
+{
+  "base": "b976b2e0604b8bed2e4560cdd9234363e82a15a0",
+  "source_manifest_sha256": "0c8c87674c8fdb909a2a1c627dfc3cbe3c18ba63fb7e4298d87d702070f7d118",
+  "gates": {
+    "doctor": 0,
+    "check": 0,
+    "check-fifo": 0,
+    "check-fetch": 0,
+    "check-decode": 0
+  },
+  "simulation": {
+    "smoke_reg": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "test": "register_scoreboard",
+      "ns": 2560.0
+    },
+    "pe512_fifo_xfer": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "test": "fifo_xfer",
+      "ns": 217666.293
+    },
+    "pe512_fetch_pair": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "test": "fetch_pair",
+      "ns": 251964.921
+    },
+    "pe512_decode_fixture": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "test": "decode",
+      "ns": 101344.0
+    }
+  },
+  "python": {
+    "unit": 39,
+    "scenarios": [
+      "nominal",
+      "worst",
+      "vary",
+      "stretch",
+      "nack",
+      "timeout",
+      "reverse",
+      "nops"
+    ],
+    "timing_pass": 46,
+    "loopback_words": 4096
+  },
+  "mutation_rejections": {
+    "fifo": 1,
+    "fetch": 2,
+    "decode": 3
+  }
+}

@@ -1,0 +1,4 @@
+edge,sample_addr,lane,pc,word_hex,commit,blocked,pc_next,x_next_hex
+2,128,0,0,1025,1,0,37,12
+3,37,1,0,b000,0,1,0,12
+4,128,0,37,605a,1,0,38,5a

@@ -11,7 +11,7 @@ VERILATOR ?= verilator-cli
 
 .PHONY: help setup doctor lint sim verify check quick full
 help:
-	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | check-fetch | quick | full'
+	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | check-fetch | check-decode | check-decode-mutations | quick | full'
 	@echo 'See docs/systemverilog.md for custom DUTs and waveform locations.'
 
 setup:
@@ -114,3 +114,42 @@ check-fetch:
 	cmp build/phase22/fetch.csv build/phase22/observed.csv
 	python -c 'import xml.etree.ElementTree as ET; case, = ET.parse("$(FETCH_BUILD)/results.xml").iter("testcase"); assert case.get("name") == "fetch_pair" and len(case) == 0'
 	@echo "PASS: Phase 2.2 fetch checks"
+
+DECODE_TOP := pe512_decode_fixture
+DECODE_RTL := rtl/pe512_decode.sv rtl/pe512_execute_comb.sv
+DECODE_SOURCES := $(DECODE_RTL) verification/pe512_decode_fixture.sv
+DECODE_INTEGRATION := $(DECODE_SOURCES) rtl/pe512_fifo.sv rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv
+DECODE_TB := verification/tb_pe512_decode.sv
+DECODE_BUILD := build/$(DECODE_TOP)
+
+.PHONY: check-decode check-decode-mutations
+check-decode-mutations:
+	python verification/vectors/check_decode_mutations.py
+
+check-decode:
+	$(MAKE) lint TOP=pe512_decode SOURCES=rtl/pe512_decode.sv
+	$(MAKE) lint TOP=pe512_execute_comb SOURCES="$(DECODE_RTL)"
+	$(MAKE) lint TOP=$(DECODE_TOP) SOURCES="$(DECODE_SOURCES)"
+	$(VERILATOR) --lint-only -Wall --assert --timing --top-module tb_pe512_decode $(DECODE_INTEGRATION) $(DECODE_TB)
+	mkdir -p $(DECODE_BUILD) build/phase23
+	rm -f $(DECODE_BUILD)/decode.vcd $(DECODE_BUILD)/integration.fst $(DECODE_BUILD)/results.xml \
+		$(DECODE_BUILD)/cocotb/$(DECODE_TOP).fst build/phase23/coverage.json
+	python -m verification.vectors.decoder_cases > $(DECODE_BUILD)/reference.log
+	cat $(DECODE_BUILD)/reference.log
+	grep -qx 'digest 6d51e2b61be71e50b270d06ee154136ba17a974a5a5152e9bd8ae402716c4adf' $(DECODE_BUILD)/reference.log
+	$(MAKE) sim TOP=$(DECODE_TOP) SOURCES="$(DECODE_INTEGRATION)" TB_TOP=tb_pe512_decode TB=$(DECODE_TB) \
+		> $(DECODE_BUILD)/native.log 2>&1 || { cat $(DECODE_BUILD)/native.log; exit 1; }
+	cat $(DECODE_BUILD)/native.log
+	grep -qx 'PASS: FIFO boundaries and retries' $(DECODE_BUILD)/native.log
+	grep -qx 'PASS: native decode integration' $(DECODE_BUILD)/native.log
+	cd $(DECODE_BUILD) && timeout 60s vvp sim.vvp -fst +short_fst
+	$(MAKE) verify TOP=$(DECODE_TOP) SOURCES="$(DECODE_SOURCES)" TEST_MODULE=verification.check_decode \
+		> $(DECODE_BUILD)/verify.log 2>&1 || { cat $(DECODE_BUILD)/verify.log; exit 1; }
+	cat $(DECODE_BUILD)/verify.log
+	grep -q 'PASS: 91328 reference attempts' $(DECODE_BUILD)/verify.log
+	grep -q 'PASS: decode directed=16 random=10000 seed=512' $(DECODE_BUILD)/verify.log
+	grep -Eq 'TESTS=1 +PASS=1 +FAIL=0 +SKIP=0' $(DECODE_BUILD)/verify.log
+	test -s $(DECODE_BUILD)/decode.vcd && test -s $(DECODE_BUILD)/integration.fst
+	test -s $(DECODE_BUILD)/cocotb/$(DECODE_TOP).fst && test -s build/phase23/coverage.json
+	python -c 'import xml.etree.ElementTree as ET; case, = ET.parse("$(DECODE_BUILD)/results.xml").iter("testcase"); assert case.get("classname") == "verification.check_decode" and case.get("name") == "decode" and len(case) == 0'
+	@echo "PASS: Phase 2.3 decode checks"
