@@ -11,7 +11,7 @@ VERILATOR ?= verilator-cli
 
 .PHONY: help setup doctor lint sim verify check quick full
 help:
-	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | quick | full'
+	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | check-fetch | quick | full'
 	@echo 'See docs/systemverilog.md for custom DUTs and waveform locations.'
 
 setup:
@@ -76,3 +76,41 @@ check-fifo:
 	test -s $(FIFO_BUILD)/fifo_xfer.vcd && test -s $(FIFO_BUILD)/cocotb/$(FIFO_TOP).fst
 	python -c 'import xml.etree.ElementTree as ET; case, = ET.parse("$(FIFO_BUILD)/results.xml").iter("testcase"); assert case.get("name") == "fifo_xfer" and len(case) == 0'
 	@echo "PASS: Phase 2.1 FIFO checks"
+
+FETCH_TOP := pe512_fetch_pair
+FETCH_SOURCES := rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv verification/pe512_fetch_pair.sv
+FETCH_ARGS := TOP=$(FETCH_TOP) SOURCES="$(FETCH_SOURCES)"
+FETCH_TB := verification/tb_pe512_fetch_pair.sv
+FETCH_BUILD := build/$(FETCH_TOP)
+
+.PHONY: fetch-vectors check-fetch check-fetch-mutations
+fetch-vectors:
+	python verification/vectors/make_fetch_vectors.py
+	python verification/vectors/fetch_rows.py
+
+ifeq ($(TEST_MODULE),verification.check_fetch)
+verify: fetch-vectors
+endif
+
+check-fetch-mutations:
+	python verification/vectors/check_fetch_mutations.py
+
+check-fetch:
+	$(MAKE) lint TOP=pe512_fetch_bank SOURCES=rtl/pe512_fetch_bank.sv
+	$(MAKE) lint $(FETCH_ARGS)
+	$(VERILATOR) --lint-only -Wall --assert --timing --top-module tb_pe512_fetch_pair $(FETCH_SOURCES) $(FETCH_TB)
+	mkdir -p $(FETCH_BUILD)
+	rm -f $(FETCH_BUILD)/fetch.vcd $(FETCH_BUILD)/results.xml $(FETCH_BUILD)/cocotb/$(FETCH_TOP).fst
+	rm -f build/phase22/observed.csv build/phase22/controls.csv build/phase22/coverage.json
+	$(MAKE) sim $(FETCH_ARGS) TB_TOP=tb_pe512_fetch_pair TB=$(FETCH_TB) > $(FETCH_BUILD)/native.log 2>&1 || { cat $(FETCH_BUILD)/native.log; exit 1; }
+	cat $(FETCH_BUILD)/native.log
+	grep -qx 'PASS: native fetch pair' $(FETCH_BUILD)/native.log
+	$(MAKE) verify $(FETCH_ARGS) TEST_MODULE=verification.check_fetch > $(FETCH_BUILD)/verify.log 2>&1 || { cat $(FETCH_BUILD)/verify.log; exit 1; }
+	cat $(FETCH_BUILD)/verify.log
+	grep -q 'PASS: fetch pair stress=10000 seed=512' $(FETCH_BUILD)/verify.log
+	grep -Eq 'TESTS=1 +PASS=1 +FAIL=0 +SKIP=0' $(FETCH_BUILD)/verify.log
+	test -s $(FETCH_BUILD)/fetch.vcd && test -s $(FETCH_BUILD)/cocotb/$(FETCH_TOP).fst
+	test -s build/phase22/controls.csv && test -s build/phase22/coverage.json
+	cmp build/phase22/fetch.csv build/phase22/observed.csv
+	python -c 'import xml.etree.ElementTree as ET; case, = ET.parse("$(FETCH_BUILD)/results.xml").iter("testcase"); assert case.get("name") == "fetch_pair" and len(case) == 0'
+	@echo "PASS: Phase 2.2 fetch checks"

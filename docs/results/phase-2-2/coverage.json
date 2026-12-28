@@ -1,0 +1,37 @@
+{
+  "seed": 512,
+  "stress_edges": 10000,
+  "total_edges": 15118,
+  "banks": [
+    {
+      "bank": 0,
+      "addresses": 256,
+      "tags": 256,
+      "unwritten": 1,
+      "untrusted_slots": 1,
+      "readbacks": 1027,
+      "samples": 9960,
+      "hold": 2779,
+      "returns": 9940,
+      "sequential": 2737,
+      "branch": 2683,
+      "cancelled": 20,
+      "inactive": 1741
+    },
+    {
+      "bank": 1,
+      "addresses": 256,
+      "tags": 256,
+      "unwritten": 1,
+      "untrusted_slots": 2,
+      "readbacks": 1027,
+      "samples": 9960,
+      "sequential": 2833,
+      "returns": 9940,
+      "hold": 2785,
+      "branch": 2832,
+      "cancelled": 20,
+      "inactive": 1490
+    }
+  ]
+}

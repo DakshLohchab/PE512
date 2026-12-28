@@ -1,0 +1,53 @@
+case,op,bank,sample,lane,pc,word,prime
+restart after 1 samples,run,0,-1,-1,-1,-1,0
+restart after 1 samples,run,1,-1,-1,-1,-1,0
+restart after 1 samples,step,0,0,-1,-1,-1,128
+restart after 1 samples,step,1,0,-1,-1,-1,128
+restart after 1 samples,halt,0,-1,-1,-1,-1,-1
+restart after 1 samples,halt,1,-1,-1,-1,-1,-1
+restart after 2 samples,run,0,-1,-1,-1,-1,0
+restart after 2 samples,run,1,-1,-1,-1,-1,0
+restart after 2 samples,step,0,0,-1,-1,-1,128
+restart after 2 samples,step,1,0,-1,-1,-1,128
+restart after 2 samples,step,0,128,0,0,40960,37
+restart after 2 samples,step,1,128,2,0,41216,127
+restart after 2 samples,halt,0,-1,-1,-1,-1,-1
+restart after 2 samples,halt,1,-1,-1,-1,-1,-1
+restart after 3 samples,run,0,-1,-1,-1,-1,0
+restart after 3 samples,run,1,-1,-1,-1,-1,0
+restart after 3 samples,step,0,0,-1,-1,-1,128
+restart after 3 samples,step,1,0,-1,-1,-1,128
+restart after 3 samples,step,0,128,0,0,40960,37
+restart after 3 samples,step,1,128,2,0,41216,127
+restart after 3 samples,step,0,37,1,0,41088,165
+restart after 3 samples,step,1,127,3,0,41344,255
+restart after 3 samples,halt,0,-1,-1,-1,-1,-1
+restart after 3 samples,halt,1,-1,-1,-1,-1,-1
+restart after 4 samples,run,0,-1,-1,-1,-1,0
+restart after 4 samples,run,1,-1,-1,-1,-1,0
+restart after 4 samples,step,0,0,-1,-1,-1,128
+restart after 4 samples,step,1,0,-1,-1,-1,128
+restart after 4 samples,step,0,128,0,0,40960,37
+restart after 4 samples,step,1,128,2,0,41216,127
+restart after 4 samples,step,0,37,1,0,41088,165
+restart after 4 samples,step,1,127,3,0,41344,255
+restart after 4 samples,step,0,165,0,37,40997,37
+restart after 4 samples,step,1,255,2,127,41343,127
+restart after 4 samples,halt,0,-1,-1,-1,-1,-1
+restart after 4 samples,halt,1,-1,-1,-1,-1,-1
+cancel fetch reset,run,0,-1,-1,-1,-1,0
+cancel fetch reset,run,1,-1,-1,-1,-1,0
+cancel fetch reset,step,0,0,-1,-1,-1,128
+cancel fetch reset,step,1,0,-1,-1,-1,128
+cancel fetch reset,reset,0,-1,-1,-1,-1,-1
+cancel fetch reset,reset,1,-1,-1,-1,-1,-1
+cancel fetch reset,step,0,-1,-1,-1,-1,-1
+cancel fetch reset,step,1,-1,-1,-1,-1,-1
+cancel fetch deselect,run,0,-1,-1,-1,-1,0
+cancel fetch deselect,run,1,-1,-1,-1,-1,0
+cancel fetch deselect,step,0,0,-1,-1,-1,128
+cancel fetch deselect,step,1,0,-1,-1,-1,128
+cancel fetch deselect,deselect,0,-1,-1,-1,-1,-1
+cancel fetch deselect,deselect,1,-1,-1,-1,-1,-1
+cancel fetch deselect,step,0,-1,-1,-1,-1,-1
+cancel fetch deselect,step,1,-1,-1,-1,-1,-1
