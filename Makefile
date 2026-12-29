@@ -11,7 +11,7 @@ VERILATOR ?= verilator-cli
 
 .PHONY: help setup doctor lint sim verify check quick full
 help:
-	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | check-fetch | check-decode | check-decode-mutations | check-lane | check-lane-mutations | check-lane-synth | check-pair | check-pair-mutations | check-pair-synth | check-core | check-core-mutations | check-core-synth | quick | full'
+	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | check-fetch | check-decode | check-decode-mutations | check-lane | check-lane-mutations | check-lane-synth | check-pair | check-pair-mutations | check-pair-synth | check-core | check-core-mutations | check-core-synth | check-spi | check-spi-mutations | check-spi-synth | quick | full'
 	@echo 'See docs/systemverilog.md for custom DUTs and waveform locations.'
 
 setup:
@@ -225,3 +225,28 @@ check-core-mutations:
 
 check-core-synth:
 	python verification/check_core_synth.py "$(YOSYS)"
+
+SPI_BUILD := build/phase27
+SPI_TOP := pe512_mgmt_spi
+SPI_RTL := rtl/$(SPI_TOP).sv
+SPI_TEST := $(SPI_BUILD)/transport
+
+.PHONY: check-spi check-spi-mutations check-spi-synth
+check-spi:
+	$(MAKE) lint TOP=pe512_managed_core SOURCES="$(wildcard rtl/*.sv)"
+	$(MAKE) lint TOP=pe512_spi_fixture SOURCES="$(wildcard rtl/*.sv) verification/pe512_fetch_memory.sv verification/pe512_spi_fixture.sv"
+	rm -rf $(SPI_TEST)
+	$(MAKE) sim TOP=$(SPI_TOP) SOURCES=$(SPI_RTL) TB_TOP=tb_$(SPI_TOP) TB=verification/tb_$(SPI_TOP).sv OUT=$(SPI_TEST)
+	$(MAKE) sim TOP=pe512_xfer SOURCES="rtl/pe512_fifo.sv rtl/pe512_xfer.sv" TB_TOP=tb_pe512_xfer TB=verification/tb_pe512_xfer.sv OUT=$(SPI_TEST)/table
+	COCOTB_RANDOM_SEED=270512 $(MAKE) verify TOP=$(SPI_TOP) SOURCES=$(SPI_RTL) OUT=$(SPI_TEST) TEST_MODULE=verification.check_spi
+	test -s $(SPI_TEST)/transport.vcd && test -s $(SPI_TEST)/cocotb/$(SPI_TOP).fst
+	python -c 'import xml.etree.ElementTree as ET; case, = ET.parse("$(SPI_TEST)/results.xml").iter("testcase"); assert __debug__ and case.get("name") == "transport" and len(case) == 0'
+	python -u verification/run_spi.py integration
+	python verification/audit_spi.py
+	python -m unittest -v tests.test_regressions.Regression.test_explicit_epoch
+
+check-spi-mutations:
+	python -u verification/run_spi.py mutations
+
+check-spi-synth:
+	python verification/check_spi_synth.py "$(YOSYS)"

@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="270512" />
+    <testcase name="transport" classname="verification.check_spi" file="/workspace/PE512/build/phase27-review/verification/check_spi.py" lineno="7" time="1.5250070095062256" sim_time_ns="154976.0" ratio_time="101623.13945703037" />
+  </testsuite>
+</testsuites>

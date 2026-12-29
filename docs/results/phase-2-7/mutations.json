@@ -1,0 +1,12 @@
+{
+  "early": "case2 E11 active expected=0 observed=1",
+  "late": "case6 E502 request expected=3569925871 observed=-2",
+  "wrap": "case4 E1554 count expected=33 observed=34",
+  "bad-field": "case4 E4724 reply expected=973078528 observed=177733632",
+  "bit31": "case4 E11 miso expected=1 observed=0",
+  "bank": "case6 E502 reply expected=71836161 observed=67633152",
+  "pre-credit": "case2 E501 reply expected=9961472 observed=10485760",
+  "coupled": "case2 E501 reply expected=9961472 observed=1572864",
+  "stale": "case2 E501 reply expected=9961472 observed=0",
+  "ready": "case5 E1917 ready expected=0 observed=1"
+}
