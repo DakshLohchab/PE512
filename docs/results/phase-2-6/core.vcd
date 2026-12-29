@@ -1,0 +1,773 @@
+$date
+	Tue Dec 29 15:40:45 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_pe512_core $end
+$scope module dut $end
+$var wire 1 ! clk $end
+$var wire 64 " div [63:0] $end
+$var wire 1 # ena $end
+$var wire 4 $ flush [3:0] $end
+$var wire 1 % halt $end
+$var wire 8 & host_addr [7:0] $end
+$var wire 1 ' host_bank $end
+$var wire 1 ( host_req $end
+$var wire 16 ) host_wdata [15:0] $end
+$var wire 1 * host_write $end
+$var wire 5 + idle [4:0] $end
+$var wire 5 , idle_data [4:0] $end
+$var wire 1 - idle_write $end
+$var wire 20 . jp [19:0] $end
+$var wire 4 / mask [3:0] $end
+$var wire 8 0 od [7:0] $end
+$var wire 1 1 offer $end
+$var wire 39 2 owners [38:0] $end
+$var wire 1 3 poll $end
+$var wire 1 4 rst_n $end
+$var wire 1 5 run $end
+$var wire 2 6 rx_lane [1:0] $end
+$var wire 16 7 tx_data [15:0] $end
+$var wire 2 8 tx_lane [1:0] $end
+$var wire 8 9 ui_in [7:0] $end
+$var wire 8 : uio_in [7:0] $end
+$var wire 64 ; wait_max [63:0] $end
+$var wire 8 < uo_out [7:0] $end
+$var wire 8 = uio_out [7:0] $end
+$var wire 8 > uio_oe [7:0] $end
+$var wire 12 ? tx_next [11:0] $end
+$var wire 64 @ tx_head [63:0] $end
+$var wire 3 A tx_credit [2:0] $end
+$var wire 12 B tx_count [11:0] $end
+$var wire 4 C timeout_evt [3:0] $end
+$var wire 4 D tick [3:0] $end
+$var wire 14 E successor_pc [13:0] $end
+$var wire 4 F stop_evt [3:0] $end
+$var wire 4 G slot [3:0] $end
+$var wire 12 H rx_next [11:0] $end
+$var wire 64 I rx_head [63:0] $end
+$var wire 16 J rx_data [15:0] $end
+$var wire 12 K rx_count [11:0] $end
+$var wire 2 L running [1:0] $end
+$var wire 1 M reply_bank $end
+$var wire 4 N pushed [3:0] $end
+$var wire 4 O push_req [3:0] $end
+$var wire 4 P pulled [3:0] $end
+$var wire 4 Q pull_req [3:0] $end
+$var wire 4 R polled [3:0] $end
+$var wire 4 S pin_write [3:0] $end
+$var wire 28 T pc [27:0] $end
+$var wire 4 U offered [3:0] $end
+$var wire 2 V mem_we [1:0] $end
+$var wire 32 W mem_wdata [31:0] $end
+$var wire 32 X mem_rdata [31:0] $end
+$var wire 2 Y mem_en [1:0] $end
+$var wire 16 Z mem_addr [15:0] $end
+$var wire 16 [ host_word [15:0] $end
+$var wire 1 \ host_valid $end
+$var wire 8 ] host_tag [7:0] $end
+$var wire 4 ^ fault_evt [3:0] $end
+$var wire 4 _ fault [3:0] $end
+$var wire 16 ` error_events [15:0] $end
+$var wire 4 a enabled [3:0] $end
+$var wire 4 b done_evt [3:0] $end
+$var wire 4 c done [3:0] $end
+$var wire 4 d commit [3:0] $end
+$var wire 4 e blocked [3:0] $end
+$var wire 4 f block_evt [3:0] $end
+$var wire 4 g attempt [3:0] $end
+$var wire 64 h age [63:0] $end
+$var reg 16 i error [15:0] $end
+$upscope $end
+$upscope $end
+$scope module tb_pe512_core $end
+$scope module dut $end
+$scope module core $end
+$var wire 1 ! clk $end
+$var wire 64 j div [63:0] $end
+$var wire 1 # ena $end
+$var wire 4 k flush [3:0] $end
+$var wire 1 % halt $end
+$var wire 8 l host_addr [7:0] $end
+$var wire 1 ' host_bank $end
+$var wire 1 ( host_req $end
+$var wire 16 m host_wdata [15:0] $end
+$var wire 1 * host_write $end
+$var wire 5 n idle [4:0] $end
+$var wire 5 o idle_data [4:0] $end
+$var wire 1 - idle_write $end
+$var wire 20 p jp [19:0] $end
+$var wire 4 q mask [3:0] $end
+$var wire 32 r mem_rdata [31:0] $end
+$var wire 8 s od [7:0] $end
+$var wire 1 1 offer $end
+$var wire 39 t owners [38:0] $end
+$var wire 1 3 poll $end
+$var wire 1 4 rst_n $end
+$var wire 1 5 run $end
+$var wire 2 u rx_lane [1:0] $end
+$var wire 16 v tx_data [15:0] $end
+$var wire 2 w tx_lane [1:0] $end
+$var wire 8 x ui_in [7:0] $end
+$var wire 8 y uio_in [7:0] $end
+$var wire 64 z wait_max [63:0] $end
+$var wire 32 { words [31:0] $end
+$var wire 2 | valid [1:0] $end
+$var wire 8 } uo_out [7:0] $end
+$var wire 32 ~ unused_y [31:0] $end
+$var wire 32 !" unused_x [31:0] $end
+$var wire 32 "" unused_slot_word [31:0] $end
+$var wire 2 #" unused_slot_valid [1:0] $end
+$var wire 14 $" unused_slot_pc [13:0] $end
+$var wire 4 %" unused_slot_lane [3:0] $end
+$var wire 64 &" unused_push_data [63:0] $end
+$var wire 16 '" unused_prime [15:0] $end
+$var wire 4 (" unused_pin_owner [3:0] $end
+$var wire 64 )" unused_osr [63:0] $end
+$var wire 3 *" unused_management [2:0] $end
+$var wire 64 +" unused_isr [63:0] $end
+$var wire 32 ," unused_frac [31:0] $end
+$var wire 16 -" unused_delay [15:0] $end
+$var wire 32 ." unused_count [31:0] $end
+$var wire 8 /" uio_out [7:0] $end
+$var wire 8 0" uio_oe [7:0] $end
+$var wire 12 1" tx_next [11:0] $end
+$var wire 64 2" tx_head [63:0] $end
+$var wire 3 3" tx_credit [2:0] $end
+$var wire 12 4" tx_count [11:0] $end
+$var wire 4 5" timeout_evt [3:0] $end
+$var wire 4 6" tick [3:0] $end
+$var wire 16 7" tags [15:0] $end
+$var wire 14 8" successor_pc [13:0] $end
+$var wire 4 9" stop_evt [3:0] $end
+$var wire 4 :" slot [3:0] $end
+$var wire 18 ;" samples [17:0] $end
+$var wire 12 <" rx_next [11:0] $end
+$var wire 64 =" rx_head [63:0] $end
+$var wire 16 >" rx_data [15:0] $end
+$var wire 12 ?" rx_count [11:0] $end
+$var wire 2 @" running [1:0] $end
+$var wire 1 M reply_bank $end
+$var wire 4 A" pushed [3:0] $end
+$var wire 4 B" push_req [3:0] $end
+$var wire 4 C" pulled [3:0] $end
+$var wire 4 D" pull_req [3:0] $end
+$var wire 4 E" polls [3:0] $end
+$var wire 4 F" polled [3:0] $end
+$var wire 4 G" pin_write [3:0] $end
+$var wire 4 H" pin_mode [3:0] $end
+$var wire 10 I" pin_id [9:0] $end
+$var wire 28 J" pc [27:0] $end
+$var wire 4 K" offers [3:0] $end
+$var wire 4 L" offered [3:0] $end
+$var wire 2 M" mem_we [1:0] $end
+$var wire 32 N" mem_wdata [31:0] $end
+$var wire 2 O" mem_en [1:0] $end
+$var wire 16 P" mem_addr [15:0] $end
+$var wire 16 Q" host_word [15:0] $end
+$var wire 1 \ host_valid $end
+$var wire 8 R" host_tag [7:0] $end
+$var wire 5 S" fixed [4:0] $end
+$var wire 4 T" fault_evt [3:0] $end
+$var wire 4 U" fault [3:0] $end
+$var wire 16 V" error_events [15:0] $end
+$var wire 4 W" enabled [3:0] $end
+$var wire 4 X" done_evt [3:0] $end
+$var wire 4 Y" done [3:0] $end
+$var wire 4 Z" commit [3:0] $end
+$var wire 4 [" blocked [3:0] $end
+$var wire 4 \" block_evt [3:0] $end
+$var wire 4 ]" attempt [3:0] $end
+$var wire 64 ^" age [63:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#266656
+$dumpvars
+b0 ^"
+b0 ]"
+b0 \"
+b0 ["
+b0 Z"
+b0 Y"
+b0 X"
+b0 W"
+b0 V"
+b0 U"
+b0 T"
+b0 S"
+b1 R"
+bx Q"
+b1000000010000000 P"
+b0 O"
+b1010000100000000101000010000000 N"
+b0 M"
+b0 L"
+b0 K"
+b100000000000001 J"
+bx I"
+b0 H"
+b0 G"
+b0 F"
+b0 E"
+b0 D"
+b0 C"
+b0 B"
+b0 A"
+b0 @"
+b0 ?"
+b0 >"
+bx ="
+b0 <"
+b0 ;"
+b0 :"
+b0 9"
+b0 8"
+b100000001 7"
+b0 6"
+b0 5"
+b0 4"
+b100 3"
+bx 2"
+b0 1"
+b0 0"
+b0 /"
+b0 ."
+b0 -"
+b0 ,"
+b0 +"
+b100 *"
+b0 )"
+b1000 ("
+b0 '"
+b0 &"
+b1000 %"
+b10000001 $"
+b0 #"
+bx ""
+b0 !"
+b0 ~
+b0 }
+b0 |
+bx {
+b11000000000000001100000000000000110000000000000011 z
+b0 y
+b100 x
+b0 w
+b0 v
+b0 u
+b11000001 t
+b0 s
+bx r
+b1111 q
+b0 p
+b0 o
+b0 n
+b101000010000000 m
+b10000000 l
+b0 k
+b100000000000000010000000000000001000000000000000100000000 j
+b0 i
+b0 h
+b0 g
+b0 f
+b0 e
+b0 d
+b0 c
+b0 b
+b0 a
+b0 `
+b0 _
+b0 ^
+b1 ]
+0\
+bx [
+b1000000010000000 Z
+b0 Y
+bx X
+b1010000100000000101000010000000 W
+b0 V
+b0 U
+b100000000000001 T
+b0 S
+b0 R
+b0 Q
+b0 P
+b0 O
+b0 N
+0M
+b0 L
+b0 K
+b0 J
+bx I
+b0 H
+b0 G
+b0 F
+b0 E
+b0 D
+b0 C
+b0 B
+b100 A
+bx @
+b0 ?
+b0 >
+b0 =
+b0 <
+b11000000000000001100000000000000110000000000000011 ;
+b0 :
+b100 9
+b0 8
+b0 7
+b0 6
+15
+14
+03
+b11000001 2
+01
+b0 0
+b1111 /
+b0 .
+0-
+b0 ,
+b0 +
+1*
+b101000010000000 )
+0(
+1'
+b10000000 &
+0%
+b0 $
+1#
+b100000000000000010000000000000001000000000000000100000000 "
+0!
+$end
+#274989
+b11 Y
+b11 O"
+b0 Z
+b0 P"
+b0 T
+b0 J"
+b1111 a
+b1111 W"
+b11 L
+b11 @"
+1!
+#283322
+05
+0!
+#291655
+b10000001 E
+b10000001 8"
+b101 H"
+b101 S
+b101 G"
+b101 d
+b101 Z"
+b0 F
+b0 9"
+b0 `
+b0 V"
+b0 ^
+b0 T"
+b101 g
+b101 ]"
+b101 D
+b101 6"
+b101 G
+b101 :"
+b11100101 I"
+b1000000100100101 [
+b1000000100100101 Q"
+b0 ]
+b0 R"
+b1000000010000000 Z
+b1000000010000000 P"
+b0 $"
+b11 #"
+b10000001001001111000000100100101 ""
+b10000001001001111000000100100101 {
+b1000000010000000 '"
+b0 7"
+b10000001001001111000000100100101 X
+b10000001001001111000000100100101 r
+1!
+#299988
+0!
+#308321
+b1010 f
+b1010 \"
+b0 F
+b0 9"
+b0 `
+b0 V"
+b0 ^
+b0 T"
+b1010 D
+b1010 6"
+b0 S
+b0 G"
+b101000010000000 [
+b101000010000000 Q"
+b0 I"
+b0 d
+b0 Z"
+b0 E
+b0 8"
+b10000000 ]
+b10000000 R"
+b1010 G
+b1010 :"
+b0 H"
+b1010000100000000101000010000000 ""
+b1010000100000000101000010000000 {
+b1010 g
+b1010 ]"
+b100000001 Z
+b100000001 P"
+b1101 ("
+b1101 %"
+b1010000100000000101000010000000 X
+b1010000100000000101000010000000 r
+b100000001 -"
+b100000000000001 T
+b100000000000001 J"
+b100000001 '"
+b1000000010000000 7"
+b101000 <
+b101000 }
+b101 S"
+1!
+#316654
+0!
+#324987
+b0 F
+b0 9"
+b0 g
+b0 ]"
+b0 f
+b0 \"
+b0 `
+b0 V"
+b0 ^
+b0 T"
+b101 D
+b101 6"
+b10000001 E
+b10000001 8"
+b11100101 I"
+b1000000000000101 [
+b1000000000000101 Q"
+b101 G
+b101 :"
+b1 ]
+b1 R"
+b1000000010000000 Z
+b1000000010000000 P"
+b1000 ("
+b1000 %"
+b10000001 $"
+b10000000000001111000000000000101 ""
+b10000000000001111000000000000101 {
+b1000000010000000 '"
+b100000001 7"
+b1000000000000000000000000000000010000000000000000 h
+b1000000000000000000000000000000010000000000000000 ^"
+b1010 e
+b1010 ["
+b10000000000001111000000000000101 X
+b10000000000001111000000000000101 r
+1!
+#333320
+0!
+#341653
+b1010 f
+b1010 \"
+b0 F
+b0 9"
+b0 `
+b0 V"
+b0 ^
+b0 T"
+b1010 D
+b1010 6"
+b101000010000000 [
+b101000010000000 Q"
+b0 I"
+b0 d
+b0 Z"
+b0 E
+b0 8"
+b10000000 ]
+b10000000 R"
+b1010 G
+b1010 :"
+b1010000100000000101000010000000 ""
+b1010000100000000101000010000000 {
+b1010 g
+b1010 ]"
+b100000001 Z
+b100000001 P"
+b1101 ("
+b1101 %"
+b0 $"
+b1010000100000000101000010000000 X
+b1010000100000000101000010000000 r
+b0 -"
+b100000001 '"
+b1000000010000000 7"
+1!
+#349986
+0!
+#358319
+b101 g
+b101 ]"
+b101 D
+b101 6"
+b101 S
+b101 G"
+b0 F
+b0 9"
+b101 d
+b101 Z"
+b0 ^
+b0 T"
+b0 f
+b0 \"
+b100000010 E
+b100000010 8"
+b11100101 I"
+b1000000000000101 [
+b1000000000000101 Q"
+b101 G
+b101 :"
+b1 ]
+b1 R"
+b0 `
+b0 V"
+b0 C
+b0 5"
+b1000000010000000 Z
+b1000000010000000 P"
+b1000 ("
+b1000 %"
+b10000001 $"
+b10000000000001111000000000000101 ""
+b10000000000001111000000000000101 {
+b1000000010000000 '"
+b100000001 7"
+b10000000000000000000000000000000100000000000000000 h
+b10000000000000000000000000000000100000000000000000 ^"
+b10000000000001111000000000000101 X
+b10000000000001111000000000000101 r
+1!
+#366652
+0!
+#374985
+b1010 C
+b1010 5"
+b1010 F
+b1010 9"
+b0 d
+b0 Z"
+b10101010000000 `
+b10101010000000 V"
+b1010 ^
+b1010 T"
+b0 f
+b0 \"
+b1010 g
+b1010 ]"
+b1010 D
+b1010 6"
+b0 S
+b0 G"
+b101000010000000 [
+b101000010000000 Q"
+b0 I"
+b0 E
+b0 8"
+b10000000 ]
+b10000000 R"
+b1010 G
+b1010 :"
+b1010000100000000101000010000000 ""
+b1010000100000000101000010000000 {
+b1000000010 Z
+b1000000010 P"
+b1101 ("
+b1101 %"
+b0 $"
+b1010000100000000101000010000000 X
+b1010000100000000101000010000000 r
+b1000000000000010 T
+b1000000000000010 J"
+b1000000010 '"
+b1000000010000000 7"
+b0 <
+b0 }
+b0 S"
+1!
+#383318
+0!
+#391651
+b101 d
+b101 Z"
+b0 F
+b0 9"
+b0 f
+b0 \"
+b0 ^
+b0 T"
+b0 E
+b0 8"
+b101 g
+b101 ]"
+b1000000000000 [
+b1000000000000 Q"
+b101 G
+b101 :"
+b10 ]
+b10 R"
+b0 `
+b0 V"
+b0 C
+b0 5"
+b101 D
+b101 6"
+b1000000010000000 Z
+b1000000010000000 P"
+b1000 ("
+b1000 %"
+b100000010 $"
+b10000000000000001000000000000 ""
+b10000000000000001000000000000 {
+b10101010000000 i
+b1000000010000000 '"
+b1000000010 7"
+b0 h
+b0 ^"
+b0 e
+b0 ["
+b1010 _
+b1010 U"
+b10000000000000001000000000000 X
+b10000000000000001000000000000 r
+1!
+#399984
+0!
+#408317
+b0 d
+b0 Z"
+b0 f
+b0 \"
+b0 g
+b0 ]"
+b0 D
+b0 6"
+b101000010000000 [
+b101000010000000 Q"
+b10000000 ]
+b10000000 R"
+b1010 G
+b1010 :"
+b1010000100000000101000010000000 ""
+b1010000100000000101000010000000 {
+b0 Z
+b0 P"
+b1101 ("
+b1101 %"
+b0 $"
+b1010000100000000101000010000000 X
+b1010000100000000101000010000000 r
+b0 T
+b0 J"
+b0 '"
+b1000000010000000 7"
+1!
+#416650
+0!
+#424983
+b10000001 E
+b10000001 8"
+b101 S
+b101 G"
+b101 H"
+b0 F
+b0 9"
+b101 d
+b101 Z"
+b0 `
+b0 V"
+b0 ^
+b0 T"
+b101 g
+b101 ]"
+b101 D
+b101 6"
+b11100101 I"
+b1000000100100101 [
+b1000000100100101 Q"
+b101 G
+b101 :"
+b0 ]
+b0 R"
+b1000000010000000 Z
+b1000000010000000 P"
+b1000 ("
+b1000 %"
+b10000001001001111000000100100101 ""
+b10000001001001111000000100100101 {
+b1000000010000000 '"
+b0 7"
+b10000001001001111000000100100101 X
+b10000001001001111000000100100101 r
+1!
+#433316
+0!
+#441649
+b0 D
+b0 6"
+b0 S
+b0 G"
+b101000010000000 [
+b101000010000000 Q"
+b0 I"
+b0 d
+b0 Z"
+b0 E
+b0 8"
+b10000000 ]
+b10000000 R"
+b1010 G
+b1010 :"
+b0 H"
+b1010000100000000101000010000000 ""
+b1010000100000000101000010000000 {
+b0 g
+b0 ]"
+b100000001 Z
+b100000001 P"
+b1101 ("
+b1101 %"
+b1010000100000000101000010000000 X
+b1010000100000000101000010000000 r
+b100000001 -"
+b100000000000001 T
+b100000000000001 J"
+b100000001 '"
+b1000000010000000 7"
+b101000 <
+b101000 }
+b101 S"
+1!
+#449982
+0!

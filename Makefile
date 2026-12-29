@@ -11,7 +11,7 @@ VERILATOR ?= verilator-cli
 
 .PHONY: help setup doctor lint sim verify check quick full
 help:
-	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | check-fetch | check-decode | check-decode-mutations | check-lane | check-lane-mutations | check-lane-synth | check-pair | check-pair-mutations | check-pair-synth | quick | full'
+	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | check-fetch | check-decode | check-decode-mutations | check-lane | check-lane-mutations | check-lane-synth | check-pair | check-pair-mutations | check-pair-synth | check-core | check-core-mutations | check-core-synth | quick | full'
 	@echo 'See docs/systemverilog.md for custom DUTs and waveform locations.'
 
 setup:
@@ -215,3 +215,13 @@ check-pair-mutations:
 
 check-pair-synth:
 	python verification/check_pair_synth.py "$(YOSYS)"
+
+.PHONY: check-core check-core-mutations check-core-synth
+check-core:
+	VERILATOR="$(VERILATOR)" python verification/run_core.py clean
+
+check-core-mutations:
+	python verification/run_core.py mutations
+
+check-core-synth:
+	python verification/check_core_synth.py "$(YOSYS)"
