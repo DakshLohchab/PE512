@@ -11,7 +11,7 @@ VERILATOR ?= verilator-cli
 
 .PHONY: help setup doctor lint sim verify check quick full
 help:
-	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | check-fetch | check-decode | check-decode-mutations | quick | full'
+	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | check-fetch | check-decode | check-decode-mutations | check-lane | check-lane-mutations | check-lane-synth | quick | full'
 	@echo 'See docs/systemverilog.md for custom DUTs and waveform locations.'
 
 setup:
@@ -153,3 +153,55 @@ check-decode:
 	test -s $(DECODE_BUILD)/cocotb/$(DECODE_TOP).fst && test -s build/phase23/coverage.json
 	python -c 'import xml.etree.ElementTree as ET; case, = ET.parse("$(DECODE_BUILD)/results.xml").iter("testcase"); assert case.get("classname") == "verification.check_decode" and case.get("name") == "decode" and len(case) == 0'
 	@echo "PASS: Phase 2.3 decode checks"
+
+LANE_BUILD := build/pe512_lane
+LANE_RTL := $(DECODE_RTL) rtl/pe512_lane.sv
+LANE_IO := $(LANE_RTL) rtl/pe512_fifo.sv rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv
+LANE_ARGS := TOP=pe512_lane SOURCES="$(LANE_RTL)"
+YOSYS ?= $(if $(wildcard .tools/yosys-env/bin/yowasp-yosys),.tools/yosys-env/bin/yowasp-yosys,yosys)
+
+.PHONY: lane-vectors check-lane check-lane-mutations check-lane-synth
+lane-vectors:
+	python verification/vectors/lane_rows.py
+
+ifeq ($(TEST_MODULE),verification.check_lane)
+verify: lane-vectors
+endif
+
+check-lane-mutations:
+	python verification/vectors/check_lane_mutations.py
+
+check-lane-synth:
+	mkdir -p build/phase24/synth
+	rm -f build/phase24/synth/lane.json build/phase24/synth/summary.json
+	$(YOSYS) -s verification/lane_synth.ys > build/phase24/synth/yosys.log 2>&1 || { tail -40 build/phase24/synth/yosys.log; exit 1; }
+	python verification/check_lane_synth.py
+
+check-lane:
+	$(MAKE) lint $(LANE_ARGS)
+	$(VERILATOR) --lint-only --timing -Wall --assert --top-module tb_pe512_lane $(LANE_RTL) verification/tb_pe512_lane.sv
+	$(VERILATOR) --lint-only --timing -Wall --assert --top-module tb_pe512_lane_io $(LANE_IO) verification/tb_pe512_lane_io.sv
+	mkdir -p $(LANE_BUILD)
+	rm -f $(LANE_BUILD)/lane.vcd $(LANE_BUILD)/lane_io.vcd $(LANE_BUILD)/results.xml \
+		$(LANE_BUILD)/cocotb/pe512_lane.fst $(LANE_BUILD)/observed.csv $(LANE_BUILD)/coverage.json $(LANE_BUILD)/first_failure.json
+	$(MAKE) sim $(LANE_ARGS) TB_TOP=tb_pe512_lane TB=verification/tb_pe512_lane.sv \
+		> $(LANE_BUILD)/control.log 2>&1 || { cat $(LANE_BUILD)/control.log; exit 1; }
+	cat $(LANE_BUILD)/control.log
+	grep -qx 'PASS: lane control priority and X suppression' $(LANE_BUILD)/control.log
+	cd $(LANE_BUILD) && timeout 60s vvp sim.vvp +long_wait > waits.log
+	cat $(LANE_BUILD)/waits.log
+	grep -qx 'PASS: WAIT boundaries' $(LANE_BUILD)/waits.log
+	$(MAKE) sim TOP=pe512_lane SOURCES="$(LANE_IO)" TB_TOP=tb_pe512_lane_io TB=verification/tb_pe512_lane_io.sv \
+		> $(LANE_BUILD)/io.log 2>&1 || { cat $(LANE_BUILD)/io.log; exit 1; }
+	cat $(LANE_BUILD)/io.log
+	grep -qx 'PASS: live fetch and FIFO collisions' $(LANE_BUILD)/io.log
+	$(MAKE) verify $(LANE_ARGS) TEST_MODULE=verification.check_lane \
+		> $(LANE_BUILD)/verify.log 2>&1 || { cat $(LANE_BUILD)/verify.log; exit 1; }
+	cat $(LANE_BUILD)/verify.log
+	grep -q 'PASS: 20 cases 1328 lane edges' $(LANE_BUILD)/verify.log
+	grep -q 'PASS: random edges=10240 seed=512' $(LANE_BUILD)/verify.log
+	grep -Eq 'TESTS=1 +PASS=1 +FAIL=0 +SKIP=0' $(LANE_BUILD)/verify.log
+	test -s $(LANE_BUILD)/lane.vcd && test -s $(LANE_BUILD)/lane_io.vcd && test -s $(LANE_BUILD)/cocotb/pe512_lane.fst
+	test -s $(LANE_BUILD)/coverage.json && test "$$(wc -l < $(LANE_BUILD)/observed.csv)" -eq 14741
+	python -c 'import xml.etree.ElementTree as ET; case, = ET.parse("$(LANE_BUILD)/results.xml").iter("testcase"); assert case.get("classname") == "verification.check_lane" and case.get("name") == "lane" and len(case) == 0'
+	@echo "PASS: Phase 2.4 lane checks"

@@ -1,0 +1,13 @@
+read_verilog -sv rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_lane.sv
+hierarchy -check -top pe512_lane
+proc
+flatten
+opt
+check -assert
+select -assert-none t:$dlatch t:$adlatch t:$dlatchsr
+scc -expect 0
+synth -top pe512_lane -noabc
+check -assert
+scc -expect 0
+stat
+write_json build/phase24/synth/lane.json

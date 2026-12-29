@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1798521447" />
+    <testcase name="lane" classname="verification.check_lane" file="/workspace/PE512/verification/check_lane.py" lineno="347" time="8.252867937088013" sim_time_ns="251831.593" ratio_time="30514.433881618326" />
+  </testsuite>
+</testsuites>

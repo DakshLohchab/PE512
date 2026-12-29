@@ -1,0 +1,206 @@
+{
+  "base": "aeb8a76a6d3ec2e01989e72533a5fe07ff311341",
+  "source_manifest_sha256": "2208d145cfde96b9792281d89a70c8447e217bcd84bb2aea7baa512fc2382586",
+  "seed": 512,
+  "tools": {
+    "python": "3.12.14",
+    "make": "4.4.1",
+    "cocotb": "2.0.1",
+    "iverilog": "12.0",
+    "verilator_package": "5.38.0",
+    "yosys": "0.72 fef57373c, yowasp-yosys 0.72.0.0.post1310"
+  },
+  "model": {
+    "cases": 20,
+    "rows": 1328,
+    "sha256": "1fc59654455d8c13a748b5819f630231e1628280e133d56111f8339a96a600ec"
+  },
+  "verification": {
+    "gates": [
+      "doctor exit 0",
+      "check exit 0",
+      "check-fifo exit 0",
+      "check-fetch exit 0",
+      "check-decode exit 0",
+      "check-lane exit 0",
+      "check-lane-synth exit 0"
+    ],
+    "xml": {
+      "smoke_reg": {
+        "name": "register_scoreboard",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "ns": 2560.0
+      },
+      "pe512_fifo_xfer": {
+        "name": "fifo_xfer",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "ns": 217666.293
+      },
+      "pe512_fetch_pair": {
+        "name": "fetch_pair",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "ns": 251964.921
+      },
+      "pe512_decode_fixture": {
+        "name": "decode",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "ns": 101344.0
+      },
+      "pe512_lane": {
+        "name": "lane",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "ns": 251831.593
+      }
+    },
+    "observed_edges": 14740,
+    "observed_sha256": "92d3ff54d2d84f71ae750ffa820a3e3ac69a8fedb696af74e771f0df7f55e7a1",
+    "coverage": {
+      "reference": {
+        "edges": 1328,
+        "slot": 657,
+        "tick": 92,
+        "attempt": 69,
+        "commit": 42,
+        "timeout_evt": 4,
+        "block_evt": 20,
+        "done_evt": 8,
+        "fault_evt": 7,
+        "stop_evt": 15,
+        "pull_req": 6,
+        "push_req": 3,
+        "pin_write": 2,
+        "retries": 18,
+        "divider_holds": 534,
+        "delay_holds": 23,
+        "blocked_skips": 19
+      },
+      "directed": {
+        "edges": 3172,
+        "slot": 1586,
+        "tick": 811,
+        "attempt": 811,
+        "commit": 811,
+        "timeout_evt": 0,
+        "block_evt": 0,
+        "done_evt": 1,
+        "fault_evt": 0,
+        "stop_evt": 1,
+        "pull_req": 1,
+        "push_req": 0,
+        "pin_write": 0,
+        "retries": 0,
+        "divider_holds": 770,
+        "delay_holds": 0,
+        "blocked_skips": 0
+      },
+      "distinct_dividers": 144,
+      "random": {
+        "edges": 10240,
+        "slot": 5120,
+        "tick": 1660,
+        "attempt": 990,
+        "commit": 778,
+        "timeout_evt": 15,
+        "block_evt": 145,
+        "done_evt": 11,
+        "fault_evt": 67,
+        "stop_evt": 78,
+        "pull_req": 82,
+        "push_req": 80,
+        "pin_write": 74,
+        "retries": 138,
+        "divider_holds": 1933,
+        "delay_holds": 670,
+        "blocked_skips": 122
+      },
+      "seed": 512
+    },
+    "wait_trials": [
+      {
+        "limit": 65535,
+        "attempts": 65535,
+        "match": 1,
+        "fault": 0,
+        "age": 0
+      },
+      {
+        "limit": 65535,
+        "attempts": 65535,
+        "match": 0,
+        "fault": 1,
+        "age": 0
+      },
+      {
+        "limit": 0,
+        "attempts": 65537,
+        "match": 0,
+        "fault": 0,
+        "age": 0
+      },
+      {
+        "limit": 1,
+        "attempts": 1,
+        "match": 1,
+        "fault": 0,
+        "age": 0
+      },
+      {
+        "limit": 1,
+        "attempts": 1,
+        "match": 0,
+        "fault": 1,
+        "age": 0
+      }
+    ],
+    "mutation_rejections": {
+      "fifo": 1,
+      "fetch": 2,
+      "decode": 3,
+      "lane": 5
+    },
+    "short_io_slots": 19
+  },
+  "python_full": {
+    "tests": 39,
+    "scenarios": [
+      "nominal",
+      "worst",
+      "vary",
+      "stretch",
+      "nack",
+      "timeout",
+      "reverse",
+      "nops"
+    ],
+    "loopback_words": 4096,
+    "sweep_pass": 46
+  },
+  "generic_synthesis": {
+    "clock": "clk",
+    "edge": "rising",
+    "flops": 95,
+    "cells": {
+      "$_SDFFE_PP0P_": 94,
+      "$_SDFFCE_PN0P_": 1,
+      "$_NOT_": 108,
+      "$_XOR_": 87,
+      "$_AND_": 326,
+      "$_OR_": 241,
+      "$_MUX_": 174,
+      "$scopeinfo": 2
+    },
+    "latches": 0,
+    "combinational_loops": 0
+  },
+  "physical_signoff": false
+}
