@@ -1,0 +1,511 @@
+$date
+	Tue Dec 29 10:29:28 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_pe512_pair $end
+$scope module dut $end
+$var wire 1 ! clk $end
+$var wire 32 " div [31:0] $end
+$var wire 1 # ena $end
+$var wire 2 $ flush [1:0] $end
+$var wire 1 % halt $end
+$var wire 8 & host_addr [7:0] $end
+$var wire 1 ' host_req $end
+$var wire 16 ( host_wdata [15:0] $end
+$var wire 1 ) host_write $end
+$var wire 10 * jp [9:0] $end
+$var wire 2 + mask [1:0] $end
+$var wire 2 , offer [1:0] $end
+$var wire 3 - owner [2:0] $end
+$var wire 39 . owners [38:0] $end
+$var wire 2 / poll [1:0] $end
+$var wire 1 0 raw $end
+$var wire 1 1 rst_n $end
+$var wire 1 2 run $end
+$var wire 32 3 tx_data [31:0] $end
+$var wire 32 4 wait_max [31:0] $end
+$var wire 16 5 y [15:0] $end
+$var wire 16 6 x [15:0] $end
+$var wire 6 7 tx_next [5:0] $end
+$var wire 32 8 tx_head [31:0] $end
+$var wire 6 9 tx_count [5:0] $end
+$var wire 2 : timeout_evt [1:0] $end
+$var wire 2 ; tick [1:0] $end
+$var wire 7 < successor_pc [6:0] $end
+$var wire 2 = stop_evt [1:0] $end
+$var wire 16 > slot_word [15:0] $end
+$var wire 1 ? slot_valid $end
+$var wire 7 @ slot_pc [6:0] $end
+$var wire 2 A slot_lane [1:0] $end
+$var wire 2 B slot [1:0] $end
+$var wire 18 C samples [17:0] $end
+$var wire 6 D rx_next [5:0] $end
+$var wire 32 E rx_head [31:0] $end
+$var wire 6 F rx_count [5:0] $end
+$var wire 1 G running $end
+$var wire 2 H pushed [1:0] $end
+$var wire 2 I push_req [1:0] $end
+$var wire 32 J push_data [31:0] $end
+$var wire 2 K pulled [1:0] $end
+$var wire 2 L pull_req [1:0] $end
+$var wire 8 M prime_addr [7:0] $end
+$var wire 2 N polled [1:0] $end
+$var wire 2 O pin_write [1:0] $end
+$var wire 2 P pin_owner [1:0] $end
+$var wire 2 Q pin_mode [1:0] $end
+$var wire 5 R pin_id [4:0] $end
+$var wire 14 S pc [13:0] $end
+$var wire 32 T osr [31:0] $end
+$var wire 2 U offered [1:0] $end
+$var wire 1 V mem_we $end
+$var wire 16 W mem_wdata [15:0] $end
+$var wire 16 X mem_rdata [15:0] $end
+$var wire 1 Y mem_en $end
+$var wire 8 Z mem_addr [7:0] $end
+$var wire 32 [ isr [31:0] $end
+$var wire 16 \ host_word [15:0] $end
+$var wire 1 ] host_valid $end
+$var wire 8 ^ host_tag [7:0] $end
+$var wire 16 _ frac [15:0] $end
+$var wire 2 ` fault_evt [1:0] $end
+$var wire 2 a fault [1:0] $end
+$var wire 16 b events [15:0] $end
+$var wire 2 c enabled [1:0] $end
+$var wire 2 d done_evt [1:0] $end
+$var wire 2 e done [1:0] $end
+$var wire 8 f delay [7:0] $end
+$var wire 16 g count [15:0] $end
+$var wire 2 h commit [1:0] $end
+$var wire 2 i blocked [1:0] $end
+$var wire 2 j block_evt [1:0] $end
+$var wire 2 k attempt [1:0] $end
+$var wire 32 l age [31:0] $end
+$var parameter 1 m BANK_ID $end
+$var reg 16 n error [15:0] $end
+$var reg 1 o s1 $end
+$var reg 1 p s2 $end
+$var reg 1 q tx $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+0m
+$end
+#183326
+$dumpvars
+0q
+0p
+0o
+b0 n
+b0 l
+b0 k
+b0 j
+b0 i
+b0 h
+b0 g
+b1 f
+b0 e
+b0 d
+b0 c
+b0 b
+b0 a
+b0 `
+b0 _
+b1 ^
+0]
+b1000000000000101 \
+b0 [
+b10000001 Z
+0Y
+b1000000000000101 X
+b1 W
+0V
+b0 U
+b0 T
+b1 S
+b101 R
+b0 Q
+b0 P
+b0 O
+b0 N
+b0 M
+b0 L
+b0 K
+b0 J
+b0 I
+b0 H
+0G
+b0 F
+bx E
+b0 D
+b0 C
+b0 B
+b0 A
+b1 @
+0?
+b1000000000000101 >
+b0 =
+b0 <
+b0 ;
+b0 :
+b0 9
+bx 8
+b0 7
+b0 6
+b0 5
+b110000000000000000 4
+b10010001101000101011001111000 3
+12
+11
+00
+b0 /
+b1 .
+b1 -
+b0 ,
+b11 +
+b0 *
+0)
+b1 (
+0'
+b10000001 &
+0%
+b0 $
+1#
+b1000000000000000100000000 "
+0!
+$end
+#191659
+1Y
+b0 Z
+1G
+b0 f
+b0 S
+b11 c
+1!
+#199992
+02
+0!
+#208325
+b1 <
+b1 O
+b1 Q
+b1 h
+b1 k
+b1 ;
+b1 B
+b10000000 Z
+b0 @
+1?
+b10000000 M
+b0 ^
+b1000000100100101 >
+b1000000100100101 \
+b1000000100100101 X
+1!
+#216658
+0!
+#224991
+b10 j
+b10 ;
+b0 O
+b0 <
+b0 h
+b0 R
+b10 B
+b0 Q
+b1 Z
+b1 P
+b1 A
+b10 k
+1q
+b101000010000000 >
+b101000010000000 \
+b101000010000000 X
+b1 M
+b10000000 ^
+b1 f
+b1 S
+1!
+#233324
+0!
+#241657
+b0 k
+b0 =
+b1 ;
+b0 j
+b0 b
+b0 `
+b1 <
+b1 B
+b101 R
+b10000000 Z
+b0 P
+b0 A
+b1 @
+b10000000000000000 l
+b10 i
+b10000000 M
+b1 ^
+b1000000000000101 >
+b1000000000000101 \
+b1000000000000101 X
+1!
+#249990
+0!
+#258323
+b0 =
+b10 j
+b0 b
+b0 `
+b10 ;
+b0 <
+b0 h
+b0 R
+b10 B
+b1 Z
+b1 P
+b1 A
+b0 @
+b10 k
+b101000010000000 >
+b101000010000000 \
+b101000010000000 X
+b1 M
+b10000000 ^
+b0 f
+1!
+#266656
+0!
+#274989
+b1 k
+b1 O
+b1 ;
+b0 =
+b1 h
+b0 `
+b0 j
+b10 <
+b0 b
+b0 :
+b1 B
+b101 R
+b10000000 Z
+b0 P
+b0 A
+b1 @
+b100000000000000000 l
+b10000000 M
+b1 ^
+b1000000000000101 >
+b1000000000000101 \
+b1000000000000101 X
+1!
+#283322
+0!
+#291655
+b10 :
+b0 h
+b10 =
+b10 k
+b0 j
+b100010000000 b
+b10 `
+b10 ;
+b0 O
+b0 <
+b0 R
+b10 B
+b10 Z
+b1 P
+b1 A
+b0 @
+0q
+b101000010000000 >
+b101000010000000 \
+b101000010000000 X
+b10 M
+b10000000 ^
+b10 S
+1!
+#299988
+0!
+#308321
+b1 h
+b0 =
+b0 j
+b0 `
+b1 k
+b0 <
+b0 b
+b0 :
+b1 ;
+b1 B
+b10000000 Z
+b0 P
+b0 A
+b10 @
+b0 l
+b0 i
+b10 a
+b10000000 M
+b10 ^
+b1000000000000 >
+b1000000000000 \
+b1000000000000 X
+b100010000000 n
+1!
+#316654
+0!
+#324987
+b0 h
+b0 k
+b0 j
+b0 ;
+b10 B
+b0 Z
+b1 P
+b1 A
+b0 @
+b101000010000000 >
+b101000010000000 \
+b101000010000000 X
+b0 M
+b10000000 ^
+b0 S
+1!
+#333320
+0!
+#341653
+b1 <
+b1 O
+b1 Q
+b0 =
+b1 h
+b0 b
+b0 `
+b1 k
+b1 ;
+b1 B
+b101 R
+b10000000 Z
+b0 P
+b0 A
+b10000000 M
+b0 ^
+b1000000100100101 >
+b1000000100100101 \
+b1000000100100101 X
+1!
+#349986
+0!
+#358319
+b0 ;
+b0 O
+b0 <
+b0 h
+b0 R
+b10 B
+b0 Q
+b1 Z
+b1 P
+b1 A
+b0 k
+1q
+b101000010000000 >
+b101000010000000 \
+b101000010000000 X
+b1 M
+b10000000 ^
+b1 f
+b1 S
+1!
+#366652
+$dumpoff
+xq
+xp
+xo
+bx n
+bx l
+bx k
+bx j
+bx i
+bx h
+bx g
+bx f
+bx e
+bx d
+bx c
+bx b
+bx a
+bx `
+bx _
+bx ^
+x]
+bx \
+bx [
+bx Z
+xY
+bx X
+bx W
+xV
+bx U
+bx T
+bx S
+bx R
+bx Q
+bx P
+bx O
+bx N
+bx M
+bx L
+bx K
+bx J
+bx I
+bx H
+xG
+bx F
+bx E
+bx D
+bx C
+bx B
+bx A
+bx @
+x?
+bx >
+bx =
+bx <
+bx ;
+bx :
+bx 9
+bx 8
+bx 7
+bx 6
+bx 5
+bx 4
+bx 3
+x2
+x1
+x0
+bx /
+bx .
+bx -
+bx ,
+bx +
+bx *
+x)
+bx (
+x'
+bx &
+x%
+bx $
+x#
+bx "
+x!
+$end
+0!

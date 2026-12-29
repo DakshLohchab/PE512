@@ -11,7 +11,7 @@ VERILATOR ?= verilator-cli
 
 .PHONY: help setup doctor lint sim verify check quick full
 help:
-	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | check-fetch | check-decode | check-decode-mutations | check-lane | check-lane-mutations | check-lane-synth | quick | full'
+	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | check-fetch | check-decode | check-decode-mutations | check-lane | check-lane-mutations | check-lane-synth | check-pair | check-pair-mutations | check-pair-synth | quick | full'
 	@echo 'See docs/systemverilog.md for custom DUTs and waveform locations.'
 
 setup:
@@ -205,3 +205,13 @@ check-lane:
 	test -s $(LANE_BUILD)/coverage.json && test "$$(wc -l < $(LANE_BUILD)/observed.csv)" -eq 14741
 	python -c 'import xml.etree.ElementTree as ET; case, = ET.parse("$(LANE_BUILD)/results.xml").iter("testcase"); assert case.get("classname") == "verification.check_lane" and case.get("name") == "lane" and len(case) == 0'
 	@echo "PASS: Phase 2.4 lane checks"
+
+.PHONY: check-pair check-pair-mutations check-pair-synth
+check-pair:
+	VERILATOR="$(VERILATOR)" python verification/run_pair.py clean
+
+check-pair-mutations:
+	python verification/run_pair.py mutations
+
+check-pair-synth:
+	python verification/check_pair_synth.py "$(YOSYS)"

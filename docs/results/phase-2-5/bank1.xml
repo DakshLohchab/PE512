@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="512" />
+    <testcase name="pair" classname="verification.check_pair" file="/workspace/PE512/verification/check_pair.py" lineno="728" time="23.302994966506958" sim_time_ns="580518.445" ratio_time="24911.752580918048" />
+  </testsuite>
+</testsuites>
