@@ -11,7 +11,7 @@ VERILATOR ?= verilator-cli
 
 .PHONY: help setup doctor lint sim verify check quick full
 help:
-	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | check-fetch | check-decode | check-decode-mutations | check-lane | check-lane-mutations | check-lane-synth | check-pair | check-pair-mutations | check-pair-synth | check-core | check-core-mutations | check-core-synth | check-spi | check-spi-mutations | check-spi-synth | quick | full'
+	@echo 'make setup | doctor | lint | sim | verify | check | check-fifo | check-fetch | check-decode | check-decode-mutations | check-lane | check-lane-mutations | check-lane-synth | check-pair | check-pair-mutations | check-pair-synth | check-core | check-core-mutations | check-core-synth | check-spi | check-spi-mutations | check-spi-synth | check-controller | check-controller-mutations | check-controller-synth | quick | full'
 	@echo 'See docs/systemverilog.md for custom DUTs and waveform locations.'
 
 setup:
@@ -250,3 +250,35 @@ check-spi-mutations:
 
 check-spi-synth:
 	python verification/check_spi_synth.py "$(YOSYS)"
+
+CTRL := build/phase28
+CTRL_RTL := $(wildcard rtl/*.sv)
+CTRL_SIM := $(CTRL_RTL) verification/pe512_fetch_memory.sv verification/controller_fixture.sv
+.PHONY: check-controller check-controller-mutations check-controller-synth
+check-controller:
+	python -c 'import sys; sys.exit(not __debug__)'
+	rm -rf $(CTRL)/run $(CTRL)/native $(CTRL)/checks $(CTRL)/model
+	mkdir -p $(CTRL)/checks
+	python verification/vectors/controller_cases.py $(CTRL)/model
+	echo "179f59554f80076b6d4c0d0fe9036403a3f6ec3858a06107541402a0f86d7cc4  $(CTRL)/model/controller.csv" | sha256sum -c -
+	$(MAKE) lint TOP=pe512_controller SOURCES="$(CTRL_RTL)"
+	$(MAKE) lint TOP=controller_fixture SOURCES="$(CTRL_SIM)"
+	iverilog -g2012 -Wall -s tb_controller -o $(CTRL)/checks/stub rtl/pe512_mgmt_spi.sv verification/controller_stub.sv verification/tb_controller.sv
+	cd $(CTRL)/checks && { timeout 30 vvp stub >stub.log 2>&1; test $$? = 1; } && grep -F 'cmd=72000001 expected irq=1 got uo=02' stub.log && mv boot.vcd stub.vcd
+	$(MAKE) sim TB_TOP=tb_controller SOURCES="$(CTRL_SIM)" TB=verification/tb_controller.sv OUT=$(CTRL)/checks
+	COCOTB_RANDOM_SEED=280512 $(MAKE) verify TOP=controller_fixture SOURCES="$(CTRL_SIM)" TEST_MODULE=verification.check_controller OUT=$(CTRL)/checks
+	test -s $(CTRL)/checks/boot.vcd && test -s $(CTRL)/checks/cocotb/controller_fixture.fst
+	python -c 'import xml.etree.ElementTree as ET; t,=ET.parse("$(CTRL)/checks/results.xml").iter("testcase"); assert t.get("name")=="retention" and not len(t)'
+	$(VERILATOR) --cc --exe --build -j 2 --assert -Wall --top-module controller_fixture --Mdir $(CTRL)/native $(CTRL_SIM) $(abspath verification/controller.cpp)
+	python -u verification/controller_trace.py
+	cmp $(CTRL)/model/controller.csv $(CTRL)/run/observed.csv
+	python -u verification/controller_sweep.py
+	python -u verification/controller_boundaries.py
+	python -u verification/controller_service.py
+	@echo "PASS controller"
+
+check-controller-mutations:
+	python -u verification/controller_mutations.py
+
+check-controller-synth:
+	python -u verification/controller_synth.py "$(YOSYS)"

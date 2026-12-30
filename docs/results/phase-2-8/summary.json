@@ -1,0 +1,456 @@
+{
+  "revision": "fcfe08ae47ca9f65de8f295dd193fdb82ab57fc2",
+  "decision": "PASS logical Phase 2.8 only",
+  "native_edges": 25029900,
+  "native_frames": 28754,
+  "compared_files": 26,
+  "observed_sha256": "179f59554f80076b6d4c0d0fe9036403a3f6ec3858a06107541402a0f86d7cc4",
+  "trace_runs": {
+    "control": {
+      "edges": 21566,
+      "frames": 43,
+      "sha256": "0fae9cf0e0fc5ca5a7b76104c4994a4116c770aae36b270e6608253b51bfe926"
+    },
+    "priority": {
+      "edges": 70828,
+      "frames": 141,
+      "sha256": "bafb54493f4bf6e1e538acdd5f499be0594c4329328373b8c93221ceec80980d"
+    },
+    "boot": {
+      "edges": 2047199,
+      "frames": 1069,
+      "sha256": "8d4d45a7ae48acb117018a1db3ce1790e1c2611e8c97cc7557e4a81d22c2d03c"
+    },
+    "masks": {
+      "edges": 439315,
+      "frames": 876,
+      "sha256": "ec25e3a728dae6b656df2276124960a11c28947ea8b7b673aa00cc71b48caf09"
+    },
+    "tie-0-0": {
+      "edges": 65736,
+      "frames": 131,
+      "sha256": "b3c150bb0c51804d9a3f4dc686efa0ef2b42eb8aad77110cde043e1640f72fb4"
+    },
+    "tie-1-0": {
+      "edges": 67742,
+      "frames": 135,
+      "sha256": "a26ee5b811a087c7700bc1e5f8808cd5f559428c60ebee080df30c557e33b0ea"
+    },
+    "tie-0-1": {
+      "edges": 65736,
+      "frames": 131,
+      "sha256": "86201315a62a5b123221d1347e2c536e6ad1fd729a18ba72492dcba2d0482757"
+    },
+    "tie-1-1": {
+      "edges": 67742,
+      "frames": 135,
+      "sha256": "5ec4ae0df0d59d9c492950519496498163c795803efb261b32dbf7ef17e7bd1c"
+    },
+    "matrix-0": {
+      "edges": 4108790,
+      "frames": 8193,
+      "sha256": "768a8ee600bdcf60fa51dce60987223827c7261401001b5392def771d110da0f"
+    },
+    "matrix-1": {
+      "edges": 4366561,
+      "frames": 8707,
+      "sha256": "543e2dc55b0e5432322068c3c884b7d18c88a69ad0ce499b919a11e41e466851"
+    },
+    "case400": {
+      "edges": 132937,
+      "frames": 265,
+      "sha256": "5537d4e237517c9c64b39b6267b4f334030caa1050c508ba1d12e613d7bbc6a1"
+    },
+    "irq": {
+      "edges": 214643,
+      "frames": 428,
+      "sha256": "c865dcb8e5f8ef5926191266246c8800d14eaf903334eec0f996e3c354779eff"
+    },
+    "retained": {
+      "edges": 776325,
+      "frames": 1548,
+      "sha256": "a863b08d56d24d476ad72be4a48d4777602aeace2d8eb91158e186d8bac7ee31"
+    },
+    "540": {
+      "edges": 2107679,
+      "frames": 1181,
+      "sha256": "1f5872677acc9f535ab08dd6053a6472113183515b65ff95e96cd971c50a04ed"
+    },
+    "570": {
+      "edges": 2107619,
+      "frames": 1175,
+      "sha256": "373bdfcb2ca84d04fc0dff64a7f5927433d3a89944b783b2fff3559d5e3603a5"
+    },
+    "vary": {
+      "edges": 2107663,
+      "frames": 1178,
+      "sha256": "03c7a8e1fa1152c9183dcdc4cb73ed9f47d2374eb4b8a3f128e23857d488adf6"
+    },
+    "nop": {
+      "edges": 2107619,
+      "frames": 1175,
+      "sha256": "4510b65922a3e52e2464cd9f14ce2397b53bbdbcdffa310d38777d684cb9742c"
+    },
+    "571": {
+      "edges": 2046728,
+      "frames": 1068,
+      "sha256": "2e748ab26eeea618a4aa579a57dc3501d5c337cccfe6ce69729ce4220f3e2fbd"
+    },
+    "margin": {
+      "edges": 2107472,
+      "frames": 1175,
+      "sha256": "0827180df0e1fa8f4bd4430efeb0e699b307b5e903a2075288419c193da03c90"
+    }
+  },
+  "service": {
+    "540": {
+      "cycles": 61020,
+      "frames": 112,
+      "first_gap": 540,
+      "min_gap": 540,
+      "max_gap": 540,
+      "uart_bytes": [
+        11,
+        11
+      ],
+      "spi_words": 63,
+      "i2c_stops": 1,
+      "i2c_sr_count": 2,
+      "fifo_tx_min_max_rx_min_max": [
+        [
+          2,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          4,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          0,
+          1
+        ]
+      ],
+      "blocks": 0,
+      "nops": [],
+      "margin": [
+        [
+          7684,
+          4,
+          0,
+          1
+        ],
+        [
+          8100,
+          0,
+          4,
+          2
+        ],
+        [
+          8640,
+          0,
+          4,
+          3
+        ],
+        [
+          8644,
+          4,
+          0,
+          2
+        ]
+      ]
+    },
+    "570": {
+      "cycles": 60960,
+      "frames": 106,
+      "first_gap": 570,
+      "min_gap": 570,
+      "max_gap": 570,
+      "uart_bytes": [
+        11,
+        11
+      ],
+      "spi_words": 63,
+      "i2c_stops": 1,
+      "i2c_sr_count": 2,
+      "fifo_tx_min_max_rx_min_max": [
+        [
+          2,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          4,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          0,
+          1
+        ]
+      ],
+      "blocks": 0,
+      "nops": [],
+      "margin": [
+        [
+          7684,
+          4,
+          0,
+          1
+        ],
+        [
+          8550,
+          0,
+          4,
+          2
+        ],
+        [
+          8644,
+          4,
+          0,
+          1
+        ]
+      ]
+    },
+    "vary": {
+      "cycles": 61004,
+      "frames": 109,
+      "first_gap": 540,
+      "min_gap": 540,
+      "max_gap": 570,
+      "uart_bytes": [
+        11,
+        11
+      ],
+      "spi_words": 63,
+      "i2c_stops": 1,
+      "i2c_sr_count": 2,
+      "fifo_tx_min_max_rx_min_max": [
+        [
+          2,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          4,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          0,
+          1
+        ]
+      ],
+      "blocks": 0,
+      "nops": [],
+      "margin": [
+        [
+          7684,
+          4,
+          0,
+          1
+        ],
+        [
+          8310,
+          0,
+          4,
+          2
+        ],
+        [
+          8644,
+          4,
+          0,
+          1
+        ]
+      ]
+    },
+    "nop": {
+      "cycles": 60960,
+      "frames": 106,
+      "first_gap": 570,
+      "min_gap": 570,
+      "max_gap": 570,
+      "uart_bytes": [
+        11,
+        11
+      ],
+      "spi_words": 63,
+      "i2c_stops": 1,
+      "i2c_sr_count": 2,
+      "fifo_tx_min_max_rx_min_max": [
+        [
+          2,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          0,
+          1
+        ]
+      ],
+      "blocks": 0,
+      "nops": [
+        0,
+        24,
+        48,
+        72,
+        96
+      ],
+      "margin": [
+        [
+          7684,
+          4,
+          0,
+          1
+        ],
+        [
+          8550,
+          0,
+          4,
+          2
+        ],
+        [
+          8644,
+          4,
+          0,
+          1
+        ]
+      ]
+    },
+    "margin": {
+      "cycles": 60813,
+      "frames": 106,
+      "first_gap": 540,
+      "min_gap": 540,
+      "max_gap": 570,
+      "uart_bytes": [
+        11,
+        11
+      ],
+      "spi_words": 63,
+      "i2c_stops": 1,
+      "i2c_sr_count": 2,
+      "fifo_tx_min_max_rx_min_max": [
+        [
+          2,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          0,
+          1
+        ]
+      ],
+      "blocks": 0,
+      "nops": [
+        12
+      ],
+      "margin": [
+        [
+          7684,
+          4,
+          0,
+          0
+        ],
+        [
+          8403,
+          0,
+          4,
+          1
+        ],
+        [
+          8644,
+          4,
+          0,
+          0
+        ]
+      ]
+    },
+    "571": {
+      "abort": true,
+      "frames": [
+        {
+          "start": 4091330,
+          "rise": 4092307,
+          "word": 2046820367,
+          "edge": 2046156,
+          "shifted": 0,
+          "half": 15,
+          "bits": 32
+        },
+        {
+          "start": 4092472,
+          "rise": 4093449,
+          "word": 3496476672,
+          "edge": 2046727,
+          "shifted": 167772160,
+          "half": 15,
+          "bits": 32
+        }
+      ]
+    }
+  },
+  "legacy_mutants": 44,
+  "new_mutants": 14
+}

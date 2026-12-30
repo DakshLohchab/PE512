@@ -1,0 +1,175 @@
+{
+  "case400": {
+    "e0": 130891,
+    "relative": {
+      "0": {
+        "slot": 0,
+        "commit": 0,
+        "offer_grant": 0,
+        "poll_grant": 0,
+        "pull_grant": 0,
+        "push_grant": 0,
+        "mem_en": 0,
+        "rx_data": 0,
+        "word": 1879048197,
+        "tx0": 4,
+        "rx2": 0,
+        "reply": 0,
+        "uo": 2
+      },
+      "1": {
+        "slot": 0,
+        "commit": 0,
+        "offer_grant": 0,
+        "poll_grant": 0,
+        "pull_grant": 0,
+        "push_grant": 0,
+        "mem_en": 3,
+        "rx_data": 0,
+        "word": 0,
+        "tx0": 4,
+        "rx2": 0,
+        "reply": 0,
+        "uo": 2
+      },
+      "2": {
+        "slot": 5,
+        "commit": 4,
+        "offer_grant": 0,
+        "poll_grant": 0,
+        "pull_grant": 0,
+        "push_grant": 0,
+        "mem_en": 3,
+        "rx_data": 0,
+        "word": 0,
+        "tx0": 4,
+        "rx2": 0,
+        "reply": 0,
+        "uo": 2
+      },
+      "34": {
+        "slot": 5,
+        "commit": 4,
+        "offer_grant": 0,
+        "poll_grant": 0,
+        "pull_grant": 0,
+        "push_grant": 4,
+        "mem_en": 3,
+        "rx_data": 0,
+        "word": 0,
+        "tx0": 4,
+        "rx2": 1,
+        "reply": 0,
+        "uo": 4
+      },
+      "500": {
+        "slot": 5,
+        "commit": 1,
+        "offer_grant": 0,
+        "poll_grant": 0,
+        "pull_grant": 0,
+        "push_grant": 0,
+        "mem_en": 3,
+        "rx_data": 0,
+        "word": 0,
+        "tx0": 4,
+        "rx2": 1,
+        "reply": 0,
+        "uo": 4
+      },
+      "501": {
+        "slot": 10,
+        "commit": 0,
+        "offer_grant": 0,
+        "poll_grant": 0,
+        "pull_grant": 0,
+        "push_grant": 0,
+        "mem_en": 3,
+        "rx_data": 0,
+        "word": 0,
+        "tx0": 4,
+        "rx2": 1,
+        "reply": 0,
+        "uo": 4
+      },
+      "502": {
+        "slot": 5,
+        "commit": 1,
+        "offer_grant": 0,
+        "poll_grant": 4,
+        "pull_grant": 1,
+        "push_grant": 0,
+        "mem_en": 3,
+        "rx_data": 8705,
+        "word": 3569925871,
+        "tx0": 3,
+        "rx2": 0,
+        "reply": 71836161,
+        "uo": 6
+      },
+      "503": {
+        "slot": 10,
+        "commit": 0,
+        "offer_grant": 0,
+        "poll_grant": 0,
+        "pull_grant": 0,
+        "push_grant": 0,
+        "mem_en": 3,
+        "rx_data": 0,
+        "word": 0,
+        "tx0": 3,
+        "rx2": 0,
+        "reply": 71836161,
+        "uo": 6
+      }
+    },
+    "retry": 92274688
+  },
+  "irq": [
+    {
+      "edge": 195084,
+      "sources": 0,
+      "irq": 0
+    },
+    {
+      "edge": 197592,
+      "sources": 1,
+      "irq": 1
+    },
+    {
+      "edge": 200099,
+      "sources": 2,
+      "irq": 1
+    },
+    {
+      "edge": 202607,
+      "sources": 3,
+      "irq": 1
+    },
+    {
+      "edge": 205616,
+      "sources": 4,
+      "irq": 1
+    },
+    {
+      "edge": 208625,
+      "sources": 5,
+      "irq": 1
+    },
+    {
+      "edge": 211634,
+      "sources": 6,
+      "irq": 1
+    },
+    {
+      "edge": 214643,
+      "sources": 7,
+      "irq": 1
+    }
+  ],
+  "memory": {
+    "rewrites": 4,
+    "denied_gaps": 4,
+    "retained_reads": 1024
+  }
+}
