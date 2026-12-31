@@ -1,0 +1,115 @@
+python -c 'import sys; sys.exit(not __debug__)'
+rm -rf build/phase28/run build/phase28/native build/phase28/checks build/phase28/model
+mkdir -p build/phase28/checks
+python verification/vectors/controller_cases.py build/phase28/model
+control 43 21566
+priority 141 70828
+boot 1069 2047199
+PASS 1253
+echo "179f59554f80076b6d4c0d0fe9036403a3f6ec3858a06107541402a0f86d7cc4  build/phase28/model/controller.csv" | sha256sum -c -
+build/phase28/model/controller.csv: OK
+make lint TOP=pe512_controller SOURCES="rtl/pe512_controller.sv rtl/pe512_core.sv rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_fetch_bank.sv rtl/pe512_fifo.sv rtl/pe512_inputs.sv rtl/pe512_known.sv rtl/pe512_lane.sv rtl/pe512_managed_core.sv rtl/pe512_mgmt_spi.sv rtl/pe512_pair.sv rtl/pe512_pins.sv rtl/pe512_xfer.sv"
+make[1]: Entering directory '/workspace/phase3-check/base'
+verilator-cli --lint-only -Wall --assert --top-module pe512_controller rtl/pe512_controller.sv rtl/pe512_core.sv rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_fetch_bank.sv rtl/pe512_fifo.sv rtl/pe512_inputs.sv rtl/pe512_known.sv rtl/pe512_lane.sv rtl/pe512_managed_core.sv rtl/pe512_mgmt_spi.sv rtl/pe512_pair.sv rtl/pe512_pins.sv rtl/pe512_xfer.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.539 MB sources in 15 modules, into 0.826 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.335 s (elab=0.034, cvt=0.256, bld=0.000); cpu 0.330 s on 1 threads; alloced 15.023 MB
+make[1]: Leaving directory '/workspace/phase3-check/base'
+make lint TOP=controller_fixture SOURCES="rtl/pe512_controller.sv rtl/pe512_core.sv rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_fetch_bank.sv rtl/pe512_fifo.sv rtl/pe512_inputs.sv rtl/pe512_known.sv rtl/pe512_lane.sv rtl/pe512_managed_core.sv rtl/pe512_mgmt_spi.sv rtl/pe512_pair.sv rtl/pe512_pins.sv rtl/pe512_xfer.sv verification/pe512_fetch_memory.sv verification/controller_fixture.sv"
+make[1]: Entering directory '/workspace/phase3-check/base'
+verilator-cli --lint-only -Wall --assert --top-module controller_fixture rtl/pe512_controller.sv rtl/pe512_core.sv rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_fetch_bank.sv rtl/pe512_fifo.sv rtl/pe512_inputs.sv rtl/pe512_known.sv rtl/pe512_lane.sv rtl/pe512_managed_core.sv rtl/pe512_mgmt_spi.sv rtl/pe512_pair.sv rtl/pe512_pins.sv rtl/pe512_xfer.sv verification/pe512_fetch_memory.sv verification/controller_fixture.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.650 MB sources in 17 modules, into 0.997 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.669 s (elab=0.059, cvt=0.454, bld=0.000); cpu 0.655 s on 1 threads; alloced 15.500 MB
+make[1]: Leaving directory '/workspace/phase3-check/base'
+iverilog -g2012 -Wall -s tb_controller -o build/phase28/checks/stub rtl/pe512_mgmt_spi.sv verification/controller_stub.sv verification/tb_controller.sv
+cd build/phase28/checks && { timeout 30 vvp stub >stub.log 2>&1; test $? = 1; } && grep -F 'cmd=72000001 expected irq=1 got uo=02' stub.log && mv boot.vcd stub.vcd
+FATAL: verification/tb_controller.sv:32: cmd=72000001 expected irq=1 got uo=02
+make sim TB_TOP=tb_controller SOURCES="rtl/pe512_controller.sv rtl/pe512_core.sv rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_fetch_bank.sv rtl/pe512_fifo.sv rtl/pe512_inputs.sv rtl/pe512_known.sv rtl/pe512_lane.sv rtl/pe512_managed_core.sv rtl/pe512_mgmt_spi.sv rtl/pe512_pair.sv rtl/pe512_pins.sv rtl/pe512_xfer.sv verification/pe512_fetch_memory.sv verification/controller_fixture.sv" TB=verification/tb_controller.sv OUT=build/phase28/checks
+make[1]: Entering directory '/workspace/phase3-check/base'
+mkdir -p build/phase28/checks
+iverilog -g2012 -Wall -s tb_controller -o build/phase28/checks/sim.vvp rtl/pe512_controller.sv rtl/pe512_core.sv rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_fetch_bank.sv rtl/pe512_fifo.sv rtl/pe512_inputs.sv rtl/pe512_known.sv rtl/pe512_lane.sv rtl/pe512_managed_core.sv rtl/pe512_mgmt_spi.sv rtl/pe512_pair.sv rtl/pe512_pins.sv rtl/pe512_xfer.sv verification/pe512_fetch_memory.sv verification/controller_fixture.sv verification/tb_controller.sv
+cd build/phase28/checks && timeout 60s vvp sim.vvp
+VCD info: dumpfile boot.vcd opened for output.
+PASS partial boot
+verification/tb_controller.sv:48: $finish called at 48016000 (1ps)
+make[1]: Leaving directory '/workspace/phase3-check/base'
+COCOTB_RANDOM_SEED=280512 make verify TOP=controller_fixture SOURCES="rtl/pe512_controller.sv rtl/pe512_core.sv rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_fetch_bank.sv rtl/pe512_fifo.sv rtl/pe512_inputs.sv rtl/pe512_known.sv rtl/pe512_lane.sv rtl/pe512_managed_core.sv rtl/pe512_mgmt_spi.sv rtl/pe512_pair.sv rtl/pe512_pins.sv rtl/pe512_xfer.sv verification/pe512_fetch_memory.sv verification/controller_fixture.sv" TEST_MODULE=verification.check_controller OUT=build/phase28/checks
+make[1]: Entering directory '/workspace/phase3-check/base'
+mkdir -p build/phase28/checks
+VERILOG_SOURCES="/workspace/phase3-check/base/rtl/pe512_controller.sv /workspace/phase3-check/base/rtl/pe512_core.sv /workspace/phase3-check/base/rtl/pe512_decode.sv /workspace/phase3-check/base/rtl/pe512_execute_comb.sv /workspace/phase3-check/base/rtl/pe512_fetch_bank.sv /workspace/phase3-check/base/rtl/pe512_fifo.sv /workspace/phase3-check/base/rtl/pe512_inputs.sv /workspace/phase3-check/base/rtl/pe512_known.sv /workspace/phase3-check/base/rtl/pe512_lane.sv /workspace/phase3-check/base/rtl/pe512_managed_core.sv /workspace/phase3-check/base/rtl/pe512_mgmt_spi.sv /workspace/phase3-check/base/rtl/pe512_pair.sv /workspace/phase3-check/base/rtl/pe512_pins.sv /workspace/phase3-check/base/rtl/pe512_xfer.sv /workspace/phase3-check/base/verification/pe512_fetch_memory.sv /workspace/phase3-check/base/verification/controller_fixture.sv" make -B -f "$(cocotb-config --makefiles)/Makefile.sim" SIM=icarus TOPLEVEL_LANG=verilog \
+	COCOTB_TOPLEVEL=controller_fixture \
+	COCOTB_TEST_MODULES=verification.check_controller SIM_BUILD=build/phase28/checks/cocotb \
+	COCOTB_RESULTS_FILE=build/phase28/checks/results.xml WAVES=1 build/phase28/checks/results.xml
+make[2]: Entering directory '/workspace/phase3-check/base'
+mkdir -p build/phase28/checks/cocotb
+/workspace/phase3-check/base/.tools/usr/bin/iverilog -o build/phase28/checks/cocotb/sim.vvp -s controller_fixture -g2012 -f build/phase28/checks/cocotb/cmds.f -s cocotb_iverilog_dump  /workspace/phase3-check/base/rtl/pe512_controller.sv /workspace/phase3-check/base/rtl/pe512_core.sv /workspace/phase3-check/base/rtl/pe512_decode.sv /workspace/phase3-check/base/rtl/pe512_execute_comb.sv /workspace/phase3-check/base/rtl/pe512_fetch_bank.sv /workspace/phase3-check/base/rtl/pe512_fifo.sv /workspace/phase3-check/base/rtl/pe512_inputs.sv /workspace/phase3-check/base/rtl/pe512_known.sv /workspace/phase3-check/base/rtl/pe512_lane.sv /workspace/phase3-check/base/rtl/pe512_managed_core.sv /workspace/phase3-check/base/rtl/pe512_mgmt_spi.sv /workspace/phase3-check/base/rtl/pe512_pair.sv /workspace/phase3-check/base/rtl/pe512_pins.sv /workspace/phase3-check/base/rtl/pe512_xfer.sv /workspace/phase3-check/base/verification/pe512_fetch_memory.sv /workspace/phase3-check/base/verification/controller_fixture.sv build/phase28/checks/cocotb/cocotb_iverilog_dump.v
+rm -f build/phase28/checks/results.xml
+COCOTB_TEST_MODULES=verification.check_controller COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=controller_fixture TOPLEVEL_LANG=verilog \
+         /workspace/phase3-check/base/.tools/usr/bin/vvp -M /workspace/PE512/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   build/phase28/checks/cocotb/sim.vvp -fst  
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /workspace/PE512/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 280512
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /workspace/PE512/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running verification.check_controller.retention (1/1)
+PASS two cold lifetimes, physical X masking, reset and disable before return
+135584.00ns INFO     cocotb.regression                  verification.check_controller.retention passed
+135584.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** verification.check_controller.retention   PASS      135584.00           1.10     123235.03  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                        135584.00           1.10     122842.94  **
+                                                        *************************************************************************************************
+FST info: dumpfile build/phase28/checks/cocotb/controller_fixture.fst opened for output.
+make[2]: Leaving directory '/workspace/phase3-check/base'
+make[1]: Leaving directory '/workspace/phase3-check/base'
+test -s build/phase28/checks/boot.vcd && test -s build/phase28/checks/cocotb/controller_fixture.fst
+python -c 'import xml.etree.ElementTree as ET; t,=ET.parse("build/phase28/checks/results.xml").iter("testcase"); assert t.get("name")=="retention" and not len(t)'
+verilator-cli --cc --exe --build -j 2 --assert -Wall --top-module controller_fixture --Mdir build/phase28/native rtl/pe512_controller.sv rtl/pe512_core.sv rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_fetch_bank.sv rtl/pe512_fifo.sv rtl/pe512_inputs.sv rtl/pe512_known.sv rtl/pe512_lane.sv rtl/pe512_managed_core.sv rtl/pe512_mgmt_spi.sv rtl/pe512_pair.sv rtl/pe512_pins.sv rtl/pe512_xfer.sv verification/pe512_fetch_memory.sv verification/controller_fixture.sv /workspace/phase3-check/base/verification/controller.cpp
+make[1]: Entering directory '/workspace/phase3-check/base/build/phase28/native'
+c++ --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -Os  -c -o controller.o /workspace/phase3-check/base/verification/controller.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -c -o verilated.o /workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/verilated.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -c -o verilated_threads.o /workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/verilated_threads.cpp
+python /workspace/PE512/.venv/lib/python3.12/site-packages/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcontroller_fixture.cpp Vcontroller_fixture___024root__DepSet_h48912db7__0.cpp Vcontroller_fixture___024root__DepSet_h86ea18a4__0.cpp Vcontroller_fixture__ConstPool_0.cpp Vcontroller_fixture___024root__Slow.cpp Vcontroller_fixture___024root__DepSet_h48912db7__0__Slow.cpp Vcontroller_fixture___024root__DepSet_h86ea18a4__0__Slow.cpp Vcontroller_fixture__Syms.cpp > Vcontroller_fixture__ALL.cpp
+echo "" > Vcontroller_fixture__ALL.verilator_deplist.tmp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -c -o Vcontroller_fixture__ALL.o Vcontroller_fixture__ALL.cpp
+c++    controller.o verilated.o verilated_threads.o Vcontroller_fixture__ALL.a       -o Vcontroller_fixture
+rm Vcontroller_fixture__ALL.verilator_deplist.tmp
+make[1]: Leaving directory '/workspace/phase3-check/base/build/phase28/native'
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.650 MB sources in 17 modules, into 1.138 MB in 8 C++ files needing 0.001 MB
+- Verilator: Walltime 50.092 s (elab=0.041, cvt=0.786, bld=49.175); cpu 0.939 s on 2 threads; alloced 20.633 MB
+python -u verification/controller_trace.py
+PASS control 21566 43 0fae9cf0e0fc5ca5a7b76104c4994a4116c770aae36b270e6608253b51bfe926
+PASS priority 70828 141 bafb54493f4bf6e1e538acdd5f499be0594c4329328373b8c93221ceec80980d
+PASS boot 2047199 1069 8d4d45a7ae48acb117018a1db3ce1790e1c2611e8c97cc7557e4a81d22c2d03c
+cmp build/phase28/model/controller.csv build/phase28/run/observed.csv
+python -u verification/controller_sweep.py
+PASS masks 439315 876 ec25e3a728dae6b656df2276124960a11c28947ea8b7b673aa00cc71b48caf09
+PASS tie-0-0 65736 131 b3c150bb0c51804d9a3f4dc686efa0ef2b42eb8aad77110cde043e1640f72fb4
+PASS tie-1-0 67742 135 a26ee5b811a087c7700bc1e5f8808cd5f559428c60ebee080df30c557e33b0ea
+PASS tie-0-1 65736 131 86201315a62a5b123221d1347e2c536e6ad1fd729a18ba72492dcba2d0482757
+PASS tie-1-1 67742 135 5ec4ae0df0d59d9c492950519496498163c795803efb261b32dbf7ef17e7bd1c
+PASS matrix-0 4108790 8193 768a8ee600bdcf60fa51dce60987223827c7261401001b5392def771d110da0f
+PASS matrix-1 4366561 8707 543e2dc55b0e5432322068c3c884b7d18c88a69ad0ce499b919a11e41e466851
+python -u verification/controller_boundaries.py
+PASS case400 132937 265 5537d4e237517c9c64b39b6267b4f334030caa1050c508ba1d12e613d7bbc6a1
+PASS irq 214643 428 c865dcb8e5f8ef5926191266246c8800d14eaf903334eec0f996e3c354779eff
+PASS retained 776325 1548 a863b08d56d24d476ad72be4a48d4777602aeace2d8eb91158e186d8bac7ee31
+python -u verification/controller_service.py
+PASS 540 2107679 1181 1f5872677acc9f535ab08dd6053a6472113183515b65ff95e96cd971c50a04ed
+PASS external replay 540 61020 112 540 [[2, 4, 0, 0], [0, 0, 0, 1], [1, 4, 0, 2], [2, 4, 0, 1]] [(7684, 4, 0, 1), (8100, 0, 4, 2), (8640, 0, 4, 3), (8644, 4, 0, 2)]
+PASS 570 2107619 1175 373bdfcb2ca84d04fc0dff64a7f5927433d3a89944b783b2fff3559d5e3603a5
+PASS external replay 570 60960 106 570 [[2, 4, 0, 0], [0, 0, 0, 1], [1, 4, 0, 2], [2, 4, 0, 1]] [(7684, 4, 0, 1), (8550, 0, 4, 2), (8644, 4, 0, 1)]
+PASS vary 2107663 1178 03c7a8e1fa1152c9183dcdc4cb73ed9f47d2374eb4b8a3f128e23857d488adf6
+PASS external replay vary 61004 109 570 [[2, 4, 0, 0], [0, 0, 0, 1], [1, 4, 0, 2], [2, 4, 0, 1]] [(7684, 4, 0, 1), (8310, 0, 4, 2), (8644, 4, 0, 1)]
+PASS nop 2107619 1175 4510b65922a3e52e2464cd9f14ce2397b53bbdbcdffa310d38777d684cb9742c
+PASS external replay nop 60960 106 570 [[2, 4, 0, 0], [0, 0, 0, 1], [0, 4, 0, 2], [2, 4, 0, 1]] [(7684, 4, 0, 1), (8550, 0, 4, 2), (8644, 4, 0, 1)]
+PASS 571 2046728 1068 2e748ab26eeea618a4aa579a57dc3501d5c337cccfe6ce69729ce4220f3e2fbd
+PASS margin 2107472 1175 0827180df0e1fa8f4bd4430efeb0e699b307b5e903a2075288419c193da03c90
+PASS external replay margin 60813 106 570 [[2, 4, 0, 0], [0, 0, 0, 1], [0, 4, 0, 2], [2, 4, 0, 1]] [(7684, 4, 0, 0), (8403, 0, 4, 1), (8644, 4, 0, 0)]
+PASS controller

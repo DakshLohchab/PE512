@@ -1,0 +1,11 @@
+PASS 10ms-normal 2647314 2151 e4bba4d12f6f6bc93f33382b49c8e2727d117f0348a199c80ba96c7b6f45cef1
+10ms-normal {'cycles': 600655, 'frames': 1082, 'errors': [], 'uart_bytes': [115, 115], 'spi_words': 625, 'i2c_stops': 16, 'max_gap': 570, 'peer_sha256': 'f3ea9c9b4f49f0291e2ecad11a69bc8ee37becba2d05a21151b571ea55ca977c'}
+PASS 10ms-stretch 2647314 2151 e854970967bff170ffb97c4c9b3537c3e8c3ac75caad3487fa6968e854da7eeb
+10ms-stretch {'cycles': 600655, 'frames': 1082, 'errors': [], 'uart_bytes': [115, 115], 'spi_words': 625, 'i2c_stops': 16, 'max_gap': 570, 'peer_sha256': 'f3ea9c9b4f49f0291e2ecad11a69bc8ee37becba2d05a21151b571ea55ca977c'}
+matched peer samples stretch 600655
+PASS 10ms-nack 2647314 2151 b314efda7f74d4119e317ded3c790d46bed7374b2c9a5a286a87a9b4b5ff4bcc
+10ms-nack {'cycles': 600655, 'frames': 1082, 'errors': [(12483, 512)], 'uart_bytes': [115, 115], 'spi_words': 625, 'i2c_stops': 1, 'max_gap': 570, 'peer_sha256': 'f3ea9c9b4f49f0291e2ecad11a69bc8ee37becba2d05a21151b571ea55ca977c'}
+matched peer samples nack 600655
+PASS 10ms-timeout 2647314 2151 50c5165487ee07c4619ed918a2489bff3ff70a031b604480e8b569b0044ac3f8
+10ms-timeout {'cycles': 600655, 'frames': 1082, 'errors': [(7223, 8704)], 'uart_bytes': [115, 115], 'spi_words': 625, 'i2c_stops': 0, 'max_gap': 570, 'peer_sha256': 'f3ea9c9b4f49f0291e2ecad11a69bc8ee37becba2d05a21151b571ea55ca977c'}
+matched peer samples timeout 600655

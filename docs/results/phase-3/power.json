@@ -1,0 +1,36 @@
+[
+  {
+    "seed": 53,
+    "initial_known": "0xc773b97e",
+    "initial_word": "0xfb52",
+    "masked": 8,
+    "traffic": {
+      "edges": 61020,
+      "reports": 112,
+      "rx": [
+        0,
+        11,
+        62,
+        2
+      ],
+      "spi": 63
+    }
+  },
+  {
+    "seed": 191,
+    "initial_known": "0xc773b9f4",
+    "initial_word": "0xfbc8",
+    "masked": 8,
+    "traffic": {
+      "edges": 61020,
+      "reports": 112,
+      "rx": [
+        0,
+        11,
+        62,
+        2
+      ],
+      "spi": 63
+    }
+  }
+]

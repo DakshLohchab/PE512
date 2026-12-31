@@ -1,0 +1,84 @@
+verilator-cli --lint-only -Wall --assert --top-module smoke_reg verification/smoke/smoke_reg.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.026 MB sources in 2 modules, into 0.009 MB in 4 C++ files needing 0.000 MB
+- Verilator: Walltime 0.010 s (elab=0.000, cvt=0.004, bld=0.000); cpu 0.009 s on 1 threads; alloced 8.867 MB
+mkdir -p build/smoke_reg
+iverilog -g2012 -Wall -s smoke_tb -o build/smoke_reg/sim.vvp verification/smoke/smoke_reg.sv verification/smoke/smoke_tb.sv
+cd build/smoke_reg && timeout 60s vvp sim.vvp
+VCD info: dumpfile smoke.vcd opened for output.
+PASS: SystemVerilog register smoke test
+verification/smoke/smoke_tb.sv:30: $finish called at 40000 (1ps)
+mkdir -p build/smoke_reg
+VERILOG_SOURCES="/workspace/phase3-check/base/verification/smoke/smoke_reg.sv" make -B -f "$(cocotb-config --makefiles)/Makefile.sim" SIM=icarus TOPLEVEL_LANG=verilog \
+	COCOTB_TOPLEVEL=smoke_reg \
+	COCOTB_TEST_MODULES=check_register SIM_BUILD=build/smoke_reg/cocotb \
+	COCOTB_RESULTS_FILE=build/smoke_reg/results.xml WAVES=1 build/smoke_reg/results.xml
+make[1]: Entering directory '/workspace/phase3-check/base'
+mkdir -p build/smoke_reg/cocotb
+/workspace/phase3-check/base/.tools/usr/bin/iverilog -o build/smoke_reg/cocotb/sim.vvp -s smoke_reg -g2012 -f build/smoke_reg/cocotb/cmds.f -s cocotb_iverilog_dump  /workspace/phase3-check/base/verification/smoke/smoke_reg.sv build/smoke_reg/cocotb/cocotb_iverilog_dump.v
+rm -f build/smoke_reg/results.xml
+COCOTB_TEST_MODULES=check_register COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=smoke_reg TOPLEVEL_LANG=verilog \
+         /workspace/phase3-check/base/.tools/usr/bin/vvp -M /workspace/PE512/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   build/smoke_reg/cocotb/sim.vvp -fst  
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /workspace/PE512/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798648965
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /workspace/PE512/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running check_register.register_scoreboard (1/1)
+  2560.00ns INFO     cocotb.regression                  check_register.register_scoreboard passed
+  2560.00ns INFO     cocotb.regression                  ********************************************************************************************
+                                                        ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************
+                                                        ** check_register.register_scoreboard   PASS        2560.00           0.04      61909.62  **
+                                                        ********************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                     2560.00           0.04      59274.61  **
+                                                        ********************************************************************************************
+FST info: dumpfile build/smoke_reg/cocotb/smoke_reg.fst opened for output.
+make[1]: Leaving directory '/workspace/phase3-check/base'
+python -m pe512 quick
+test_all_encodings (tests.test_core.Assembly.test_all_encodings) ... ok
+test_errors (tests.test_core.Assembly.test_errors) ... ok
+test_bad_xfer_no_side_effects (tests.test_core.Queues.test_bad_xfer_no_side_effects) ... ok
+test_collisions (tests.test_core.Queues.test_collisions) ... ok
+test_config (tests.test_core.Queues.test_config) ... ok
+test_divider (tests.test_core.Timing.test_divider) ... ok
+test_jump_wrap_and_isolation (tests.test_core.Timing.test_jump_wrap_and_isolation) ... ok
+test_new_fault_wins (tests.test_core.Timing.test_new_fault_wins) ... ok
+test_order_and_ownership (tests.test_core.Timing.test_order_and_ownership) ... ok
+test_phase_both_banks (tests.test_core.Timing.test_phase_both_banks) ... ok
+test_preedge_snapshot_halt_reset (tests.test_core.Timing.test_preedge_snapshot_halt_reset) ... ok
+test_random_interpreter (tests.test_core.Timing.test_random_interpreter) ... ok
+test_raw_traps (tests.test_core.Timing.test_raw_traps) ... ok
+test_shift_branch (tests.test_core.Timing.test_shift_branch) ... ok
+test_watchdog (tests.test_core.Timing.test_watchdog) ... ok
+test_bank_owner_does_not_release_peer (tests.test_regressions.Regression.test_bank_owner_does_not_release_peer) ... ok
+test_disabled_bank_no_donation (tests.test_regressions.Regression.test_disabled_bank_no_donation) ... ok
+test_explicit_epoch (tests.test_regressions.Regression.test_explicit_epoch) ... ok
+test_legacy_collisions (tests.test_regressions.Regression.test_legacy_collisions) ... ok
+test_nonzero_high_tag_and_hold (tests.test_regressions.Regression.test_nonzero_high_tag_and_hold) ... ok
+test_phase_and_timeout_priority (tests.test_regressions.Regression.test_phase_and_timeout_priority) ... ok
+test_queue_no_duplicate_partial (tests.test_regressions.Regression.test_queue_no_duplicate_partial) ... ok
+test_repeated_start_setup_threshold (tests.test_regressions.Regression.test_repeated_start_setup_threshold) ... ok
+test_service_counterexample (tests.test_regressions.Regression.test_service_counterexample) ... ok
+test_short_period_reproducer (tests.test_regressions.Regression.test_short_period_reproducer) ... ok
+test_stretch_on_each_clock_and_repeated_start_setup (tests.test_regressions.Regression.test_stretch_on_each_clock_and_repeated_start_setup) ... ok
+test_untrusted_read_reset (tests.test_regressions.Regression.test_untrusted_read_reset) ... ok
+test_contract (tests.test_wire.Management.test_contract) ... ok
+test_fifo_legacy_and_xfer (tests.test_wire.Management.test_fifo_legacy_and_xfer) ... ok
+test_malformed (tests.test_wire.Management.test_malformed) ... ok
+test_registered_miso_ready (tests.test_wire.Management.test_registered_miso_ready) ... ok
+test_scheduler_rejects (tests.test_wire.Management.test_scheduler_rejects) ... ok
+test_address_nack (tests.test_wire.Peripherals.test_address_nack) ... ok
+test_bad_stop (tests.test_wire.Peripherals.test_bad_stop) ... ok
+test_resolver (tests.test_wire.Peripherals.test_resolver) ... ok
+test_spi_modes (tests.test_wire.Peripherals.test_spi_modes) ... ok
+test_uart_idle_listener_and_bounded_profile (tests.test_wire.Peripherals.test_uart_idle_listener_and_bounded_profile) ... ok
+test_uart_rx (tests.test_wire.Peripherals.test_uart_rx) ... ok
+test_uart_short_start_pulse (tests.test_wire.Peripherals.test_uart_short_start_pulse) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 20.609s
+
+OK

@@ -1,0 +1,23 @@
+  fix/pe512-i2c-uart-verification                 5605fc2 [origin/fix/pe512-i2c-uart-verification] Document clean-checkout verification, baseline failures and regenerated wire traces
+  main                                            f1a6987 [origin/main: behind 5] Summarize PE-512 V4.1 simulation results and readiness
+  rtl/phase-2-1-fifo                              ef702b5 [origin/rtl/phase-2-1-fifo] Implement Phase 2.1 FIFO and verify TX0/RX2 transfers
+  rtl/phase-2-2-fetch                             b976b2e [origin/rtl/phase-2-2-fetch] Implement and verify Phase 2.2 synchronous instruction fetch
+  rtl/phase-2-3-decode                            aeb8a76 [origin/rtl/phase-2-3-decode] Implement and verify Phase 2.3 instruction decode and combinational execution
+  rtl/phase-2-4-lane                              2fc0a8e [origin/rtl/phase-2-4-lane] Implement and verify the Phase 2.4 clocked execution lane
+  rtl/phase-2-5-pair                              5f5ede7 [origin/rtl/phase-2-5-pair] Implement and verify the Phase 2.5 shared-bank lane pair
+  rtl/phase-2-6-four-lanes                        7bdfa1d [origin/rtl/phase-2-6-four-lanes] Implement and verify the Phase 2.6 four-lane core, pin ownership and synchronized inputs
+  rtl/phase-2-7-management-spi                    fcfe08a [origin/rtl/phase-2-7-management-spi] Implement and verify Phase 2.7 management SPI and same-edge XFER arbitration
+* rtl/phase-2-8-controller                        12ea7a7 [origin/rtl/phase-2-8-controller] Implement and verify the Phase 2.8 controller, serial boot and retained SRAM validity
+  setup/systemverilog-verification                0d187b0 [origin/setup/systemverilog-verification] Prepare SystemVerilog workspace with Verilator, Icarus and cocotb checks
+  remotes/origin/HEAD                             -> origin/main
+  remotes/origin/fix/pe512-i2c-uart-verification  5605fc2 Document clean-checkout verification, baseline failures and regenerated wire traces
+  remotes/origin/main                             096de01 Merge pull request #2 from DakshLohchab/setup/systemverilog-verification
+  remotes/origin/rtl/phase-2-1-fifo               ef702b5 Implement Phase 2.1 FIFO and verify TX0/RX2 transfers
+  remotes/origin/rtl/phase-2-2-fetch              b976b2e Implement and verify Phase 2.2 synchronous instruction fetch
+  remotes/origin/rtl/phase-2-3-decode             aeb8a76 Implement and verify Phase 2.3 instruction decode and combinational execution
+  remotes/origin/rtl/phase-2-4-lane               2fc0a8e Implement and verify the Phase 2.4 clocked execution lane
+  remotes/origin/rtl/phase-2-5-pair               5f5ede7 Implement and verify the Phase 2.5 shared-bank lane pair
+  remotes/origin/rtl/phase-2-6-four-lanes         7bdfa1d Implement and verify the Phase 2.6 four-lane core, pin ownership and synchronized inputs
+  remotes/origin/rtl/phase-2-7-management-spi     fcfe08a Implement and verify Phase 2.7 management SPI and same-edge XFER arbitration
+  remotes/origin/rtl/phase-2-8-controller         12ea7a7 Implement and verify the Phase 2.8 controller, serial boot and retained SRAM validity
+  remotes/origin/setup/systemverilog-verification 0d187b0 Prepare SystemVerilog workspace with Verilator, Icarus and cocotb checks

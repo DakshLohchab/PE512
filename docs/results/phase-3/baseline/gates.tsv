@@ -1,0 +1,38 @@
+env	0	2026-12-30T16:42:39Z	2026-12-30T16:42:42Z	base	python -VV; python -c "import sys; assert __debug__;print(sys.executable)"; make --version; g++ --version; "$YOSYS" -V; uname -sm
+source	0	2026-12-30T16:42:42Z	2026-12-30T16:42:42Z	base	sha256sum -c docs/results/phase-2-8/source.sha256
+evidence	0	2026-12-30T16:42:42Z	2026-12-30T16:42:42Z	base	sha256sum -c docs/results/phase-2-8/evidence.sha256
+doctor	0	2026-12-30T16:42:42Z	2026-12-30T16:42:43Z	base	make doctor
+check-fifo	0	2026-12-30T16:42:39Z	2026-12-30T16:42:52Z	prior	make check-fifo
+check-fetch	0	2026-12-30T16:42:52Z	2026-12-30T16:43:02Z	prior	make check-fetch
+check	0	2026-12-30T16:42:43Z	2026-12-30T16:43:06Z	base	make check
+check-decode	0	2026-12-30T16:43:02Z	2026-12-30T16:44:54Z	prior	make check-decode
+check-lane	0	2026-12-30T16:44:54Z	2026-12-30T16:45:20Z	prior	make check-lane
+check-lane-synth	0	2026-12-30T16:45:20Z	2026-12-30T16:45:22Z	prior	make check-lane-synth
+check-pair	0	2026-12-30T16:45:22Z	2026-12-30T16:46:52Z	prior	make check-pair
+check-pair-synth	0	2026-12-30T16:46:52Z	2026-12-30T16:46:58Z	prior	make check-pair-synth
+check-controller	0	2026-12-30T16:43:06Z	2026-12-30T16:48:51Z	base	make check-controller
+check-controller-mutations	0	2026-12-30T16:48:51Z	2026-12-30T16:49:40Z	base	make check-controller-mutations
+check-controller-synth	0	2026-12-30T16:49:40Z	2026-12-30T16:49:58Z	base	make check-controller-synth
+csv	0	2026-12-30T16:49:58Z	2026-12-30T16:49:58Z	base	cmp build/phase28/run/observed.csv docs/results/phase-2-8/observed.csv
+compare	0	2026-12-30T16:50:01Z	2026-12-30T16:50:06Z	base	python build/audit/compare.py
+lifetime	0	2026-12-30T16:50:06Z	2026-12-30T16:50:07Z	base	sh build/preflight/lifetime.sh
+sat9	0	2026-12-30T16:50:07Z	2026-12-30T16:50:12Z	base	sh build/preflight/fifo.sh
+check-core	0	2026-12-30T16:46:58Z	2026-12-30T16:50:54Z	prior	make check-core
+check-core-synth	0	2026-12-30T16:50:54Z	2026-12-30T16:51:00Z	prior	make check-core-synth
+fifo-mutation	0	2026-12-30T16:51:00Z	2026-12-30T16:51:06Z	prior	python verification/vectors/check_mutation.py
+check-fetch-mutations	0	2026-12-30T16:51:06Z	2026-12-30T16:51:13Z	prior	make check-fetch-mutations
+check-decode-mutations	0	2026-12-30T16:51:13Z	2026-12-30T16:51:29Z	prior	make check-decode-mutations
+pins	0	2026-12-30T16:50:12Z	2026-12-30T16:51:49Z	base	python -u build/preflight/run_pins.py
+check-lane-mutations	0	2026-12-30T16:51:29Z	2026-12-30T16:51:57Z	prior	make check-lane-mutations
+check-pair-mutations	0	2026-12-30T16:51:57Z	2026-12-30T16:52:50Z	prior	make check-pair-mutations
+long10	0	2026-12-30T16:51:49Z	2026-12-30T16:53:58Z	base	python -u build/preflight/long.py 10
+check-core-mutations	0	2026-12-30T16:52:50Z	2026-12-30T16:54:43Z	prior	make check-core-mutations
+long30	0	2026-12-30T16:53:58Z	2026-12-30T16:55:56Z	base	python -u build/preflight/long.py 30
+drain	0	2026-12-30T16:55:56Z	2026-12-30T16:58:37Z	base	python -u build/preflight/drain.py
+offline	0	2026-12-30T16:58:37Z	2026-12-30T16:58:48Z	base	python -u build/preflight/offline.py
+check-spi	0	2026-12-30T16:54:43Z	2026-12-30T17:01:41Z	prior	make check-spi
+check-spi-mutations	0	2026-12-30T17:01:41Z	2026-12-30T17:02:13Z	prior	make check-spi-mutations
+check-spi-synth	0	2026-12-30T17:02:13Z	2026-12-30T17:02:34Z	prior	make check-spi-synth
+core-cmp	0	2026-12-30T17:02:34Z	2026-12-30T17:02:34Z	prior	cmp build/phase26/expected.csv build/phase26/clean/sim/observed.csv
+full	0	2026-12-30T17:02:34Z	2026-12-30T17:08:56Z	prior	python -m pe512 full --out build/full
+sweep	0	2026-12-30T17:08:56Z	2026-12-30T17:09:38Z	prior	python tools/sweep_review.py > build/sweep.csv; cmp build/sweep.csv docs/results/sweep.csv

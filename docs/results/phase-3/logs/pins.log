@@ -1,0 +1,23 @@
+PASS 540 2107679 1181 1f5872677acc9f535ab08dd6053a6472113183515b65ff95e96cd971c50a04ed
+540 first core edge 2018797 rows 88883 sha256 2af4eb1841dc8f797116bd943c31580b389cef5f687fa7dc08f684c96ee6e943
+540 UART TX/RX 11 11 SPI words 63 RX reported 62 I2C packets 1 Sr setup cycles [338, 338]
+control baseline UART TX/RX 11 11 SPI words 63 RX reported 62 I2C packets 1 Sr setup cycles [338, 338]
+REJECTED SPI TX mismatch
+REJECTED ('early repeated START', 18107, 17826)
+PASS external replay 540 61020 112 540 [[2, 4, 0, 0], [0, 0, 0, 1], [1, 4, 0, 2], [2, 4, 0, 1]] [(7684, 4, 0, 1), (8100, 0, 4, 2), (8640, 0, 4, 3), (8644, 4, 0, 2)]
+PASS 570 2107619 1175 373bdfcb2ca84d04fc0dff64a7f5927433d3a89944b783b2fff3559d5e3603a5
+570 first core edge 2018797 rows 88823 sha256 cd537adf5609e9e3b3a550adb08feb57b8253967a022480acf0821c91d52fde1
+570 UART TX/RX 11 11 SPI words 63 RX reported 62 I2C packets 1 Sr setup cycles [338, 338]
+PASS external replay 570 60960 106 570 [[2, 4, 0, 0], [0, 0, 0, 1], [1, 4, 0, 2], [2, 4, 0, 1]] [(7684, 4, 0, 1), (8550, 0, 4, 2), (8644, 4, 0, 1)]
+PASS vary 2107663 1178 03c7a8e1fa1152c9183dcdc4cb73ed9f47d2374eb4b8a3f128e23857d488adf6
+vary first core edge 2018797 rows 88867 sha256 3ee2a3b3a78cc350b760c62795e84fccceabec79d3da8ca32fc42212e40a2aba
+vary UART TX/RX 11 11 SPI words 63 RX reported 62 I2C packets 1 Sr setup cycles [338, 338]
+PASS external replay vary 61004 109 570 [[2, 4, 0, 0], [0, 0, 0, 1], [1, 4, 0, 2], [2, 4, 0, 1]] [(7684, 4, 0, 1), (8310, 0, 4, 2), (8644, 4, 0, 1)]
+PASS nop 2107619 1175 4510b65922a3e52e2464cd9f14ce2397b53bbdbcdffa310d38777d684cb9742c
+nop first core edge 2018797 rows 88823 sha256 d461b41c7844798843589adf95057ca7d6dcd0b858c30dd9981d50b80c7f74e4
+nop UART TX/RX 11 11 SPI words 63 RX reported 62 I2C packets 1 Sr setup cycles [338, 338]
+PASS external replay nop 60960 106 570 [[2, 4, 0, 0], [0, 0, 0, 1], [0, 4, 0, 2], [2, 4, 0, 1]] [(7684, 4, 0, 1), (8550, 0, 4, 2), (8644, 4, 0, 1)]
+PASS margin 2107472 1175 0827180df0e1fa8f4bd4430efeb0e699b307b5e903a2075288419c193da03c90
+margin first core edge 2018797 rows 88676 sha256 0e3963cefc267a3798c91e98d13750aebec9c02159cd530c059070869bc6ff5f
+margin UART TX/RX 11 11 SPI words 63 RX reported 62 I2C packets 1 Sr setup cycles [338, 338]
+PASS external replay margin 60813 106 570 [[2, 4, 0, 0], [0, 0, 0, 1], [0, 4, 0, 2], [2, 4, 0, 1]] [(7684, 4, 0, 0), (8403, 0, 4, 1), (8644, 4, 0, 0)]

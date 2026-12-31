@@ -1,0 +1,75 @@
+make lint TOP=pe512_fifo SOURCES="rtl/pe512_fifo.sv"
+make[1]: Entering directory '/workspace/phase3-check/prior'
+verilator-cli --lint-only -Wall --assert --top-module pe512_fifo rtl/pe512_fifo.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.028 MB sources in 2 modules, into 0.020 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.069 s (elab=0.006, cvt=0.032, bld=0.000); cpu 0.064 s on 1 threads; alloced 8.977 MB
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+make lint TOP=pe512_fifo_xfer SOURCES="rtl/pe512_fifo.sv verification/pe512_fifo_xfer.sv"
+make[1]: Entering directory '/workspace/phase3-check/prior'
+verilator-cli --lint-only -Wall --assert --top-module pe512_fifo_xfer rtl/pe512_fifo.sv verification/pe512_fifo_xfer.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.043 MB sources in 3 modules, into 0.028 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.038 s (elab=0.001, cvt=0.024, bld=0.000); cpu 0.038 s on 1 threads; alloced 9.133 MB
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+mkdir -p build/pe512_fifo_xfer
+rm -f build/pe512_fifo_xfer/fifo_xfer.vcd build/pe512_fifo_xfer/results.xml build/pe512_fifo_xfer/cocotb/pe512_fifo_xfer.fst
+make sim TOP=pe512_fifo_xfer SOURCES="rtl/pe512_fifo.sv verification/pe512_fifo_xfer.sv" TB_TOP=tb_pe512_fifo_xfer TB=verification/tb_pe512_fifo_xfer.sv > build/pe512_fifo_xfer/native.log 2>&1 || { cat build/pe512_fifo_xfer/native.log; exit 1; }
+cat build/pe512_fifo_xfer/native.log
+make[1]: Entering directory '/workspace/phase3-check/prior'
+mkdir -p build/pe512_fifo_xfer
+iverilog -g2012 -Wall -s tb_pe512_fifo_xfer -o build/pe512_fifo_xfer/sim.vvp rtl/pe512_fifo.sv verification/pe512_fifo_xfer.sv verification/tb_pe512_fifo_xfer.sv
+cd build/pe512_fifo_xfer && timeout 60s vvp sim.vvp
+VCD info: dumpfile fifo_xfer.vcd opened for output.
+case=304 old=0/0 grants=1001 final=1/1 free=3 reply=04980000
+case=400 old=4/4 grants=0110 final=3/3 free=1 reply=04482201
+PASS: native FIFO XFER cycles=14
+verification/tb_pe512_fifo_xfer.sv:115: $finish called at 242657 (1ps)
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+grep -q '^PASS: native FIFO XFER cycles=14' build/pe512_fifo_xfer/native.log
+make verify TOP=pe512_fifo_xfer SOURCES="rtl/pe512_fifo.sv verification/pe512_fifo_xfer.sv" TEST_MODULE=verification.check_fifo_xfer > build/pe512_fifo_xfer/verify.log 2>&1 || { cat build/pe512_fifo_xfer/verify.log; exit 1; }
+cat build/pe512_fifo_xfer/verify.log
+make[1]: Entering directory '/workspace/phase3-check/prior'
+python verification/vectors/prepare.py
+PASS: 400 distinct simultaneous-edge cases, repeated in reverse bank order.
+PASS: 400 unique tuples, IDs 1..400, 22 columns, SHA-256 246a1990c018ec859a753791c2ba4f92777e8bb533abf58d5bab2489636c70d7
+mkdir -p build/pe512_fifo_xfer
+VERILOG_SOURCES="/workspace/phase3-check/prior/rtl/pe512_fifo.sv /workspace/phase3-check/prior/verification/pe512_fifo_xfer.sv" make -B -f "$(cocotb-config --makefiles)/Makefile.sim" SIM=icarus TOPLEVEL_LANG=verilog \
+	COCOTB_TOPLEVEL=pe512_fifo_xfer \
+	COCOTB_TEST_MODULES=verification.check_fifo_xfer SIM_BUILD=build/pe512_fifo_xfer/cocotb \
+	COCOTB_RESULTS_FILE=build/pe512_fifo_xfer/results.xml WAVES=1 build/pe512_fifo_xfer/results.xml
+make[2]: Entering directory '/workspace/phase3-check/prior'
+mkdir -p build/pe512_fifo_xfer/cocotb
+/workspace/phase3-check/prior/.tools/usr/bin/iverilog -o build/pe512_fifo_xfer/cocotb/sim.vvp -s pe512_fifo_xfer -g2012 -f build/pe512_fifo_xfer/cocotb/cmds.f -s cocotb_iverilog_dump  /workspace/phase3-check/prior/rtl/pe512_fifo.sv /workspace/phase3-check/prior/verification/pe512_fifo_xfer.sv build/pe512_fifo_xfer/cocotb/cocotb_iverilog_dump.v
+rm -f build/pe512_fifo_xfer/results.xml
+COCOTB_TEST_MODULES=verification.check_fifo_xfer COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=pe512_fifo_xfer TOPLEVEL_LANG=verilog \
+         /workspace/phase3-check/prior/.tools/usr/bin/vvp -M /workspace/PE512/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   build/pe512_fifo_xfer/cocotb/sim.vvp -fst  
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /workspace/PE512/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798648965
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /workspace/PE512/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running verification.check_fifo_xfer.fifo_xfer (1/1)
+ 37923.48ns INFO     cocotb.pe512_fifo_xfer             case=304 grants=(1, 0, 0, 1) final=1/1 free=3 reply=04980000
+ 50189.66ns INFO     cocotb.pe512_fifo_xfer             case=400 grants=(0, 1, 1, 0) final=3/3 free=1 reply=04482201
+217666.29ns INFO     cocotb.pe512_fifo_xfer             TX coverage {0: 1771, 'read_denied': 1198, 1: 2688, 'read_retry': 586, 'write_wrap': 1123, 2: 2022, 3: 2293, 'read_wrap': 1122, 4: 1226, 'write_denied': 790, 'write_retry': 437}
+217666.29ns INFO     cocotb.pe512_fifo_xfer             RX coverage {0: 1361, 1: 2356, 'read_denied': 886, 'write_wrap': 1137, 'read_retry': 464, 'read_wrap': 1136, 2: 2121, 3: 2630, 4: 1532, 'write_denied': 1022, 'write_retry': 522}
+217666.29ns INFO     cocotb.pe512_fifo_xfer             PASS: FIFO XFER cases=400 directed=pass stress=10000 seed=512 edges=13060
+217666.29ns INFO     cocotb.regression                  verification.check_fifo_xfer.fifo_xfer passed
+217666.29ns INFO     cocotb.regression                  ************************************************************************************************
+                                                        ** TEST                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************
+                                                        ** verification.check_fifo_xfer.fifo_xfer   PASS      217666.29           7.41      29382.13  **
+                                                        ************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                       217666.29           7.41      29374.04  **
+                                                        ************************************************************************************************
+FST info: dumpfile build/pe512_fifo_xfer/cocotb/pe512_fifo_xfer.fst opened for output.
+make[2]: Leaving directory '/workspace/phase3-check/prior'
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+grep -q 'PASS: FIFO XFER cases=400 directed=pass stress=10000 seed=512' build/pe512_fifo_xfer/verify.log
+grep -Eq 'TESTS=1 +PASS=1 +FAIL=0 +SKIP=0' build/pe512_fifo_xfer/verify.log
+test -s build/pe512_fifo_xfer/fifo_xfer.vcd && test -s build/pe512_fifo_xfer/cocotb/pe512_fifo_xfer.fst
+python -c 'import xml.etree.ElementTree as ET; case, = ET.parse("build/pe512_fifo_xfer/results.xml").iter("testcase"); assert case.get("name") == "fifo_xfer" and len(case) == 0'
+PASS: Phase 2.1 FIFO checks

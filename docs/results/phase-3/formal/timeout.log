@@ -1,0 +1,1483 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `build/phase3/formal/timeout.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/pe512_decode.sv
+Parsing SystemVerilog input from `rtl/pe512_decode.sv' to AST representation.
+Generating RTLIL representation for module `\pe512_decode'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/pe512_execute_comb.sv
+Parsing SystemVerilog input from `rtl/pe512_execute_comb.sv' to AST representation.
+Generating RTLIL representation for module `\pe512_execute_comb'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/pe512_lane.sv
+Parsing SystemVerilog input from `rtl/pe512_lane.sv' to AST representation.
+Generating RTLIL representation for module `\pe512_lane'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/pe512_fifo.sv
+Parsing SystemVerilog input from `rtl/pe512_fifo.sv' to AST representation.
+Generating RTLIL representation for module `\pe512_fifo'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/pe512_fetch_bank.sv
+Parsing SystemVerilog input from `rtl/pe512_fetch_bank.sv' to AST representation.
+Generating RTLIL representation for module `\pe512_fetch_bank'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/pe512_pair.sv
+Parsing SystemVerilog input from `rtl/pe512_pair.sv' to AST representation.
+Generating RTLIL representation for module `\pe512_pair'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: verification/phase3/relation.sv
+Parsing SystemVerilog input from `verification/phase3/relation.sv' to AST representation.
+Generating RTLIL representation for module `\half'.
+Generating RTLIL representation for module `\relation'.
+Successfully finished Verilog frontend.
+
+8. Executing PREP pass.
+
+8.1. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1.1. Analyzing design hierarchy..
+Top module:  \relation
+Used module:     \half
+Used module:         \pe512_pair
+Used module:             \pe512_lane
+Used module:                 \pe512_execute_comb
+Used module:                     \pe512_decode
+Used module:             \pe512_fifo
+Used module:             \pe512_fetch_bank
+Parameter \LANE_ID = 2'01
+
+8.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\pe512_lane'.
+Parameter \LANE_ID = 2'01
+Generating RTLIL representation for module `$paramod\pe512_lane\LANE_ID=2'01'.
+Parameter \LANE_ID = 2'00
+
+8.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\pe512_lane'.
+Parameter \LANE_ID = 2'00
+Generating RTLIL representation for module `$paramod\pe512_lane\LANE_ID=2'00'.
+Parameter \BANK_ID = 1'0
+
+8.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\pe512_fetch_bank'.
+Parameter \BANK_ID = 1'0
+Generating RTLIL representation for module `$paramod\pe512_fetch_bank\BANK_ID=1'0'.
+Reprocessing module pe512_pair because instantiated module $paramod\pe512_lane\LANE_ID=2'01 has become available.
+Generating RTLIL representation for module `\pe512_pair'.
+
+8.1.5. Analyzing design hierarchy..
+Top module:  \relation
+Used module:     \half
+Used module:         \pe512_pair
+Used module:             \pe512_lane
+Used module:                 \pe512_execute_comb
+Used module:                     \pe512_decode
+Used module:             \pe512_fifo
+Used module:             \pe512_fetch_bank
+Parameter \LANE_ID = 2'01
+Found cached RTLIL representation for module `$paramod\pe512_lane\LANE_ID=2'01'.
+Parameter \LANE_ID = 2'00
+Found cached RTLIL representation for module `$paramod\pe512_lane\LANE_ID=2'00'.
+Parameter \BANK_ID = 1'0
+Found cached RTLIL representation for module `$paramod\pe512_fetch_bank\BANK_ID=1'0'.
+
+8.1.6. Analyzing design hierarchy..
+Top module:  \relation
+Used module:     \half
+Used module:         \pe512_pair
+Used module:             $paramod\pe512_lane\LANE_ID=2'01
+Used module:                 \pe512_execute_comb
+Used module:                     \pe512_decode
+Used module:             \pe512_fifo
+Used module:             $paramod\pe512_lane\LANE_ID=2'00
+Used module:             $paramod\pe512_fetch_bank\BANK_ID=1'0
+
+8.1.7. Analyzing design hierarchy..
+Top module:  \relation
+Used module:     \half
+Used module:         \pe512_pair
+Used module:             $paramod\pe512_lane\LANE_ID=2'01
+Used module:                 \pe512_execute_comb
+Used module:                     \pe512_decode
+Used module:             \pe512_fifo
+Used module:             $paramod\pe512_lane\LANE_ID=2'00
+Used module:             $paramod\pe512_fetch_bank\BANK_ID=1'0
+Removing unused module `\pe512_fetch_bank'.
+Removing unused module `\pe512_lane'.
+Removed 2 unused modules.
+Mapping positional arguments of cell relation.b (half).
+Mapping positional arguments of cell relation.a (half).
+
+8.2. Executing PROC pass (convert processes to netlists).
+
+8.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 6 switch rules as full_case in process $rtl/pe512_lane.sv:94$proc$314 in module $paramod\pe512_lane\LANE_ID=2'01.
+Marked 2 switch rules as full_case in process $verification/phase3/relation.sv:15$proc$246 in module half.
+Marked 2 switch rules as full_case in process $rtl/pe512_fetch_bank.sv:55$proc$396 in module $paramod\pe512_fetch_bank\BANK_ID=1'0.
+Removed 1 dead cases from process $rtl/pe512_pair.sv:60$proc$542 in module pe512_pair.
+Marked 1 switch rules as full_case in process $rtl/pe512_pair.sv:60$proc$542 in module pe512_pair.
+Removed 1 dead cases from process $rtl/pe512_pair.sv:59$proc$539 in module pe512_pair.
+Marked 1 switch rules as full_case in process $rtl/pe512_pair.sv:59$proc$539 in module pe512_pair.
+Removed 1 dead cases from process $rtl/pe512_pair.sv:57$proc$536 in module pe512_pair.
+Marked 1 switch rules as full_case in process $rtl/pe512_pair.sv:57$proc$536 in module pe512_pair.
+Marked 2 switch rules as full_case in process $rtl/pe512_fifo.sv:35$proc$136 in module pe512_fifo.
+Marked 6 switch rules as full_case in process $rtl/pe512_lane.sv:94$proc$358 in module $paramod\pe512_lane\LANE_ID=2'00.
+Marked 6 switch rules as full_case in process $rtl/pe512_execute_comb.sv:65$proc$66 in module pe512_execute_comb.
+Marked 1 switch rules as full_case in process $rtl/pe512_decode.sv:17$proc$9 in module pe512_decode.
+Removed a total of 3 dead cases.
+
+8.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 27 assignments to connections.
+
+8.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\relation.$verification/phase3/relation.sv:47$proc$288'.
+  Set init value: \saw_update = 1'0
+Found init rule in `\relation.$verification/phase3/relation.sv:47$proc$287'.
+  Set init value: \saw_branch = 1'0
+Found init rule in `\relation.$verification/phase3/relation.sv:47$proc$286'.
+  Set init value: \saw_timeout = 1'0
+Found init rule in `\relation.$verification/phase3/relation.sv:46$proc$285'.
+  Set init value: \age = 5'00000
+
+8.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~43 debug messages>
+
+8.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+     1/13: $0\enabled[0:0]
+     2/13: $0\age[15:0]
+     3/13: $0\delay[3:0]
+     4/13: $0\count[7:0]
+     5/13: $0\frac[7:0]
+     6/13: $0\done[0:0]
+     7/13: $0\fault[0:0]
+     8/13: $0\blocked[0:0]
+     9/13: $0\isr[15:0]
+    10/13: $0\osr[15:0]
+    11/13: $0\x[7:0]
+    12/13: $0\pc[6:0]
+    13/13: $0\y[7:0]
+Creating decoders for process `\relation.$verification/phase3/relation.sv:47$proc$288'.
+Creating decoders for process `\relation.$verification/phase3/relation.sv:47$proc$287'.
+Creating decoders for process `\relation.$verification/phase3/relation.sv:47$proc$286'.
+Creating decoders for process `\relation.$verification/phase3/relation.sv:46$proc$285'.
+Creating decoders for process `\relation.$verification/phase3/relation.sv:53$proc$270'.
+     1/4: $0\saw_update[0:0]
+     2/4: $0\saw_branch[0:0]
+     3/4: $0\saw_timeout[0:0]
+     4/4: $0\age[4:0]
+Creating decoders for process `\half.$verification/phase3/relation.sv:15$proc$246'.
+     1/2: $0\progress[3:0]
+     2/2: $0\ret[15:0]
+Creating decoders for process `$paramod\pe512_fetch_bank\BANK_ID=1'0.$rtl/pe512_fetch_bank.sv:55$proc$396'.
+     1/3: $0\read_tag[7:0]
+     2/3: $0\prime_addr[7:0]
+     3/3: $0\running[0:0]
+Creating decoders for process `\pe512_pair.$rtl/pe512_pair.sv:124$proc$550'.
+Creating decoders for process `\pe512_pair.$rtl/pe512_pair.sv:124$proc$549'.
+Creating decoders for process `\pe512_pair.$rtl/pe512_pair.sv:119$proc$548'.
+Creating decoders for process `\pe512_pair.$rtl/pe512_pair.sv:124$proc$547'.
+Creating decoders for process `\pe512_pair.$rtl/pe512_pair.sv:124$proc$546'.
+Creating decoders for process `\pe512_pair.$rtl/pe512_pair.sv:119$proc$545'.
+Creating decoders for process `\pe512_pair.$rtl/pe512_pair.sv:60$proc$542'.
+     1/1: $1$mem2reg_rd$\modes$rtl/pe512_pair.sv:60$480_DATA[1:0]$544
+Creating decoders for process `\pe512_pair.$rtl/pe512_pair.sv:59$proc$539'.
+     1/1: $1$mem2reg_rd$\pins$rtl/pe512_pair.sv:59$479_DATA[4:0]$541
+Creating decoders for process `\pe512_pair.$rtl/pe512_pair.sv:57$proc$536'.
+     1/1: $1$mem2reg_rd$\next_pc$rtl/pe512_pair.sv:57$478_DATA[6:0]$538
+Creating decoders for process `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$136'.
+     1/8: $2$memwr$\words$rtl/pe512_fifo.sv:42$121_EN[15:0]$147
+     2/8: $2$memwr$\words$rtl/pe512_fifo.sv:42$121_DATA[15:0]$146
+     3/8: $2$memwr$\words$rtl/pe512_fifo.sv:42$121_ADDR[1:0]$145
+     4/8: $1$memwr$\words$rtl/pe512_fifo.sv:42$121_EN[15:0]$144
+     5/8: $1$memwr$\words$rtl/pe512_fifo.sv:42$121_DATA[15:0]$143
+     6/8: $1$memwr$\words$rtl/pe512_fifo.sv:42$121_ADDR[1:0]$142
+     7/8: $0\write_ptr[1:0]
+     8/8: $0\read_ptr[1:0]
+Creating decoders for process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+     1/13: $0\enabled[0:0]
+     2/13: $0\age[15:0]
+     3/13: $0\delay[3:0]
+     4/13: $0\count[7:0]
+     5/13: $0\frac[7:0]
+     6/13: $0\done[0:0]
+     7/13: $0\fault[0:0]
+     8/13: $0\blocked[0:0]
+     9/13: $0\isr[15:0]
+    10/13: $0\osr[15:0]
+    11/13: $0\x[7:0]
+    12/13: $0\pc[6:0]
+    13/13: $0\y[7:0]
+Creating decoders for process `\pe512_execute_comb.$rtl/pe512_execute_comb.sv:65$proc$66'.
+     1/18: $6\pc_next[6:0]
+     2/18: $5\pc_next[6:0]
+     3/18: $4\pc_next[6:0]
+     4/18: $3\y_next[7:0]
+     5/18: $3\pc_next[6:0]
+     6/18: $3\x_next[7:0]
+     7/18: $2\pc_next[6:0]
+     8/18: $2\pin_mode[1:0]
+     9/18: $2\isr_next[15:0]
+    10/18: $2\osr_next[15:0]
+    11/18: $2\y_next[7:0]
+    12/18: $2\x_next[7:0]
+    13/18: $1\pin_mode[1:0]
+    14/18: $1\isr_next[15:0]
+    15/18: $1\osr_next[15:0]
+    16/18: $1\y_next[7:0]
+    17/18: $1\x_next[7:0]
+    18/18: $1\pc_next[6:0]
+Creating decoders for process `\pe512_decode.$rtl/pe512_decode.sv:17$proc$9'.
+     1/1: $1\legal[0:0]
+
+8.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\pe512_pair.\modes[1]' from process `\pe512_pair.$rtl/pe512_pair.sv:124$proc$550'.
+No latch inferred for signal `\pe512_pair.\pins[1]' from process `\pe512_pair.$rtl/pe512_pair.sv:124$proc$549'.
+No latch inferred for signal `\pe512_pair.\next_pc[1]' from process `\pe512_pair.$rtl/pe512_pair.sv:119$proc$548'.
+No latch inferred for signal `\pe512_pair.\modes[0]' from process `\pe512_pair.$rtl/pe512_pair.sv:124$proc$547'.
+No latch inferred for signal `\pe512_pair.\pins[0]' from process `\pe512_pair.$rtl/pe512_pair.sv:124$proc$546'.
+No latch inferred for signal `\pe512_pair.\next_pc[0]' from process `\pe512_pair.$rtl/pe512_pair.sv:119$proc$545'.
+No latch inferred for signal `\pe512_pair.$mem2reg_rd$\modes$rtl/pe512_pair.sv:60$480_DATA' from process `\pe512_pair.$rtl/pe512_pair.sv:60$proc$542'.
+No latch inferred for signal `\pe512_pair.$mem2reg_rd$\pins$rtl/pe512_pair.sv:59$479_DATA' from process `\pe512_pair.$rtl/pe512_pair.sv:59$proc$539'.
+No latch inferred for signal `\pe512_pair.$mem2reg_rd$\next_pc$rtl/pe512_pair.sv:57$478_DATA' from process `\pe512_pair.$rtl/pe512_pair.sv:57$proc$536'.
+No latch inferred for signal `\pe512_execute_comb.\pc_next' from process `\pe512_execute_comb.$rtl/pe512_execute_comb.sv:65$proc$66'.
+No latch inferred for signal `\pe512_execute_comb.\x_next' from process `\pe512_execute_comb.$rtl/pe512_execute_comb.sv:65$proc$66'.
+No latch inferred for signal `\pe512_execute_comb.\y_next' from process `\pe512_execute_comb.$rtl/pe512_execute_comb.sv:65$proc$66'.
+No latch inferred for signal `\pe512_execute_comb.\osr_next' from process `\pe512_execute_comb.$rtl/pe512_execute_comb.sv:65$proc$66'.
+No latch inferred for signal `\pe512_execute_comb.\isr_next' from process `\pe512_execute_comb.$rtl/pe512_execute_comb.sv:65$proc$66'.
+No latch inferred for signal `\pe512_execute_comb.\pin_mode' from process `\pe512_execute_comb.$rtl/pe512_execute_comb.sv:65$proc$66'.
+No latch inferred for signal `\pe512_decode.\legal' from process `\pe512_decode.$rtl/pe512_decode.sv:17$proc$9'.
+
+8.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'01.\y' using process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+  created $dff cell `$procdff$1268' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'01.\pc' using process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+  created $dff cell `$procdff$1269' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'01.\x' using process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+  created $dff cell `$procdff$1270' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'01.\osr' using process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+  created $dff cell `$procdff$1271' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'01.\isr' using process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+  created $dff cell `$procdff$1272' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'01.\blocked' using process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+  created $dff cell `$procdff$1273' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'01.\fault' using process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+  created $dff cell `$procdff$1274' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'01.\done' using process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+  created $dff cell `$procdff$1275' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'01.\frac' using process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+  created $dff cell `$procdff$1276' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'01.\count' using process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+  created $dff cell `$procdff$1277' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'01.\delay' using process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+  created $dff cell `$procdff$1278' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'01.\age' using process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+  created $dff cell `$procdff$1279' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'01.\enabled' using process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+  created $dff cell `$procdff$1280' with positive edge clock.
+Creating register for signal `\relation.\age' using process `\relation.$verification/phase3/relation.sv:53$proc$270'.
+  created $dff cell `$procdff$1281' with positive edge clock.
+Creating register for signal `\relation.\saw_timeout' using process `\relation.$verification/phase3/relation.sv:53$proc$270'.
+  created $dff cell `$procdff$1282' with positive edge clock.
+Creating register for signal `\relation.\saw_branch' using process `\relation.$verification/phase3/relation.sv:53$proc$270'.
+  created $dff cell `$procdff$1283' with positive edge clock.
+Creating register for signal `\relation.\saw_update' using process `\relation.$verification/phase3/relation.sv:53$proc$270'.
+  created $dff cell `$procdff$1284' with positive edge clock.
+Creating register for signal `\half.\ret' using process `\half.$verification/phase3/relation.sv:15$proc$246'.
+  created $dff cell `$procdff$1285' with positive edge clock.
+Creating register for signal `\half.\stall' using process `\half.$verification/phase3/relation.sv:15$proc$246'.
+  created $dff cell `$procdff$1286' with positive edge clock.
+Creating register for signal `\half.\progress' using process `\half.$verification/phase3/relation.sv:15$proc$246'.
+  created $dff cell `$procdff$1287' with positive edge clock.
+Creating register for signal `$paramod\pe512_fetch_bank\BANK_ID=1'0.\running' using process `$paramod\pe512_fetch_bank\BANK_ID=1'0.$rtl/pe512_fetch_bank.sv:55$proc$396'.
+  created $dff cell `$procdff$1288' with positive edge clock.
+Creating register for signal `$paramod\pe512_fetch_bank\BANK_ID=1'0.\prime_addr' using process `$paramod\pe512_fetch_bank\BANK_ID=1'0.$rtl/pe512_fetch_bank.sv:55$proc$396'.
+  created $dff cell `$procdff$1289' with positive edge clock.
+Creating register for signal `$paramod\pe512_fetch_bank\BANK_ID=1'0.\fetch_pending' using process `$paramod\pe512_fetch_bank\BANK_ID=1'0.$rtl/pe512_fetch_bank.sv:55$proc$396'.
+  created $dff cell `$procdff$1290' with positive edge clock.
+Creating register for signal `$paramod\pe512_fetch_bank\BANK_ID=1'0.\host_pending' using process `$paramod\pe512_fetch_bank\BANK_ID=1'0.$rtl/pe512_fetch_bank.sv:55$proc$396'.
+  created $dff cell `$procdff$1291' with positive edge clock.
+Creating register for signal `$paramod\pe512_fetch_bank\BANK_ID=1'0.\read_tag' using process `$paramod\pe512_fetch_bank\BANK_ID=1'0.$rtl/pe512_fetch_bank.sv:55$proc$396'.
+  created $dff cell `$procdff$1292' with positive edge clock.
+Creating register for signal `\pe512_fifo.\count' using process `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$136'.
+  created $dff cell `$procdff$1293' with positive edge clock.
+Creating register for signal `\pe512_fifo.\read_ptr' using process `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$136'.
+  created $dff cell `$procdff$1294' with positive edge clock.
+Creating register for signal `\pe512_fifo.\write_ptr' using process `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$136'.
+  created $dff cell `$procdff$1295' with positive edge clock.
+Creating register for signal `\pe512_fifo.$memwr$\words$rtl/pe512_fifo.sv:42$121_ADDR' using process `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$136'.
+  created $dff cell `$procdff$1296' with positive edge clock.
+Creating register for signal `\pe512_fifo.$memwr$\words$rtl/pe512_fifo.sv:42$121_DATA' using process `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$136'.
+  created $dff cell `$procdff$1297' with positive edge clock.
+Creating register for signal `\pe512_fifo.$memwr$\words$rtl/pe512_fifo.sv:42$121_EN' using process `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$136'.
+  created $dff cell `$procdff$1298' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'00.\y' using process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+  created $dff cell `$procdff$1299' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'00.\pc' using process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+  created $dff cell `$procdff$1300' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'00.\x' using process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+  created $dff cell `$procdff$1301' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'00.\osr' using process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+  created $dff cell `$procdff$1302' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'00.\isr' using process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+  created $dff cell `$procdff$1303' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'00.\blocked' using process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+  created $dff cell `$procdff$1304' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'00.\fault' using process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+  created $dff cell `$procdff$1305' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'00.\done' using process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+  created $dff cell `$procdff$1306' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'00.\frac' using process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+  created $dff cell `$procdff$1307' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'00.\count' using process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+  created $dff cell `$procdff$1308' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'00.\delay' using process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+  created $dff cell `$procdff$1309' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'00.\age' using process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+  created $dff cell `$procdff$1310' with positive edge clock.
+Creating register for signal `$paramod\pe512_lane\LANE_ID=2'00.\enabled' using process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+  created $dff cell `$procdff$1311' with positive edge clock.
+
+8.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 9 empty switches in `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+Removing empty process `$paramod\pe512_lane\LANE_ID=2'01.$rtl/pe512_lane.sv:94$proc$314'.
+Removing empty process `relation.$verification/phase3/relation.sv:47$proc$288'.
+Removing empty process `relation.$verification/phase3/relation.sv:47$proc$287'.
+Removing empty process `relation.$verification/phase3/relation.sv:47$proc$286'.
+Removing empty process `relation.$verification/phase3/relation.sv:46$proc$285'.
+Found and cleaned up 4 empty switches in `\relation.$verification/phase3/relation.sv:53$proc$270'.
+Removing empty process `relation.$verification/phase3/relation.sv:53$proc$270'.
+Found and cleaned up 4 empty switches in `\half.$verification/phase3/relation.sv:15$proc$246'.
+Removing empty process `half.$verification/phase3/relation.sv:15$proc$246'.
+Found and cleaned up 4 empty switches in `$paramod\pe512_fetch_bank\BANK_ID=1'0.$rtl/pe512_fetch_bank.sv:55$proc$396'.
+Removing empty process `$paramod\pe512_fetch_bank\BANK_ID=1'0.$rtl/pe512_fetch_bank.sv:55$proc$396'.
+Removing empty process `pe512_pair.$rtl/pe512_pair.sv:124$proc$550'.
+Removing empty process `pe512_pair.$rtl/pe512_pair.sv:124$proc$549'.
+Removing empty process `pe512_pair.$rtl/pe512_pair.sv:119$proc$548'.
+Removing empty process `pe512_pair.$rtl/pe512_pair.sv:124$proc$547'.
+Removing empty process `pe512_pair.$rtl/pe512_pair.sv:124$proc$546'.
+Removing empty process `pe512_pair.$rtl/pe512_pair.sv:119$proc$545'.
+Found and cleaned up 1 empty switch in `\pe512_pair.$rtl/pe512_pair.sv:60$proc$542'.
+Removing empty process `pe512_pair.$rtl/pe512_pair.sv:60$proc$542'.
+Found and cleaned up 1 empty switch in `\pe512_pair.$rtl/pe512_pair.sv:59$proc$539'.
+Removing empty process `pe512_pair.$rtl/pe512_pair.sv:59$proc$539'.
+Found and cleaned up 1 empty switch in `\pe512_pair.$rtl/pe512_pair.sv:57$proc$536'.
+Removing empty process `pe512_pair.$rtl/pe512_pair.sv:57$proc$536'.
+Found and cleaned up 3 empty switches in `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$136'.
+Removing empty process `pe512_fifo.$rtl/pe512_fifo.sv:35$proc$136'.
+Found and cleaned up 9 empty switches in `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+Removing empty process `$paramod\pe512_lane\LANE_ID=2'00.$rtl/pe512_lane.sv:94$proc$358'.
+Found and cleaned up 6 empty switches in `\pe512_execute_comb.$rtl/pe512_execute_comb.sv:65$proc$66'.
+Removing empty process `pe512_execute_comb.$rtl/pe512_execute_comb.sv:65$proc$66'.
+Found and cleaned up 1 empty switch in `\pe512_decode.$rtl/pe512_decode.sv:17$proc$9'.
+Removing empty process `pe512_decode.$rtl/pe512_decode.sv:17$proc$9'.
+Cleaned up 43 empty switches.
+
+8.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\pe512_lane\LANE_ID=2'01.
+<suppressed ~26 debug messages>
+Optimizing module relation.
+<suppressed ~1 debug messages>
+Optimizing module half.
+<suppressed ~3 debug messages>
+Optimizing module $paramod\pe512_fetch_bank\BANK_ID=1'0.
+Optimizing module pe512_pair.
+<suppressed ~4 debug messages>
+Optimizing module pe512_fifo.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\pe512_lane\LANE_ID=2'00.
+<suppressed ~27 debug messages>
+Optimizing module pe512_execute_comb.
+<suppressed ~4 debug messages>
+Optimizing module pe512_decode.
+<suppressed ~5 debug messages>
+
+8.3. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\pe512_lane\LANE_ID=2'01...
+Checking module relation...
+Checking module half...
+Checking module $paramod\pe512_fetch_bank\BANK_ID=1'0...
+Checking module pe512_pair...
+Checking module pe512_fifo...
+Checking module $paramod\pe512_lane\LANE_ID=2'00...
+Checking module pe512_execute_comb...
+Checking module pe512_decode...
+Found and reported 0 problems.
+
+8.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\pe512_lane\LANE_ID=2'01.
+Deleting now unused module half.
+Deleting now unused module $paramod\pe512_fetch_bank\BANK_ID=1'0.
+Deleting now unused module pe512_pair.
+Deleting now unused module pe512_fifo.
+Deleting now unused module $paramod\pe512_lane\LANE_ID=2'00.
+Deleting now unused module pe512_execute_comb.
+Deleting now unused module pe512_decode.
+<suppressed ~14 debug messages>
+
+8.5. Executing FUTURE pass.
+
+8.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module relation.
+<suppressed ~300 debug messages>
+
+8.7. Executing CHECK pass (checking for obvious problems).
+Checking module relation...
+Found and reported 0 problems.
+
+8.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \relation..
+Removed 290 unused cells and 1796 unused wires.
+<suppressed ~405 debug messages>
+
+8.9. Executing OPT pass (performing simple optimizations).
+
+8.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module relation.
+<suppressed ~2 debug messages>
+
+8.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\relation'.
+Computing hashes of 1310 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+Computing hashes of 1023 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+Computing hashes of 980 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+Computing hashes of 962 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+Computing hashes of 948 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+<suppressed ~1086 debug messages>
+Removed a total of 362 cells.
+
+8.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \relation..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1149.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1147.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1180.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1129.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1127.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1110.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1108.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1250.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1192.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].tx.$procmux$816.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1091.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1247.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1089.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1073.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1256.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1253.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1250.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1247.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1238.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1071.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1223.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1209.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1192.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1180.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$rtl/pe512_execute_comb.sv:62$ternary$65.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1169.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1167.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1149.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1147.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1129.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1127.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1110.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1108.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1091.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1089.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1073.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1071.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].lane.\execute.$rtl/pe512_execute_comb.sv:62$ternary$65.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$rtl/pe512_execute_comb.sv:62$ternary$65.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[1].tx.$procmux$816.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1223.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1071.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1073.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1256.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1253.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1250.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1247.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1238.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1223.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1209.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1192.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1180.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1169.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1167.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1149.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1147.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1129.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1127.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1110.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1108.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1091.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1089.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1073.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1071.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].lane.\execute.$rtl/pe512_execute_comb.sv:62$ternary$65.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].tx.$procmux$816.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1089.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1091.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1238.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1108.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1110.
+    dead port 2/2 on $mux $flatten\a.\dut.\lanes[0].tx.$procmux$816.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1209.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1253.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1169.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1256.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1253.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1167.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1250.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1247.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1256.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1238.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1223.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1127.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1129.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1147.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1149.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1209.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1180.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1167.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1169.
+    dead port 2/2 on $mux $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1192.
+Removed 92 multiplexer ports.
+<suppressed ~628 debug messages>
+
+8.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \relation.
+    Consolidated identical input bits for $mux cell $flatten\a.\dut.\lanes[1].tx.$procmux$831:
+      Old ports: A=16'0000000000000000, B=$flatten\a.\dut.\lanes[1].tx.$2$memwr$\words$rtl/pe512_fifo.sv:42$121_EN[15:0]$147, Y=$flatten\a.\dut.\lanes[1].tx.$0$memwr$\words$rtl/pe512_fifo.sv:42$121_EN[15:0]$139
+      New connections: $flatten\a.\dut.\lanes[1].tx.$0$memwr$\words$rtl/pe512_fifo.sv:42$121_EN[15:0]$139 = 16'0000000000000000
+    Consolidated identical input bits for $mux cell $flatten\b.\dut.\lanes[0].tx.$procmux$831:
+      Old ports: A=16'0000000000000000, B=$flatten\b.\dut.\lanes[0].tx.$2$memwr$\words$rtl/pe512_fifo.sv:42$121_EN[15:0]$147, Y=$flatten\b.\dut.\lanes[0].tx.$0$memwr$\words$rtl/pe512_fifo.sv:42$121_EN[15:0]$139
+      New connections: $flatten\b.\dut.\lanes[0].tx.$0$memwr$\words$rtl/pe512_fifo.sv:42$121_EN[15:0]$139 = 16'0000000000000000
+    Consolidated identical input bits for $mux cell $flatten\a.\dut.\lanes[0].tx.$procmux$831:
+      Old ports: A=16'0000000000000000, B=$flatten\a.\dut.\lanes[0].tx.$2$memwr$\words$rtl/pe512_fifo.sv:42$121_EN[15:0]$147, Y=$flatten\a.\dut.\lanes[0].tx.$0$memwr$\words$rtl/pe512_fifo.sv:42$121_EN[15:0]$139
+      New connections: $flatten\a.\dut.\lanes[0].tx.$0$memwr$\words$rtl/pe512_fifo.sv:42$121_EN[15:0]$139 = 16'0000000000000000
+    New ctrl vector for $pmux cell $flatten\b.\dut.$procmux$806: $auto$opt_reduce.cc:137:opt_pmux$1328
+    New ctrl vector for $pmux cell $flatten\a.\dut.$procmux$806: $auto$opt_reduce.cc:137:opt_pmux$1330
+    Consolidated identical input bits for $mux cell $flatten\b.\dut.\lanes[1].tx.$procmux$831:
+      Old ports: A=16'0000000000000000, B=$flatten\b.\dut.\lanes[1].tx.$2$memwr$\words$rtl/pe512_fifo.sv:42$121_EN[15:0]$147, Y=$flatten\b.\dut.\lanes[1].tx.$0$memwr$\words$rtl/pe512_fifo.sv:42$121_EN[15:0]$139
+      New connections: $flatten\b.\dut.\lanes[1].tx.$0$memwr$\words$rtl/pe512_fifo.sv:42$121_EN[15:0]$139 = 16'0000000000000000
+  Optimizing cells in module \relation.
+Performed a total of 6 changes.
+
+8.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\relation'.
+Computing hashes of 854 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+Computing hashes of 844 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+Computing hashes of 842 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+Computing hashes of 840 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+<suppressed ~42 debug messages>
+Removed a total of 14 cells.
+
+8.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \relation..
+Removed 0 unused cells and 420 unused wires.
+<suppressed ~1 debug messages>
+
+8.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module relation.
+<suppressed ~4 debug messages>
+
+8.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \relation..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~446 debug messages>
+
+8.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \relation.
+Performed a total of 0 changes.
+
+8.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\relation'.
+Computing hashes of 836 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+Removed a total of 0 cells.
+
+8.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \relation..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+8.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module relation.
+
+8.9.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.9.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \relation..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~446 debug messages>
+
+8.9.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \relation.
+Performed a total of 0 changes.
+
+8.9.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\relation'.
+Computing hashes of 836 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+Removed a total of 0 cells.
+
+8.9.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \relation..
+
+8.9.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module relation.
+
+8.9.20. Finished fast OPT passes. (There is nothing left to do.)
+
+8.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 4 bits (of 5) from port B of cell relation.$verification/phase3/relation.sv:49$eq$269 ($eq).
+Removed top 31 bits (of 32) from port B of cell relation.$verification/phase3/relation.sv:54$add$272 ($add).
+Removed top 27 bits (of 32) from port Y of cell relation.$verification/phase3/relation.sv:54$add$272 ($add).
+Removed top 30 bits (of 32) from port A of cell relation.$flatten\a.\dut.$rtl/pe512_pair.sv:89$mul$494 ($mul).
+Removed top 25 bits (of 32) from port Y of cell relation.$flatten\a.\dut.$rtl/pe512_pair.sv:89$mul$494 ($mul).
+Removed top 25 bits (of 32) from port A of cell relation.$flatten\a.\dut.$rtl/pe512_pair.sv:89$add$495 ($add).
+Removed top 31 bits (of 32) from port B of cell relation.$flatten\a.\dut.$rtl/pe512_pair.sv:89$add$495 ($add).
+Removed top 24 bits (of 32) from port Y of cell relation.$flatten\a.\dut.$rtl/pe512_pair.sv:89$add$495 ($add).
+Removed top 23 bits (of 32) from port B of cell relation.$flatten\a.\dut.$rtl/pe512_pair.sv:89$shiftx$496 ($shiftx).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\a.\dut.$rtl/pe512_pair.sv:121$eq$514 ($eq).
+Removed top 1 bits (of 3) from port B of cell relation.$flatten\a.\dut.$rtl/pe512_pair.sv:121$eq$533 ($eq).
+Removed top 1 bits (of 2) from port B of cell relation.$flatten\a.\dut.\lanes[0].tx.$rtl/pe512_fifo.sv:46$add$149 ($add).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\a.\dut.\lanes[0].tx.$rtl/pe512_fifo.sv:32$sub$134 ($sub).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\a.\dut.\lanes[0].tx.$rtl/pe512_fifo.sv:32$add$133 ($add).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\a.\dut.\lanes[0].rx.$rtl/pe512_fifo.sv:32$sub$134 ($sub).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\a.\dut.\lanes[0].rx.$rtl/pe512_fifo.sv:32$add$133 ($add).
+Removed top 7 bits (of 8) from port B of cell relation.$flatten\a.\dut.\lanes[0].lane.\execute.$rtl/pe512_execute_comb.sv:78$sub$69 ($sub).
+Removed top 7 bits (of 8) from port B of cell relation.$flatten\a.\dut.\lanes[0].lane.\execute.$rtl/pe512_execute_comb.sv:82$sub$71 ($sub).
+Removed top 3 bits (of 4) from port B of cell relation.$flatten\a.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:120$sub$371 ($sub).
+Removed top 7 bits (of 8) from port B of cell relation.$flatten\a.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:115$sub$369 ($sub).
+Removed top 8 bits (of 9) from port B of cell relation.$flatten\a.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:61$sub$339 ($sub).
+Removed top 1 bits (of 9) from port Y of cell relation.$flatten\a.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:61$sub$339 ($sub).
+Removed top 1 bits (of 9) from port A of cell relation.$flatten\a.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:61$sub$339 ($sub).
+Removed top 8 bits (of 17) from port A of cell relation.$flatten\a.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:60$add$338 ($add).
+Removed top 9 bits (of 17) from port B of cell relation.$flatten\a.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:60$add$338 ($add).
+Removed top 7 bits (of 17) from port Y of cell relation.$flatten\a.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:60$add$338 ($add).
+Removed top 1 bits (of 2) from port B of cell relation.$flatten\a.\dut.\lanes[1].tx.$rtl/pe512_fifo.sv:46$add$149 ($add).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\a.\dut.\lanes[1].tx.$rtl/pe512_fifo.sv:32$sub$134 ($sub).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\a.\dut.\lanes[1].tx.$rtl/pe512_fifo.sv:32$add$133 ($add).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\a.\dut.\lanes[1].rx.$rtl/pe512_fifo.sv:32$sub$134 ($sub).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\a.\dut.\lanes[1].rx.$rtl/pe512_fifo.sv:32$add$133 ($add).
+Removed top 6 bits (of 8) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.$rtl/pe512_execute_comb.sv:47$eq$34 ($eq).
+Removed top 7 bits (of 8) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.$rtl/pe512_execute_comb.sv:60$eq$62 ($eq).
+Removed top 6 bits (of 7) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.$rtl/pe512_execute_comb.sv:74$add$67 ($add).
+Removed top 7 bits (of 8) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.$rtl/pe512_execute_comb.sv:78$sub$69 ($sub).
+Removed top 7 bits (of 8) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.$rtl/pe512_execute_comb.sv:82$sub$71 ($sub).
+Removed top 1 bits (of 3) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.\decode.$rtl/pe512_decode.sv:25$eq$15 ($eq).
+Removed top 1 bits (of 3) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.\decode.$rtl/pe512_decode.sv:24$lt$14 ($lt).
+Removed top 6 bits (of 8) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.\decode.$rtl/pe512_decode.sv:19$le$10 ($le).
+Removed top 2 bits (of 5) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.\decode.$rtl/pe512_decode.sv:15$ge$6 ($ge).
+Removed top 1 bits (of 5) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.\decode.$rtl/pe512_decode.sv:14$ge$2 ($ge).
+Removed top 2 bits (of 5) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.\decode.$rtl/pe512_decode.sv:14$le$1 ($le).
+Removed top 3 bits (of 4) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:120$sub$327 ($sub).
+Removed top 7 bits (of 8) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:115$sub$325 ($sub).
+Removed top 15 bits (of 17) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:63$ge$298 ($ge).
+Removed top 1 bits (of 17) from port A of cell relation.$flatten\a.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:62$add$296 ($add).
+Removed top 16 bits (of 17) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:62$add$296 ($add).
+Removed top 8 bits (of 9) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:61$sub$295 ($sub).
+Removed top 1 bits (of 9) from port Y of cell relation.$flatten\a.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:61$sub$295 ($sub).
+Removed top 1 bits (of 9) from port A of cell relation.$flatten\a.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:61$sub$295 ($sub).
+Removed top 8 bits (of 17) from port A of cell relation.$flatten\a.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:60$add$294 ($add).
+Removed top 9 bits (of 17) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:60$add$294 ($add).
+Removed top 7 bits (of 17) from port Y of cell relation.$flatten\a.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:60$add$294 ($add).
+Removed top 5 bits (of 7) from port B of cell relation.$flatten\a.$verification/phase3/relation.sv:37$eq$257 ($eq).
+Removed top 31 bits (of 32) from port B of cell relation.$flatten\a.$verification/phase3/relation.sv:18$add$251 ($add).
+Removed top 28 bits (of 32) from port Y of cell relation.$flatten\a.$verification/phase3/relation.sv:18$add$251 ($add).
+Removed top 2 bits (of 4) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.\decode.$procmux$1266_CMP2 ($eq).
+Removed top 2 bits (of 4) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.\decode.$procmux$1266_CMP1 ($eq).
+Removed top 3 bits (of 4) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.\decode.$procmux$1266_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.\decode.$procmux$1265_CMP2 ($eq).
+Removed top 1 bits (of 4) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.\decode.$procmux$1265_CMP1 ($eq).
+Removed top 1 bits (of 4) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.\decode.$procmux$1265_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell relation.$flatten\a.\dut.\lanes[1].lane.\execute.\decode.$procmux$1264_CMP0 ($eq).
+Removed top 6 bits (of 8) from port B of cell relation.$flatten\a.$procmux$783_CMP0 ($eq).
+Removed top 6 bits (of 8) from port B of cell relation.$flatten\a.$procmux$782_CMP0 ($eq).
+Removed top 30 bits (of 32) from port A of cell relation.$flatten\b.\dut.$rtl/pe512_pair.sv:89$mul$494 ($mul).
+Removed top 25 bits (of 32) from port Y of cell relation.$flatten\b.\dut.$rtl/pe512_pair.sv:89$mul$494 ($mul).
+Removed top 25 bits (of 32) from port A of cell relation.$flatten\b.\dut.$rtl/pe512_pair.sv:89$add$495 ($add).
+Removed top 31 bits (of 32) from port B of cell relation.$flatten\b.\dut.$rtl/pe512_pair.sv:89$add$495 ($add).
+Removed top 24 bits (of 32) from port Y of cell relation.$flatten\b.\dut.$rtl/pe512_pair.sv:89$add$495 ($add).
+Removed top 23 bits (of 32) from port B of cell relation.$flatten\b.\dut.$rtl/pe512_pair.sv:89$shiftx$496 ($shiftx).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\b.\dut.$rtl/pe512_pair.sv:121$eq$514 ($eq).
+Removed top 1 bits (of 3) from port B of cell relation.$flatten\b.\dut.$rtl/pe512_pair.sv:121$eq$533 ($eq).
+Removed top 2 bits (of 5) from port B of cell relation.$flatten\b.\dut.\access.$rtl/pe512_decode.sv:14$le$1 ($le).
+Removed top 1 bits (of 2) from port B of cell relation.$flatten\b.\dut.\lanes[0].tx.$rtl/pe512_fifo.sv:46$add$149 ($add).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\b.\dut.\lanes[0].tx.$rtl/pe512_fifo.sv:32$sub$134 ($sub).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\b.\dut.\lanes[0].tx.$rtl/pe512_fifo.sv:32$add$133 ($add).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\b.\dut.\lanes[0].rx.$rtl/pe512_fifo.sv:32$sub$134 ($sub).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\b.\dut.\lanes[0].rx.$rtl/pe512_fifo.sv:32$add$133 ($add).
+Removed top 6 bits (of 8) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.$rtl/pe512_execute_comb.sv:47$eq$34 ($eq).
+Removed top 7 bits (of 8) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.$rtl/pe512_execute_comb.sv:60$eq$62 ($eq).
+Removed top 6 bits (of 7) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.$rtl/pe512_execute_comb.sv:74$add$67 ($add).
+Removed top 7 bits (of 8) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.$rtl/pe512_execute_comb.sv:78$sub$69 ($sub).
+Removed top 7 bits (of 8) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.$rtl/pe512_execute_comb.sv:82$sub$71 ($sub).
+Removed top 1 bits (of 3) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.\decode.$rtl/pe512_decode.sv:25$eq$15 ($eq).
+Removed top 1 bits (of 3) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.\decode.$rtl/pe512_decode.sv:24$lt$14 ($lt).
+Removed top 6 bits (of 8) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.\decode.$rtl/pe512_decode.sv:19$le$10 ($le).
+Removed top 2 bits (of 5) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.\decode.$rtl/pe512_decode.sv:15$ge$6 ($ge).
+Removed top 1 bits (of 5) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.\decode.$rtl/pe512_decode.sv:14$ge$2 ($ge).
+Removed top 3 bits (of 4) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:120$sub$371 ($sub).
+Removed top 7 bits (of 8) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:115$sub$369 ($sub).
+Removed top 8 bits (of 9) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:61$sub$339 ($sub).
+Removed top 1 bits (of 9) from port Y of cell relation.$flatten\b.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:61$sub$339 ($sub).
+Removed top 1 bits (of 9) from port A of cell relation.$flatten\b.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:61$sub$339 ($sub).
+Removed top 8 bits (of 17) from port A of cell relation.$flatten\b.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:60$add$338 ($add).
+Removed top 9 bits (of 17) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:60$add$338 ($add).
+Removed top 7 bits (of 17) from port Y of cell relation.$flatten\b.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:60$add$338 ($add).
+Removed top 1 bits (of 2) from port B of cell relation.$flatten\b.\dut.\lanes[1].tx.$rtl/pe512_fifo.sv:46$add$149 ($add).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\b.\dut.\lanes[1].tx.$rtl/pe512_fifo.sv:32$sub$134 ($sub).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\b.\dut.\lanes[1].tx.$rtl/pe512_fifo.sv:32$add$133 ($add).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\b.\dut.\lanes[1].rx.$rtl/pe512_fifo.sv:32$sub$134 ($sub).
+Removed top 2 bits (of 3) from port B of cell relation.$flatten\b.\dut.\lanes[1].rx.$rtl/pe512_fifo.sv:32$add$133 ($add).
+Removed top 7 bits (of 8) from port B of cell relation.$flatten\b.\dut.\lanes[1].lane.\execute.$rtl/pe512_execute_comb.sv:78$sub$69 ($sub).
+Removed top 7 bits (of 8) from port B of cell relation.$flatten\b.\dut.\lanes[1].lane.\execute.$rtl/pe512_execute_comb.sv:82$sub$71 ($sub).
+Removed top 3 bits (of 4) from port B of cell relation.$flatten\b.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:120$sub$327 ($sub).
+Removed top 7 bits (of 8) from port B of cell relation.$flatten\b.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:115$sub$325 ($sub).
+Removed top 15 bits (of 17) from port B of cell relation.$flatten\b.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:63$ge$298 ($ge).
+Removed top 1 bits (of 17) from port A of cell relation.$flatten\b.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:62$add$296 ($add).
+Removed top 16 bits (of 17) from port B of cell relation.$flatten\b.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:62$add$296 ($add).
+Removed top 8 bits (of 9) from port B of cell relation.$flatten\b.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:61$sub$295 ($sub).
+Removed top 1 bits (of 9) from port Y of cell relation.$flatten\b.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:61$sub$295 ($sub).
+Removed top 1 bits (of 9) from port A of cell relation.$flatten\b.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:61$sub$295 ($sub).
+Removed top 8 bits (of 17) from port A of cell relation.$flatten\b.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:60$add$294 ($add).
+Removed top 9 bits (of 17) from port B of cell relation.$flatten\b.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:60$add$294 ($add).
+Removed top 7 bits (of 17) from port Y of cell relation.$flatten\b.\dut.\lanes[1].lane.$rtl/pe512_lane.sv:60$add$294 ($add).
+Removed top 5 bits (of 7) from port B of cell relation.$flatten\b.$verification/phase3/relation.sv:37$eq$257 ($eq).
+Removed top 31 bits (of 32) from port B of cell relation.$flatten\b.$verification/phase3/relation.sv:18$add$251 ($add).
+Removed top 28 bits (of 32) from port Y of cell relation.$flatten\b.$verification/phase3/relation.sv:18$add$251 ($add).
+Removed top 2 bits (of 4) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.\decode.$procmux$1266_CMP2 ($eq).
+Removed top 2 bits (of 4) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.\decode.$procmux$1266_CMP1 ($eq).
+Removed top 3 bits (of 4) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.\decode.$procmux$1266_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.\decode.$procmux$1265_CMP2 ($eq).
+Removed top 1 bits (of 4) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.\decode.$procmux$1265_CMP1 ($eq).
+Removed top 1 bits (of 4) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.\decode.$procmux$1265_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell relation.$flatten\b.\dut.\lanes[0].lane.\execute.\decode.$procmux$1264_CMP0 ($eq).
+Removed top 6 bits (of 8) from port B of cell relation.$flatten\b.$procmux$783_CMP0 ($eq).
+Removed top 6 bits (of 8) from port B of cell relation.$flatten\b.$procmux$782_CMP0 ($eq).
+Removed top 24 bits (of 32) from wire relation.$flatten\b.\dut.$rtl/pe512_pair.sv:89$add$495_Y.
+Removed top 25 bits (of 32) from wire relation.$flatten\b.\dut.$rtl/pe512_pair.sv:89$mul$494_Y.
+Removed top 28 bits (of 32) from wire relation.$flatten\a.$verification/phase3/relation.sv:18$add$251_Y.
+Removed top 24 bits (of 32) from wire relation.$flatten\a.\dut.$rtl/pe512_pair.sv:89$add$495_Y.
+Removed top 25 bits (of 32) from wire relation.$flatten\a.\dut.$rtl/pe512_pair.sv:89$mul$494_Y.
+Removed top 28 bits (of 32) from wire relation.$flatten\b.$verification/phase3/relation.sv:18$add$251_Y.
+Removed top 27 bits (of 32) from wire relation.$verification/phase3/relation.sv:54$add$272_Y.
+
+8.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \relation..
+Removed 0 unused cells and 11 unused wires.
+<suppressed ~1 debug messages>
+
+8.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.13. Executing OPT pass (performing simple optimizations).
+
+8.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module relation.
+
+8.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\relation'.
+Computing hashes of 832 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+Removed a total of 0 cells.
+
+8.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \relation..
+
+8.13.4. Finished fast OPT passes.
+
+8.14. Executing SORT pass.
+
+8.15. Printing statistics.
+
+=== relation ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1365 wires
+     6844 wire bits
+      815 public wires
+     4403 public wire bits
+       11 ports
+       89 port bits
+      832 cells
+       25   $add
+       72   $dff
+       58   $eq
+        6   $ge
+        6   $le
+      160   $logic_and
+       77   $logic_not
+       32   $logic_or
+        2   $lt
+        4   $mem_v2
+        2   $mul
+      278   $mux
+        3   $ne
+        4   $not
+       28   $pmux
+        9   $reduce_bool
+        6   $reduce_or
+       28   $scopeinfo
+        4   $shiftx
+       28   $sub
+
+8.16. Executing CHECK pass (checking for obvious problems).
+Checking module relation...
+Found and reported 0 problems.
+
+9. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \a.dut.lanes[0].tx.words in module \relation:
+  created 4 $dff cells and 0 static cells of width 16.
+  read interface: 0 $dff and 3 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \a.dut.lanes[1].tx.words in module \relation:
+  created 4 $dff cells and 0 static cells of width 16.
+  read interface: 0 $dff and 3 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \b.dut.lanes[0].tx.words in module \relation:
+  created 4 $dff cells and 0 static cells of width 16.
+  read interface: 0 $dff and 3 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory \b.dut.lanes[1].tx.words in module \relation:
+  created 4 $dff cells and 0 static cells of width 16.
+  read interface: 0 $dff and 3 $mux cells.
+  write interface: 0 write mux blocks.
+
+10. Executing OPT pass (performing simple optimizations).
+
+10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module relation.
+<suppressed ~22 debug messages>
+
+10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\relation'.
+Computing hashes of 828 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+Removed a total of 0 cells.
+
+10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \relation..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~446 debug messages>
+
+10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \relation.
+Performed a total of 0 changes.
+
+10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\relation'.
+Computing hashes of 828 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+Removed a total of 0 cells.
+
+10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\a.$procdff$1287 ($dff) from module relation (D = $flatten\a.$procmux$774_Y, Q = \a.progress, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$1374 ($sdff) from module relation (D = $auto$wreduce.cc:514:run$1333 [3:0], Q = \a.progress).
+Adding EN signal on $flatten\a.$procdff$1285 ($dff) from module relation (D = $flatten\a.$procmux$780_Y, Q = \a.ret).
+Adding EN signal on $procdff$1284 ($dff) from module relation (D = 1'1, Q = \saw_update).
+Adding EN signal on $procdff$1283 ($dff) from module relation (D = 1'1, Q = \saw_branch).
+Adding EN signal on $procdff$1282 ($dff) from module relation (D = 1'1, Q = \saw_timeout).
+Adding EN signal on $procdff$1281 ($dff) from module relation (D = $auto$wreduce.cc:514:run$1337 [4:0], Q = \age).
+Adding SRST signal on $flatten\b.\dut.\lanes[1].tx.$procdff$1294 ($dff) from module relation (D = $flatten\b.\dut.\lanes[1].tx.$procmux$845_Y, Q = \b.dut.lanes[1].tx.read_ptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$1381 ($sdff) from module relation (D = $flatten\b.\dut.\lanes[1].tx.$rtl/pe512_fifo.sv:46$add$149_Y, Q = \b.dut.lanes[1].tx.read_ptr).
+Adding SRST signal on $flatten\b.\dut.\lanes[1].tx.$procdff$1293 ($dff) from module relation (D = $flatten\b.\dut.\lanes[1].tx.$rtl/pe512_fifo.sv:32$sub$134_Y, Q = \b.dut.lanes[1].tx.count, rval = 3'000).
+Adding SRST signal on $flatten\b.\dut.\lanes[1].rx.$procdff$1293 ($dff) from module relation (D = $flatten\b.\dut.\lanes[1].rx.$rtl/pe512_fifo.sv:32$sub$134_Y, Q = \b.dut.lanes[1].rx.count, rval = 3'000).
+Adding EN signal on $flatten\b.\dut.\lanes[1].lane.$procdff$1280 ($dff) from module relation (D = $flatten\b.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:96$logic_and$366_Y, Q = \b.dut.lanes[1].lane.enabled).
+Adding SRST signal on $flatten\b.\dut.\lanes[1].lane.$procdff$1279 ($dff) from module relation (D = $flatten\b.\dut.\lanes[1].lane.$procmux$573_Y, Q = \b.dut.lanes[1].lane.age, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1386 ($sdff) from module relation (D = $flatten\b.\dut.\lanes[1].lane.$procmux$565_Y, Q = \b.dut.lanes[1].lane.age).
+Adding SRST signal on $flatten\b.\dut.\lanes[1].lane.$procdff$1278 ($dff) from module relation (D = $flatten\b.\dut.\lanes[1].lane.$procmux$590_Y, Q = \b.dut.lanes[1].lane.delay, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$1394 ($sdff) from module relation (D = $flatten\b.\dut.\lanes[1].lane.$procmux$585_Y, Q = \b.dut.lanes[1].lane.delay).
+Adding SRST signal on $flatten\b.\dut.\lanes[1].lane.$procdff$1277 ($dff) from module relation (D = $flatten\b.\dut.\lanes[1].lane.$procmux$601_Y, Q = \b.dut.lanes[1].lane.count, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1400 ($sdff) from module relation (D = $flatten\b.\dut.\lanes[1].lane.$procmux$599_Y, Q = \b.dut.lanes[1].lane.count).
+Adding SRST signal on $flatten\b.\dut.\lanes[1].lane.$procdff$1276 ($dff) from module relation (D = $flatten\b.\dut.\lanes[1].lane.$procmux$612_Y, Q = \b.dut.lanes[1].lane.frac, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1402 ($sdff) from module relation (D = \b.dut.lanes[1].lane.div_sum [7:0], Q = \b.dut.lanes[1].lane.frac).
+Adding SRST signal on $flatten\b.\dut.\lanes[1].lane.$procdff$1275 ($dff) from module relation (D = $flatten\b.\dut.\lanes[1].lane.$procmux$629_Y, Q = \b.dut.lanes[1].lane.done, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1406 ($sdff) from module relation (D = \b.dut.lanes[1].lane.done_evt, Q = \b.dut.lanes[1].lane.done).
+Adding SRST signal on $flatten\b.\dut.\lanes[1].lane.$procdff$1274 ($dff) from module relation (D = $flatten\b.\dut.\lanes[1].lane.$procmux$651_Y, Q = \b.dut.lanes[1].lane.fault, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1410 ($sdff) from module relation (D = 1'1, Q = \b.dut.lanes[1].lane.fault).
+Adding SRST signal on $flatten\b.\dut.\lanes[1].lane.$procdff$1271 ($dff) from module relation (D = $flatten\b.\dut.\lanes[1].lane.$procmux$707_Y, Q = \b.dut.lanes[1].lane.osr, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1418 ($sdff) from module relation (D = \b.dut.lanes[1].lane.osr_next, Q = \b.dut.lanes[1].lane.osr).
+Adding SRST signal on $flatten\b.\dut.\lanes[1].lane.$procdff$1270 ($dff) from module relation (D = $flatten\b.\dut.\lanes[1].lane.$procmux$724_Y, Q = \b.dut.lanes[1].lane.x, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1424 ($sdff) from module relation (D = \b.dut.lanes[1].lane.x_next, Q = \b.dut.lanes[1].lane.x).
+Adding SRST signal on $flatten\b.\dut.\lanes[1].lane.$procdff$1269 ($dff) from module relation (D = $flatten\b.\dut.\lanes[1].lane.$procmux$741_Y, Q = \b.dut.lanes[1].lane.pc, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$1432 ($sdff) from module relation (D = \b.dut.next_pc[1], Q = \b.dut.lanes[1].lane.pc).
+Adding SRST signal on $flatten\b.\dut.\lanes[1].lane.$procdff$1268 ($dff) from module relation (D = $flatten\b.\dut.\lanes[1].lane.$procmux$758_Y, Q = \b.dut.lanes[1].lane.y, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1436 ($sdff) from module relation (D = \b.dut.lanes[1].lane.y_next, Q = \b.dut.lanes[1].lane.y).
+Adding SRST signal on $flatten\b.\dut.\lanes[0].tx.$procdff$1294 ($dff) from module relation (D = $flatten\b.\dut.\lanes[0].tx.$procmux$845_Y, Q = \b.dut.lanes[0].tx.read_ptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$1444 ($sdff) from module relation (D = $flatten\b.\dut.\lanes[0].tx.$rtl/pe512_fifo.sv:46$add$149_Y, Q = \b.dut.lanes[0].tx.read_ptr).
+Adding SRST signal on $flatten\b.\dut.\lanes[0].tx.$procdff$1293 ($dff) from module relation (D = $flatten\b.\dut.\lanes[0].tx.$rtl/pe512_fifo.sv:32$sub$134_Y, Q = \b.dut.lanes[0].tx.count, rval = 3'000).
+Adding SRST signal on $flatten\b.\dut.\lanes[0].rx.$procdff$1293 ($dff) from module relation (D = $flatten\b.\dut.\lanes[0].rx.$rtl/pe512_fifo.sv:32$sub$134_Y, Q = \b.dut.lanes[0].rx.count, rval = 3'000).
+Adding EN signal on $flatten\b.\dut.\lanes[0].lane.$procdff$1311 ($dff) from module relation (D = $flatten\b.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:96$logic_and$366_Y, Q = \b.dut.lanes[0].lane.enabled).
+Adding SRST signal on $flatten\b.\dut.\lanes[0].lane.$procdff$1309 ($dff) from module relation (D = $flatten\b.\dut.\lanes[0].lane.$procmux$889_Y, Q = \b.dut.lanes[0].lane.delay, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$1449 ($sdff) from module relation (D = $flatten\b.\dut.\lanes[0].lane.$procmux$884_Y, Q = \b.dut.lanes[0].lane.delay).
+Adding SRST signal on $flatten\b.\dut.\lanes[0].lane.$procdff$1308 ($dff) from module relation (D = $flatten\b.\dut.\lanes[0].lane.$procmux$900_Y, Q = \b.dut.lanes[0].lane.count, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1455 ($sdff) from module relation (D = $flatten\b.\dut.\lanes[0].lane.$procmux$898_Y, Q = \b.dut.lanes[0].lane.count).
+Adding SRST signal on $flatten\b.\dut.\lanes[0].lane.$procdff$1307 ($dff) from module relation (D = $flatten\b.\dut.\lanes[0].lane.$procmux$911_Y, Q = \b.dut.lanes[0].lane.frac, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1457 ($sdff) from module relation (D = \b.dut.lanes[0].lane.div_sum [7:0], Q = \b.dut.lanes[0].lane.frac).
+Adding SRST signal on $flatten\b.\dut.\lanes[0].lane.$procdff$1306 ($dff) from module relation (D = $flatten\b.\dut.\lanes[0].lane.$procmux$928_Y, Q = \b.dut.lanes[0].lane.done, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1461 ($sdff) from module relation (D = \b.dut.lanes[0].lane.done_evt, Q = \b.dut.lanes[0].lane.done).
+Adding SRST signal on $flatten\b.\dut.\lanes[0].lane.$procdff$1305 ($dff) from module relation (D = $flatten\b.\dut.\lanes[0].lane.$procmux$950_Y, Q = \b.dut.lanes[0].lane.fault, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1465 ($sdff) from module relation (D = 1'1, Q = \b.dut.lanes[0].lane.fault).
+Adding SRST signal on $flatten\b.\dut.\lanes[0].lane.$procdff$1302 ($dff) from module relation (D = $flatten\b.\dut.\lanes[0].lane.$procmux$1006_Y, Q = \b.dut.lanes[0].lane.osr, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1473 ($sdff) from module relation (D = \b.dut.lanes[0].lane.osr_next, Q = \b.dut.lanes[0].lane.osr).
+Adding SRST signal on $flatten\b.\dut.\lanes[0].lane.$procdff$1301 ($dff) from module relation (D = $flatten\b.\dut.\lanes[0].lane.$procmux$1023_Y, Q = \b.dut.lanes[0].lane.x, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1479 ($sdff) from module relation (D = \b.dut.lanes[0].lane.x_next, Q = \b.dut.lanes[0].lane.x).
+Adding SRST signal on $flatten\b.\dut.\lanes[0].lane.$procdff$1300 ($dff) from module relation (D = $flatten\b.\dut.\lanes[0].lane.$procmux$1040_Y, Q = \b.dut.lanes[0].lane.pc, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$1487 ($sdff) from module relation (D = \b.dut.next_pc[0], Q = \b.dut.lanes[0].lane.pc).
+Adding SRST signal on $flatten\b.\dut.\lanes[0].lane.$procdff$1299 ($dff) from module relation (D = $flatten\b.\dut.\lanes[0].lane.$procmux$1057_Y, Q = \b.dut.lanes[0].lane.y, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1491 ($sdff) from module relation (D = \b.dut.lanes[0].lane.y_next, Q = \b.dut.lanes[0].lane.y).
+Adding EN signal on $flatten\b.\dut.\bank.$procdff$1292 ($dff) from module relation (D = \b.addr, Q = \b.dut.bank.read_tag).
+Adding SRST signal on $flatten\b.\dut.\bank.$procdff$1289 ($dff) from module relation (D = $flatten\b.\dut.\bank.$procmux$789_Y, Q = \b.dut.bank.prime_addr, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1500 ($sdff) from module relation (D = { $flatten\b.\dut.\bank.$rtl/pe512_fetch_bank.sv:69$not$404_Y $flatten\b.\dut.\bank.$rtl/pe512_fetch_bank.sv:69$ternary$403_Y }, Q = \b.dut.bank.prime_addr).
+Adding SRST signal on $flatten\b.\dut.\bank.$procdff$1288 ($dff) from module relation (D = $flatten\b.\dut.\bank.$procmux$798_Y, Q = \b.dut.bank.running, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1504 ($sdff) from module relation (D = 1'1, Q = \b.dut.bank.running).
+Adding SRST signal on $flatten\b.$procdff$1287 ($dff) from module relation (D = $flatten\b.$procmux$774_Y, Q = \b.progress, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$1506 ($sdff) from module relation (D = $auto$wreduce.cc:514:run$1336 [3:0], Q = \b.progress).
+Adding EN signal on $flatten\b.$procdff$1285 ($dff) from module relation (D = $flatten\b.$procmux$780_Y, Q = \b.ret).
+Adding SRST signal on $flatten\a.\dut.\lanes[1].tx.$procdff$1294 ($dff) from module relation (D = $flatten\a.\dut.\lanes[1].tx.$procmux$845_Y, Q = \a.dut.lanes[1].tx.read_ptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$1509 ($sdff) from module relation (D = $flatten\a.\dut.\lanes[1].tx.$rtl/pe512_fifo.sv:46$add$149_Y, Q = \a.dut.lanes[1].tx.read_ptr).
+Adding SRST signal on $flatten\a.\dut.\lanes[1].tx.$procdff$1293 ($dff) from module relation (D = $flatten\a.\dut.\lanes[1].tx.$rtl/pe512_fifo.sv:32$sub$134_Y, Q = \a.dut.lanes[1].tx.count, rval = 3'000).
+Adding SRST signal on $flatten\a.\dut.\lanes[1].rx.$procdff$1293 ($dff) from module relation (D = $flatten\a.\dut.\lanes[1].rx.$rtl/pe512_fifo.sv:32$sub$134_Y, Q = \a.dut.lanes[1].rx.count, rval = 3'000).
+Adding EN signal on $flatten\a.\dut.\lanes[1].lane.$procdff$1280 ($dff) from module relation (D = $flatten\a.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:96$logic_and$366_Y, Q = \a.dut.lanes[1].lane.enabled).
+Adding SRST signal on $flatten\a.\dut.\lanes[1].lane.$procdff$1279 ($dff) from module relation (D = $flatten\a.\dut.\lanes[1].lane.$procmux$573_Y, Q = \a.dut.lanes[1].lane.age, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1514 ($sdff) from module relation (D = $flatten\a.\dut.\lanes[1].lane.$procmux$565_Y, Q = \a.dut.lanes[1].lane.age).
+Adding SRST signal on $flatten\a.\dut.\lanes[1].lane.$procdff$1278 ($dff) from module relation (D = $flatten\a.\dut.\lanes[1].lane.$procmux$590_Y, Q = \a.dut.lanes[1].lane.delay, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$1522 ($sdff) from module relation (D = $flatten\a.\dut.\lanes[1].lane.$procmux$585_Y, Q = \a.dut.lanes[1].lane.delay).
+Adding SRST signal on $flatten\a.\dut.\lanes[1].lane.$procdff$1277 ($dff) from module relation (D = $flatten\a.\dut.\lanes[1].lane.$procmux$601_Y, Q = \a.dut.lanes[1].lane.count, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1528 ($sdff) from module relation (D = $flatten\a.\dut.\lanes[1].lane.$procmux$599_Y, Q = \a.dut.lanes[1].lane.count).
+Adding SRST signal on $flatten\a.\dut.\lanes[1].lane.$procdff$1276 ($dff) from module relation (D = $flatten\a.\dut.\lanes[1].lane.$procmux$612_Y, Q = \a.dut.lanes[1].lane.frac, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1530 ($sdff) from module relation (D = \a.dut.lanes[1].lane.div_sum [7:0], Q = \a.dut.lanes[1].lane.frac).
+Adding SRST signal on $flatten\a.\dut.\lanes[1].lane.$procdff$1275 ($dff) from module relation (D = $flatten\a.\dut.\lanes[1].lane.$procmux$629_Y, Q = \a.dut.lanes[1].lane.done, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1534 ($sdff) from module relation (D = \a.dut.lanes[1].lane.done_evt, Q = \a.dut.lanes[1].lane.done).
+Adding SRST signal on $flatten\a.\dut.\lanes[1].lane.$procdff$1274 ($dff) from module relation (D = $flatten\a.\dut.\lanes[1].lane.$procmux$651_Y, Q = \a.dut.lanes[1].lane.fault, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1538 ($sdff) from module relation (D = 1'1, Q = \a.dut.lanes[1].lane.fault).
+Adding SRST signal on $flatten\a.\dut.\lanes[1].lane.$procdff$1271 ($dff) from module relation (D = $flatten\a.\dut.\lanes[1].lane.$procmux$707_Y, Q = \a.dut.lanes[1].lane.osr, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1546 ($sdff) from module relation (D = \a.dut.lanes[1].lane.osr_next, Q = \a.dut.lanes[1].lane.osr).
+Adding SRST signal on $flatten\a.\dut.\lanes[1].lane.$procdff$1270 ($dff) from module relation (D = $flatten\a.\dut.\lanes[1].lane.$procmux$724_Y, Q = \a.dut.lanes[1].lane.x, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1552 ($sdff) from module relation (D = \a.dut.lanes[1].lane.x_next, Q = \a.dut.lanes[1].lane.x).
+Adding SRST signal on $flatten\a.\dut.\lanes[1].lane.$procdff$1269 ($dff) from module relation (D = $flatten\a.\dut.\lanes[1].lane.$procmux$741_Y, Q = \a.dut.lanes[1].lane.pc, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$1560 ($sdff) from module relation (D = \a.dut.next_pc[1], Q = \a.dut.lanes[1].lane.pc).
+Adding SRST signal on $flatten\a.\dut.\lanes[1].lane.$procdff$1268 ($dff) from module relation (D = $flatten\a.\dut.\lanes[1].lane.$procmux$758_Y, Q = \a.dut.lanes[1].lane.y, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1564 ($sdff) from module relation (D = \a.dut.lanes[1].lane.y_next, Q = \a.dut.lanes[1].lane.y).
+Adding SRST signal on $flatten\a.\dut.\lanes[0].tx.$procdff$1294 ($dff) from module relation (D = $flatten\a.\dut.\lanes[0].tx.$procmux$845_Y, Q = \a.dut.lanes[0].tx.read_ptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$1572 ($sdff) from module relation (D = $flatten\a.\dut.\lanes[0].tx.$rtl/pe512_fifo.sv:46$add$149_Y, Q = \a.dut.lanes[0].tx.read_ptr).
+Adding SRST signal on $flatten\a.\dut.\lanes[0].tx.$procdff$1293 ($dff) from module relation (D = $flatten\a.\dut.\lanes[0].tx.$rtl/pe512_fifo.sv:32$sub$134_Y, Q = \a.dut.lanes[0].tx.count, rval = 3'000).
+Adding SRST signal on $flatten\a.\dut.\lanes[0].rx.$procdff$1293 ($dff) from module relation (D = $flatten\a.\dut.\lanes[0].rx.$rtl/pe512_fifo.sv:32$sub$134_Y, Q = \a.dut.lanes[0].rx.count, rval = 3'000).
+Adding EN signal on $flatten\a.\dut.\lanes[0].lane.$procdff$1311 ($dff) from module relation (D = $flatten\a.\dut.\lanes[0].lane.$rtl/pe512_lane.sv:96$logic_and$366_Y, Q = \a.dut.lanes[0].lane.enabled).
+Adding SRST signal on $flatten\a.\dut.\lanes[0].lane.$procdff$1309 ($dff) from module relation (D = $flatten\a.\dut.\lanes[0].lane.$procmux$889_Y, Q = \a.dut.lanes[0].lane.delay, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$1577 ($sdff) from module relation (D = $flatten\a.\dut.\lanes[0].lane.$procmux$884_Y, Q = \a.dut.lanes[0].lane.delay).
+Adding SRST signal on $flatten\a.\dut.\lanes[0].lane.$procdff$1308 ($dff) from module relation (D = $flatten\a.\dut.\lanes[0].lane.$procmux$900_Y, Q = \a.dut.lanes[0].lane.count, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1583 ($sdff) from module relation (D = $flatten\a.\dut.\lanes[0].lane.$procmux$898_Y, Q = \a.dut.lanes[0].lane.count).
+Adding SRST signal on $flatten\a.\dut.\lanes[0].lane.$procdff$1307 ($dff) from module relation (D = $flatten\a.\dut.\lanes[0].lane.$procmux$911_Y, Q = \a.dut.lanes[0].lane.frac, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1585 ($sdff) from module relation (D = \a.dut.lanes[0].lane.div_sum [7:0], Q = \a.dut.lanes[0].lane.frac).
+Adding SRST signal on $flatten\a.\dut.\lanes[0].lane.$procdff$1306 ($dff) from module relation (D = $flatten\a.\dut.\lanes[0].lane.$procmux$928_Y, Q = \a.dut.lanes[0].lane.done, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1589 ($sdff) from module relation (D = \a.dut.lanes[0].lane.done_evt, Q = \a.dut.lanes[0].lane.done).
+Adding SRST signal on $flatten\a.\dut.\lanes[0].lane.$procdff$1305 ($dff) from module relation (D = $flatten\a.\dut.\lanes[0].lane.$procmux$950_Y, Q = \a.dut.lanes[0].lane.fault, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1593 ($sdff) from module relation (D = 1'1, Q = \a.dut.lanes[0].lane.fault).
+Adding SRST signal on $flatten\a.\dut.\lanes[0].lane.$procdff$1302 ($dff) from module relation (D = $flatten\a.\dut.\lanes[0].lane.$procmux$1006_Y, Q = \a.dut.lanes[0].lane.osr, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1601 ($sdff) from module relation (D = \a.dut.lanes[0].lane.osr_next, Q = \a.dut.lanes[0].lane.osr).
+Adding SRST signal on $flatten\a.\dut.\lanes[0].lane.$procdff$1301 ($dff) from module relation (D = $flatten\a.\dut.\lanes[0].lane.$procmux$1023_Y, Q = \a.dut.lanes[0].lane.x, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1607 ($sdff) from module relation (D = \a.dut.lanes[0].lane.x_next, Q = \a.dut.lanes[0].lane.x).
+Adding SRST signal on $flatten\a.\dut.\lanes[0].lane.$procdff$1300 ($dff) from module relation (D = $flatten\a.\dut.\lanes[0].lane.$procmux$1040_Y, Q = \a.dut.lanes[0].lane.pc, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$1615 ($sdff) from module relation (D = \a.dut.next_pc[0], Q = \a.dut.lanes[0].lane.pc).
+Adding SRST signal on $flatten\a.\dut.\lanes[0].lane.$procdff$1299 ($dff) from module relation (D = $flatten\a.\dut.\lanes[0].lane.$procmux$1057_Y, Q = \a.dut.lanes[0].lane.y, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1619 ($sdff) from module relation (D = \a.dut.lanes[0].lane.y_next, Q = \a.dut.lanes[0].lane.y).
+Adding EN signal on $flatten\a.\dut.\bank.$procdff$1292 ($dff) from module relation (D = \a.addr, Q = \a.dut.bank.read_tag).
+Adding SRST signal on $flatten\a.\dut.\bank.$procdff$1289 ($dff) from module relation (D = $flatten\a.\dut.\bank.$procmux$789_Y, Q = \a.dut.bank.prime_addr, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1628 ($sdff) from module relation (D = { $flatten\a.\dut.\bank.$rtl/pe512_fetch_bank.sv:69$not$404_Y $flatten\a.\dut.\bank.$rtl/pe512_fetch_bank.sv:69$ternary$403_Y }, Q = \a.dut.bank.prime_addr).
+Adding SRST signal on $flatten\a.\dut.\bank.$procdff$1288 ($dff) from module relation (D = $flatten\a.\dut.\bank.$procmux$798_Y, Q = \a.dut.bank.running, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1632 ($sdff) from module relation (D = 1'1, Q = \a.dut.bank.running).
+Setting constant 0-bit at position 0 on $flatten\a.$procdff$1286 ($dff) from module relation.
+
+10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \relation..
+Removed 214 unused cells and 252 unused wires.
+<suppressed ~241 debug messages>
+
+10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module relation.
+<suppressed ~21 debug messages>
+
+10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \relation..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~150 debug messages>
+
+10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \relation.
+    New ctrl vector for $pmux cell $flatten\a.\dut.\lanes[1].lane.\execute.$procmux$1205: { $flatten\a.\dut.\access.$procmux$1260_CMP [2] $flatten\a.\dut.$rtl/pe512_pair.sv:88$eq$491_Y }
+    New ctrl vector for $pmux cell $flatten\b.\dut.\lanes[0].lane.\execute.$procmux$1205: { $flatten\b.\dut.\access.$procmux$1260_CMP [2] $flatten\b.\dut.$rtl/pe512_pair.sv:88$eq$491_Y }
+    New ctrl vector for $pmux cell $flatten\a.\dut.\lanes[0].lane.\execute.$procmux$1205: { $flatten\a.\dut.\access.$procmux$1260_CMP [2] $flatten\a.\dut.$rtl/pe512_pair.sv:88$eq$491_Y }
+    New ctrl vector for $pmux cell $flatten\b.\dut.\lanes[1].lane.\execute.$procmux$1205: { $flatten\b.\dut.\access.$procmux$1260_CMP [2] $flatten\b.\dut.$rtl/pe512_pair.sv:88$eq$491_Y }
+  Optimizing cells in module \relation.
+Performed a total of 4 changes.
+
+10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\relation'.
+Computing hashes of 669 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+Computing hashes of 660 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
+
+10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \relation..
+Removed 0 unused cells and 11 unused wires.
+<suppressed ~1 debug messages>
+
+10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module relation.
+
+10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \relation..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~150 debug messages>
+
+10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \relation.
+Performed a total of 0 changes.
+
+10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\relation'.
+Computing hashes of 660 cells of `\relation'.
+Finding duplicate cells in `\relation'.
+Removed a total of 0 cells.
+
+10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \relation..
+
+10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module relation.
+
+10.23. Finished fast OPT passes. (There is nothing left to do.)
+
+11. Executing CHECK pass (checking for obvious problems).
+Checking module relation...
+Found and reported 0 problems.
+
+12. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+Import set-constraint from init attribute: \age = 5'00000
+Import set-constraint from init attribute: \saw_branch = 1'0
+Import set-constraint from init attribute: \saw_timeout = 1'0
+Import set-constraint from init attribute: \saw_update = 1'0
+Final init constraint equation: { \saw_update \saw_timeout \saw_branch \age } = 8'00000000
+
+Setting up time step 2:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+
+Setting up time step 3:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+
+Setting up time step 4:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+
+Setting up time step 5:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+
+Setting up time step 6:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+
+Setting up time step 7:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+
+Setting up time step 8:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+
+Setting up time step 9:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+
+Setting up time step 10:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+
+Setting up time step 11:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+
+Setting up time step 12:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+
+Setting up time step 13:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+
+Setting up time step 14:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+
+Setting up time step 15:
+Import set-constraint: \inject = 1'0
+Final constraint equation: \inject = 1'0
+Imported 660 cells to SAT database.
+
+Setting up time step 16:
+Import set-constraint: \inject = 1'0
+Import set-constraint for this timestep: \witness = 1'1
+Final constraint equation: { \witness \inject } = 2'10
+Imported 660 cells to SAT database.
+Import show expression: \clk
+Import show expression: \inject
+Import show expression: \sample
+Import show expression: \good
+Import show expression: \jump
+Import show expression: \left
+Import show expression: \pin_event
+Import show expression: \right
+Import show expression: \ta
+Import show expression: \tb
+Import show expression: \witness
+
+Solving problem with 241921 variables and 664005 clauses..
+SAT solving finished - model found:
+
+  Time Signal Name                               Dec       Hex                                         Bin
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+  init \a.dut.bank.fetch_pending                   0         0                                           0
+  init \a.dut.bank.prime_addr                      8         8                                    00001000
+  init \a.dut.bank.read_tag                      128        80                                    10000000
+  init \a.dut.bank.running                         1         1                                           1
+  init \a.dut.lanes[0].lane.count                  0         0                                    00000000
+  init \a.dut.lanes[0].lane.delay                  1         1                                        0001
+  init \a.dut.lanes[0].lane.done                   1         1                                           1
+  init \a.dut.lanes[0].lane.fault                  1         1                                           1
+  init \a.dut.lanes[0].lane.frac                   0         0                                    00000000
+  init \a.dut.lanes[0].lane.osr                    0         0                            0000000000000000
+  init \a.dut.lanes[0].lane.pc                    66        42                                     1000010
+  init \a.dut.lanes[0].lane.x                      1         1                                    00000001
+  init \a.dut.lanes[0].lane.y                      1         1                                    00000001
+  init \a.dut.lanes[0].rx.count                    0         0                                         000
+  init \a.dut.lanes[0].tx.count                    0         0                                         000
+  init \a.dut.lanes[1].lane.age                    5         5                            0000000000000101
+  init \a.dut.lanes[1].lane.count                  1         1                                    00000001
+  init \a.dut.lanes[1].lane.delay                  8         8                                        1000
+  init \a.dut.lanes[1].lane.done                   0         0                                           0
+  init \a.dut.lanes[1].lane.enabled                0         0                                           0
+  init \a.dut.lanes[1].lane.fault                  0         0                                           0
+  init \a.dut.lanes[1].lane.frac                   0         0                                    00000000
+  init \a.dut.lanes[1].lane.osr                    0         0                            0000000000000000
+  init \a.dut.lanes[1].lane.pc                     0         0                                     0000000
+  init \a.dut.lanes[1].lane.x                      0         0                                    00000000
+  init \a.dut.lanes[1].lane.y                      0         0                                    00000000
+  init \a.dut.lanes[1].rx.count                    4         4                                         100
+  init \a.dut.lanes[1].tx.count                    0         0                                         000
+  init \a.progress                                15         f                                        1111
+  init \a.ret                                  12288      3000                            0011000000000000
+  init \age                                        0         0                                       00000
+  init \b.dut.bank.fetch_pending                   0         0                                           0
+  init \b.dut.bank.prime_addr                    129        81                                    10000001
+  init \b.dut.bank.read_tag                      255        ff                                    11111111
+  init \b.dut.bank.running                         1         1                                           1
+  init \b.dut.lanes[0].lane.count                 16        10                                    00010000
+  init \b.dut.lanes[0].lane.delay                  4         4                                        0100
+  init \b.dut.lanes[0].lane.done                   0         0                                           0
+  init \b.dut.lanes[0].lane.enabled                0         0                                           0
+  init \b.dut.lanes[0].lane.fault                  0         0                                           0
+  init \b.dut.lanes[0].lane.frac                   0         0                                    00000000
+  init \b.dut.lanes[0].lane.osr                    0         0                            0000000000000000
+  init \b.dut.lanes[0].lane.pc                    45        2d                                     0101101
+  init \b.dut.lanes[0].lane.x                      0         0                                    00000000
+  init \b.dut.lanes[0].lane.y                      0         0                                    00000000
+  init \b.dut.lanes[0].rx.count                    0         0                                         000
+  init \b.dut.lanes[0].tx.count                    0         0                                         000
+  init \b.dut.lanes[1].lane.age                   16        10                            0000000000010000
+  init \b.dut.lanes[1].lane.count                 64        40                                    01000000
+  init \b.dut.lanes[1].lane.delay                  4         4                                        0100
+  init \b.dut.lanes[1].lane.done                   0         0                                           0
+  init \b.dut.lanes[1].lane.fault                  0         0                                           0
+  init \b.dut.lanes[1].lane.frac                   0         0                                    00000000
+  init \b.dut.lanes[1].lane.osr                    0         0                            0000000000000000
+  init \b.dut.lanes[1].lane.pc                     0         0                                     0000000
+  init \b.dut.lanes[1].lane.x                     64        40                                    01000000
+  init \b.dut.lanes[1].lane.y                      0         0                                    00000000
+  init \b.dut.lanes[1].rx.count                    0         0                                         000
+  init \b.dut.lanes[1].tx.count                    0         0                                         000
+  init \b.progress                                 0         0                                        0000
+  init \b.ret                                   8196      2004                            0010000000000100
+  init \b.stall                                    1         1                                           1
+  init \saw_branch                                 0         0                                           0
+  init \saw_timeout                                0         0                                           0
+  init \saw_update                                 0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+     1 \clk                                        0         0                                           0
+     1 \good                                       1         1                                           1
+     1 \inject                                     0         0                                           0
+     1 \jump                                       0         0                                           0
+     1 \left                                      --        --    0000000000000000000010000100000000001111
+     1 \pin_event                                  0         0                                           0
+     1 \right                                     --        --    0000000000000000000001011010000000000000
+     1 \sample                                     0         0                                           0
+     1 \ta                                         0         0                                           0
+     1 \tb                                         0         0                                           0
+     1 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+     2 \clk                                        0         0                                           0
+     2 \good                                       1         1                                           1
+     2 \inject                                     0         0                                           0
+     2 \jump                                       0         0                                           0
+     2 \left                                      --        --    0000000000000000000000000000000000000000
+     2 \pin_event                                  0         0                                           0
+     2 \right                                     --        --    0000000000000000000000000000000000000000
+     2 \sample                                     0         0                                           0
+     2 \ta                                         0         0                                           0
+     2 \tb                                         0         0                                           0
+     2 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+     3 \clk                                        0         0                                           0
+     3 \good                                       1         1                                           1
+     3 \inject                                     0         0                                           0
+     3 \jump                                       0         0                                           0
+     3 \left                                      --        --    1010000000000000000000000000000000000000
+     3 \pin_event                                  0         0                                           0
+     3 \right                                     --        --    1010000000000000000000000000000000000000
+     3 \sample                                     0         0                                           0
+     3 \ta                                         0         0                                           0
+     3 \tb                                         0         0                                           0
+     3 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+     4 \clk                                        0         0                                           0
+     4 \good                                       1         1                                           1
+     4 \inject                                     0         0                                           0
+     4 \jump                                       1         1                                           1
+     4 \left                                      --        --    1000000000111000000000000001000000000000
+     4 \pin_event                                  0         0                                           0
+     4 \right                                     --        --    1000000000111000000000000001000000000000
+     4 \sample                                     0         0                                           0
+     4 \ta                                         0         0                                           0
+     4 \tb                                         0         0                                           0
+     4 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+     5 \clk                                        0         0                                           0
+     5 \good                                       1         1                                           1
+     5 \inject                                     0         0                                           0
+     5 \jump                                       0         0                                           0
+     5 \left                                      --        --    1010000010100000000000000100000000000001
+     5 \pin_event                                  0         0                                           0
+     5 \right                                     --        --    1010000010100000000000000100000000000001
+     5 \sample                                     0         0                                           0
+     5 \ta                                         0         0                                           0
+     5 \tb                                         0         0                                           0
+     5 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+     6 \clk                                        0         0                                           0
+     6 \good                                       1         1                                           1
+     6 \inject                                     0         0                                           0
+     6 \jump                                       0         0                                           0
+     6 \left                                      --        --    1000000000111000001000000101100101010001
+     6 \pin_event                                  1         1                                           1
+     6 \right                                     --        --    1000000000111000001000000101100101010001
+     6 \sample                                     0         0                                           0
+     6 \ta                                         0         0                                           0
+     6 \tb                                         0         0                                           0
+     6 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+     7 \clk                                        0         0                                           0
+     7 \good                                       1         1                                           1
+     7 \inject                                     0         0                                           0
+     7 \jump                                       0         0                                           0
+     7 \left                                      --        --    1010000011100000000000000110000000000010
+     7 \pin_event                                  0         0                                           0
+     7 \right                                     --        --    1010000011100000000000000110000000000010
+     7 \sample                                     0         0                                           0
+     7 \ta                                         0         0                                           0
+     7 \tb                                         0         0                                           0
+     7 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+     8 \clk                                        0         0                                           0
+     8 \good                                       1         1                                           1
+     8 \inject                                     0         0                                           0
+     8 \jump                                       0         0                                           0
+     8 \left                                      --        --    1000000000111000001100000111000000000010
+     8 \pin_event                                  0         0                                           0
+     8 \right                                     --        --    1000000000111000001100000111000000000010
+     8 \sample                                     0         0                                           0
+     8 \ta                                         0         0                                           0
+     8 \tb                                         0         0                                           0
+     8 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+     9 \clk                                        0         0                                           0
+     9 \good                                       1         1                                           1
+     9 \inject                                     0         0                                           0
+     9 \jump                                       0         0                                           0
+     9 \left                                      --        --    1010000000100000000000000000000000000011
+     9 \pin_event                                  0         0                                           0
+     9 \right                                     --        --    1010000000100000000000000000000000000011
+     9 \sample                                     0         0                                           0
+     9 \ta                                         0         0                                           0
+     9 \tb                                         1         1                                           1
+     9 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+    10 \clk                                        0         0                                           0
+    10 \good                                       1         1                                           1
+    10 \inject                                     0         0                                           0
+    10 \jump                                       1         1                                           1
+    10 \left                                      --        --    1000000000111000000000000001000000000011
+    10 \pin_event                                  0         0                                           0
+    10 \right                                     --        --    1000000000111000000000000001000000000011
+    10 \sample                                     0         0                                           0
+    10 \ta                                         0         0                                           0
+    10 \tb                                         0         0                                           0
+    10 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+    11 \clk                                        0         0                                           0
+    11 \good                                       1         1                                           1
+    11 \inject                                     0         0                                           0
+    11 \jump                                       0         0                                           0
+    11 \left                                      --        --    1010000010100000000000000100000000000100
+    11 \pin_event                                  0         0                                           0
+    11 \right                                     --        --    1010000010100000000000000100000000000100
+    11 \sample                                     1         1                                           1
+    11 \ta                                         0         0                                           0
+    11 \tb                                         0         0                                           0
+    11 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+    12 \clk                                        0         0                                           0
+    12 \good                                       1         1                                           1
+    12 \inject                                     0         0                                           0
+    12 \jump                                       0         0                                           0
+    12 \left                                      --        --    1000000000111000001000000101100101010100
+    12 \pin_event                                  1         1                                           1
+    12 \right                                     --        --    1000000000111000001000000101100101010100
+    12 \sample                                     0         0                                           0
+    12 \ta                                         0         0                                           0
+    12 \tb                                         0         0                                           0
+    12 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+    13 \clk                                        0         0                                           0
+    13 \good                                       1         1                                           1
+    13 \inject                                     0         0                                           0
+    13 \jump                                       0         0                                           0
+    13 \left                                      --        --    1010000011100000000000000110000000000101
+    13 \pin_event                                  0         0                                           0
+    13 \right                                     --        --    1010000011100000000000000110000000000101
+    13 \sample                                     1         1                                           1
+    13 \ta                                         0         0                                           0
+    13 \tb                                         0         0                                           0
+    13 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+    14 \clk                                        0         0                                           0
+    14 \good                                       1         1                                           1
+    14 \inject                                     0         0                                           0
+    14 \jump                                       0         0                                           0
+    14 \left                                      --        --    1000000000111000001100000111000000000101
+    14 \pin_event                                  0         0                                           0
+    14 \right                                     --        --    1000000000111000001100000111000000000101
+    14 \sample                                     0         0                                           0
+    14 \ta                                         0         0                                           0
+    14 \tb                                         0         0                                           0
+    14 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+    15 \clk                                        0         0                                           0
+    15 \good                                       1         1                                           1
+    15 \inject                                     0         0                                           0
+    15 \jump                                       0         0                                           0
+    15 \left                                      --        --    1010000000100000000000000000000000000110
+    15 \pin_event                                  0         0                                           0
+    15 \right                                     --        --    1010000000100000000000000000000000000110
+    15 \sample                                     1         1                                           1
+    15 \ta                                         0         0                                           0
+    15 \tb                                         0         0                                           0
+    15 \witness                                    0         0                                           0
+  ---- --------------------------------- ----------- --------- -------------------------------------------
+    16 \clk                                        0         0                                           0
+    16 \good                                       1         1                                           1
+    16 \inject                                     0         0                                           0
+    16 \jump                                       1         1                                           1
+    16 \left                                      --        --    1000000000111000000000000001000000000110
+    16 \pin_event                                  0         0                                           0
+    16 \right                                     --        --    1000000000111000000000000001000000000110
+    16 \sample                                     0         0                                           0
+    16 \ta                                         0         0                                           0
+    16 \tb                                         0         0                                           0
+    16 \witness                                    1         1                                           1
+Dumping SAT model to VCD file build/phase3/formal/timeout.vcd
+
+End of script. Logfile hash: 251853c507, time: 26.37s, user: 26.37s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 66% 1x sat (17 sec), 11% 11x opt_expr (2 sec), ...

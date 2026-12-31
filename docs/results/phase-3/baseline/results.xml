@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="280512" />
+    <testcase name="retention" classname="verification.check_controller" file="/workspace/phase3-check/base/verification/check_controller.py" lineno="7" time="1.1002066135406494" sim_time_ns="135584.0" ratio_time="123235.03452107777" />
+  </testsuite>
+</testsuites>

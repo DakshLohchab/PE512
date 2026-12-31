@@ -1,0 +1,118 @@
+make lint TOP=pe512_lane SOURCES="rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_lane.sv"
+make[1]: Entering directory '/workspace/phase3-check/prior'
+verilator-cli --lint-only -Wall --assert --top-module pe512_lane rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_lane.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.065 MB sources in 4 modules, into 0.074 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.030 s (elab=0.002, cvt=0.018, bld=0.000); cpu 0.029 s on 1 threads; alloced 9.691 MB
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+verilator-cli --lint-only --timing -Wall --assert --top-module tb_pe512_lane rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_lane.sv verification/tb_pe512_lane.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.097 MB sources in 5 modules, into 0.373 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.123 s (elab=0.005, cvt=0.098, bld=0.000); cpu 0.120 s on 1 threads; alloced 11.531 MB
+verilator-cli --lint-only --timing -Wall --assert --top-module tb_pe512_lane_io rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_lane.sv rtl/pe512_fifo.sv rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv verification/tb_pe512_lane_io.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.180 MB sources in 8 modules, into 0.399 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.086 s (elab=0.008, cvt=0.053, bld=0.000); cpu 0.086 s on 1 threads; alloced 11.883 MB
+mkdir -p build/pe512_lane
+rm -f build/pe512_lane/lane.vcd build/pe512_lane/lane_io.vcd build/pe512_lane/results.xml \
+	build/pe512_lane/cocotb/pe512_lane.fst build/pe512_lane/observed.csv build/pe512_lane/coverage.json build/pe512_lane/first_failure.json
+make sim TOP=pe512_lane SOURCES="rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_lane.sv" TB_TOP=tb_pe512_lane TB=verification/tb_pe512_lane.sv \
+	> build/pe512_lane/control.log 2>&1 || { cat build/pe512_lane/control.log; exit 1; }
+cat build/pe512_lane/control.log
+make[1]: Entering directory '/workspace/phase3-check/prior'
+mkdir -p build/pe512_lane
+iverilog -g2012 -Wall -s tb_pe512_lane -o build/pe512_lane/sim.vvp rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_lane.sv verification/tb_pe512_lane.sv
+cd build/pe512_lane && timeout 60s vvp sim.vvp
+VCD info: dumpfile lane.vcd opened for output.
+PASS: lane control priority and X suppression
+verification/tb_pe512_lane.sv:167: $finish called at 449982 (1ps)
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+grep -qx 'PASS: lane control priority and X suppression' build/pe512_lane/control.log
+cd build/pe512_lane && timeout 60s vvp sim.vvp +long_wait > waits.log
+cat build/pe512_lane/waits.log
+WAIT limit=65535 attempts=65535 match=1 fault=0 age=0
+WAIT limit=65535 attempts=65535 match=0 fault=1 age=0
+WAIT limit=0 attempts=65537 match=0 fault=0 age=0
+WAIT limit=1 attempts=1 match=1 fault=0 age=0
+WAIT limit=1 attempts=1 match=0 fault=1 age=0
+PASS: WAIT boundaries
+verification/tb_pe512_lane.sv:167: $finish called at 6553504516 (1ps)
+grep -qx 'PASS: WAIT boundaries' build/pe512_lane/waits.log
+make sim TOP=pe512_lane SOURCES="rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_lane.sv rtl/pe512_fifo.sv rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv" TB_TOP=tb_pe512_lane_io TB=verification/tb_pe512_lane_io.sv \
+	> build/pe512_lane/io.log 2>&1 || { cat build/pe512_lane/io.log; exit 1; }
+cat build/pe512_lane/io.log
+make[1]: Entering directory '/workspace/phase3-check/prior'
+mkdir -p build/pe512_lane
+iverilog -g2012 -Wall -s tb_pe512_lane_io -o build/pe512_lane/sim.vvp rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_lane.sv rtl/pe512_fifo.sv rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv verification/tb_pe512_lane_io.sv
+cd build/pe512_lane && timeout 60s vvp sim.vvp
+VCD info: dumpfile lane_io.vcd opened for output.
+E2 tag=0 word=1025 next=37 commit=1 block=0 pulls=0/0 pushes=0/0
+E4 tag=37 word=605a next=38 commit=1 block=0 pulls=0/0 pushes=0/0
+E6 tag=38 word=b000 next=38 commit=0 block=1 pulls=1/0 pushes=0/0
+E8 tag=38 word=b000 next=39 commit=1 block=0 pulls=1/1 pushes=0/0
+E10 tag=39 word=a000 next=40 commit=1 block=0 pulls=0/0 pushes=0/0
+E12 tag=40 word=c000 next=41 commit=1 block=0 pulls=0/0 pushes=1/1
+E14 tag=41 word=1027 next=39 commit=1 block=0 pulls=0/0 pushes=0/0
+E16 tag=39 word=a000 next=40 commit=1 block=0 pulls=0/0 pushes=0/0
+E18 tag=40 word=c000 next=41 commit=1 block=0 pulls=0/0 pushes=1/1
+E20 tag=41 word=1027 next=39 commit=1 block=0 pulls=0/0 pushes=0/0
+E22 tag=39 word=a000 next=40 commit=1 block=0 pulls=0/0 pushes=0/0
+E24 tag=40 word=c000 next=41 commit=1 block=0 pulls=0/0 pushes=1/1
+E26 tag=41 word=1027 next=39 commit=1 block=0 pulls=0/0 pushes=0/0
+E28 tag=39 word=a000 next=40 commit=1 block=0 pulls=0/0 pushes=0/0
+E30 tag=40 word=c000 next=41 commit=1 block=0 pulls=0/0 pushes=1/1
+E32 tag=41 word=1027 next=39 commit=1 block=0 pulls=0/0 pushes=0/0
+E34 tag=39 word=a000 next=40 commit=1 block=0 pulls=0/0 pushes=0/0
+E36 tag=40 word=c000 next=40 commit=0 block=1 pulls=0/0 pushes=1/0
+E38 tag=40 word=c000 next=41 commit=1 block=0 pulls=0/0 pushes=1/1
+PASS: live fetch and FIFO collisions
+verification/tb_pe512_lane_io.sv:190: $finish called at 899964 (1ps)
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+grep -qx 'PASS: live fetch and FIFO collisions' build/pe512_lane/io.log
+make verify TOP=pe512_lane SOURCES="rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_lane.sv" TEST_MODULE=verification.check_lane \
+	> build/pe512_lane/verify.log 2>&1 || { cat build/pe512_lane/verify.log; exit 1; }
+cat build/pe512_lane/verify.log
+make[1]: Entering directory '/workspace/phase3-check/prior'
+python verification/vectors/lane_rows.py
+1328 rows 1fc59654455d8c13a748b5819f630231e1628280e133d56111f8339a96a600ec
+PASS: 20 cases, 1328 rows 1fc59654455d8c13a748b5819f630231e1628280e133d56111f8339a96a600ec
+mkdir -p build/pe512_lane
+VERILOG_SOURCES="/workspace/phase3-check/prior/rtl/pe512_decode.sv /workspace/phase3-check/prior/rtl/pe512_execute_comb.sv /workspace/phase3-check/prior/rtl/pe512_lane.sv" make -B -f "$(cocotb-config --makefiles)/Makefile.sim" SIM=icarus TOPLEVEL_LANG=verilog \
+	COCOTB_TOPLEVEL=pe512_lane \
+	COCOTB_TEST_MODULES=verification.check_lane SIM_BUILD=build/pe512_lane/cocotb \
+	COCOTB_RESULTS_FILE=build/pe512_lane/results.xml WAVES=1 build/pe512_lane/results.xml
+make[2]: Entering directory '/workspace/phase3-check/prior'
+mkdir -p build/pe512_lane/cocotb
+/workspace/phase3-check/prior/.tools/usr/bin/iverilog -o build/pe512_lane/cocotb/sim.vvp -s pe512_lane -g2012 -f build/pe512_lane/cocotb/cmds.f -s cocotb_iverilog_dump  /workspace/phase3-check/prior/rtl/pe512_decode.sv /workspace/phase3-check/prior/rtl/pe512_execute_comb.sv /workspace/phase3-check/prior/rtl/pe512_lane.sv build/pe512_lane/cocotb/cocotb_iverilog_dump.v
+rm -f build/pe512_lane/results.xml
+COCOTB_TEST_MODULES=verification.check_lane COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=pe512_lane TOPLEVEL_LANG=verilog \
+         /workspace/phase3-check/prior/.tools/usr/bin/vvp -M /workspace/PE512/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   build/pe512_lane/cocotb/sim.vvp -fst  
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /workspace/PE512/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798649105
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /workspace/PE512/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running verification.check_lane.lane (1/1)
+ 18207.60ns INFO     cocotb.pe512_lane                  PASS: fraction carry delay
+ 22807.42ns INFO     cocotb.pe512_lane                  PASS: 20 cases 1328 lane edges
+251831.59ns INFO     cocotb.pe512_lane                  PASS: random edges=10240 seed=512 {'edges': 10240, 'slot': 5120, 'tick': 1660, 'attempt': 990, 'commit': 778, 'timeout_evt': 15, 'block_evt': 145, 'done_evt': 11, 'fault_evt': 67, 'stop_evt': 78, 'pull_req': 82, 'push_req': 80, 'pin_write': 74, 'retries': 138, 'divider_holds': 1933, 'delay_holds': 670, 'blocked_skips': 122}
+251831.59ns INFO     cocotb.regression                  verification.check_lane.lane passed
+251831.59ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** verification.check_lane.lane   PASS      251831.59          14.98      16811.88  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0             251831.59          14.98      16809.66  **
+                                                        **************************************************************************************
+FST info: dumpfile build/pe512_lane/cocotb/pe512_lane.fst opened for output.
+make[2]: Leaving directory '/workspace/phase3-check/prior'
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+grep -q 'PASS: 20 cases 1328 lane edges' build/pe512_lane/verify.log
+grep -q 'PASS: random edges=10240 seed=512' build/pe512_lane/verify.log
+grep -Eq 'TESTS=1 +PASS=1 +FAIL=0 +SKIP=0' build/pe512_lane/verify.log
+test -s build/pe512_lane/lane.vcd && test -s build/pe512_lane/lane_io.vcd && test -s build/pe512_lane/cocotb/pe512_lane.fst
+test -s build/pe512_lane/coverage.json && test "$(wc -l < build/pe512_lane/observed.csv)" -eq 14741
+python -c 'import xml.etree.ElementTree as ET; case, = ET.parse("build/pe512_lane/results.xml").iter("testcase"); assert case.get("classname") == "verification.check_lane" and case.get("name") == "lane" and len(case) == 0'
+PASS: Phase 2.4 lane checks

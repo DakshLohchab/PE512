@@ -1,0 +1,4 @@
+PASS 30ms-normal 3847344 4314 a26757de0ae7fdb07e2155b8d30f7ea22cf393d3cc4cb133467eb8257c560503
+30ms-normal {'cycles': 1800685, 'frames': 3245, 'errors': [], 'uart_bytes': [345, 345], 'spi_words': 1875, 'i2c_stops': 50, 'max_gap': 570, 'peer_sha256': '29c77d74c0cdc4dea9bd1878e1eae06c7dcab2f55d9280c837da654183dd591f'}
+first edge 2018797 rows 1828548 sha256 be8e703ae653a39eaec571da693829b1c8103662769fe23bcb92259e22a82e5f
+30ms-normal UART TX/RX 345 345 SPI words 1875 RX reported 1874 I2C packets 50 Sr setup cycles [338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338]

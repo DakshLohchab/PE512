@@ -1,0 +1,10 @@
+{
+  "cases": 18,
+  "running_edges": 9313498,
+  "native_edges_including_boot": 46154864,
+  "frames_with_drain": 36005,
+  "service_slots": 16760,
+  "target_edges": 9331552,
+  "minimum_refill_lead": 241,
+  "refills": 20
+}

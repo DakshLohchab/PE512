@@ -1,0 +1,13 @@
+docs/phase-2-8.md: OK
+docs/results/phase-2-8/boot.vcd: OK
+docs/results/phase-2-8/boundaries.json: OK
+docs/results/phase-2-8/checkpoints.csv: OK
+docs/results/phase-2-8/controller.xml: OK
+docs/results/phase-2-8/evidence.zip: OK
+docs/results/phase-2-8/mutations.json: OK
+docs/results/phase-2-8/observed.csv: OK
+docs/results/phase-2-8/service.json: OK
+docs/results/phase-2-8/source.sha256: OK
+docs/results/phase-2-8/summary.json: OK
+docs/results/phase-2-8/sweep.json: OK
+docs/results/phase-2-8/synthesis.json: OK

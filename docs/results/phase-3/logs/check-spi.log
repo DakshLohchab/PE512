@@ -1,0 +1,100 @@
+make lint TOP=pe512_managed_core SOURCES="rtl/pe512_controller.sv rtl/pe512_core.sv rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_fetch_bank.sv rtl/pe512_fifo.sv rtl/pe512_inputs.sv rtl/pe512_known.sv rtl/pe512_lane.sv rtl/pe512_managed_core.sv rtl/pe512_mgmt_spi.sv rtl/pe512_pair.sv rtl/pe512_pins.sv rtl/pe512_xfer.sv"
+make[1]: Entering directory '/workspace/phase3-check/prior'
+verilator-cli --lint-only -Wall --assert --top-module pe512_managed_core rtl/pe512_controller.sv rtl/pe512_core.sv rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_fetch_bank.sv rtl/pe512_fifo.sv rtl/pe512_inputs.sv rtl/pe512_known.sv rtl/pe512_lane.sv rtl/pe512_managed_core.sv rtl/pe512_mgmt_spi.sv rtl/pe512_pair.sv rtl/pe512_pins.sv rtl/pe512_xfer.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.539 MB sources in 15 modules, into 0.773 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 2.931 s (elab=0.232, cvt=1.928, bld=0.000); cpu 0.968 s on 1 threads; alloced 14.785 MB
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+make lint TOP=pe512_spi_fixture SOURCES="rtl/pe512_controller.sv rtl/pe512_core.sv rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_fetch_bank.sv rtl/pe512_fifo.sv rtl/pe512_inputs.sv rtl/pe512_known.sv rtl/pe512_lane.sv rtl/pe512_managed_core.sv rtl/pe512_mgmt_spi.sv rtl/pe512_pair.sv rtl/pe512_pins.sv rtl/pe512_xfer.sv verification/pe512_fetch_memory.sv verification/pe512_spi_fixture.sv"
+make[1]: Entering directory '/workspace/phase3-check/prior'
+verilator-cli --lint-only -Wall --assert --top-module pe512_spi_fixture rtl/pe512_controller.sv rtl/pe512_core.sv rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_fetch_bank.sv rtl/pe512_fifo.sv rtl/pe512_inputs.sv rtl/pe512_known.sv rtl/pe512_lane.sv rtl/pe512_managed_core.sv rtl/pe512_mgmt_spi.sv rtl/pe512_pair.sv rtl/pe512_pins.sv rtl/pe512_xfer.sv verification/pe512_fetch_memory.sv verification/pe512_spi_fixture.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.651 MB sources in 17 modules, into 0.892 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 2.220 s (elab=0.179, cvt=1.743, bld=0.000); cpu 0.737 s on 1 threads; alloced 15.102 MB
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+rm -rf build/phase27/transport
+make sim TOP=pe512_mgmt_spi SOURCES=rtl/pe512_mgmt_spi.sv TB_TOP=tb_pe512_mgmt_spi TB=verification/tb_pe512_mgmt_spi.sv OUT=build/phase27/transport
+make[1]: Entering directory '/workspace/phase3-check/prior'
+mkdir -p build/phase27/transport
+iverilog -g2012 -Wall -s tb_pe512_mgmt_spi -o build/phase27/transport/sim.vvp rtl/pe512_mgmt_spi.sv verification/tb_pe512_mgmt_spi.sv
+cd build/phase27/transport && timeout 60s vvp sim.vvp
+VCD info: dumpfile transport.vcd opened for output.
+PASS tagged NOP and delayed bits 31 through 0
+verification/tb_pe512_mgmt_spi.sv:57: $finish called at 9916270 (1ps)
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+make sim TOP=pe512_xfer SOURCES="rtl/pe512_fifo.sv rtl/pe512_xfer.sv" TB_TOP=tb_pe512_xfer TB=verification/tb_pe512_xfer.sv OUT=build/phase27/transport/table
+make[1]: Entering directory '/workspace/phase3-check/prior'
+mkdir -p build/phase27/transport/table
+iverilog -g2012 -Wall -s tb_pe512_xfer -o build/phase27/transport/table/sim.vvp rtl/pe512_fifo.sv rtl/pe512_xfer.sv verification/tb_pe512_xfer.sv
+cd build/phase27/transport/table && timeout 60s vvp sim.vvp
+PASS grant table 6400
+verification/tb_pe512_xfer.sv:74: $finish called at 160000000 (1ps)
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+COCOTB_RANDOM_SEED=270512 make verify TOP=pe512_mgmt_spi SOURCES=rtl/pe512_mgmt_spi.sv OUT=build/phase27/transport TEST_MODULE=verification.check_spi
+make[1]: Entering directory '/workspace/phase3-check/prior'
+mkdir -p build/phase27/transport
+VERILOG_SOURCES="/workspace/phase3-check/prior/rtl/pe512_mgmt_spi.sv" make -B -f "$(cocotb-config --makefiles)/Makefile.sim" SIM=icarus TOPLEVEL_LANG=verilog \
+	COCOTB_TOPLEVEL=pe512_mgmt_spi \
+	COCOTB_TEST_MODULES=verification.check_spi SIM_BUILD=build/phase27/transport/cocotb \
+	COCOTB_RESULTS_FILE=build/phase27/transport/results.xml WAVES=1 build/phase27/transport/results.xml
+make[2]: Entering directory '/workspace/phase3-check/prior'
+mkdir -p build/phase27/transport/cocotb
+/workspace/phase3-check/prior/.tools/usr/bin/iverilog -o build/phase27/transport/cocotb/sim.vvp -s pe512_mgmt_spi -g2012 -f build/phase27/transport/cocotb/cmds.f -s cocotb_iverilog_dump  /workspace/phase3-check/prior/rtl/pe512_mgmt_spi.sv build/phase27/transport/cocotb/cocotb_iverilog_dump.v
+rm -f build/phase27/transport/results.xml
+COCOTB_TEST_MODULES=verification.check_spi COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=pe512_mgmt_spi TOPLEVEL_LANG=verilog \
+         /workspace/phase3-check/prior/.tools/usr/bin/vvp -M /workspace/PE512/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   build/phase27/transport/cocotb/sim.vvp -fst  
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /workspace/PE512/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 270512
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /workspace/PE512/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running verification.check_spi.transport (1/1)
+PASS lengths=9 cancellation=68 inactive-X stuck stray coincident
+154976.00ns INFO     cocotb.regression                  verification.check_spi.transport passed
+154976.00ns INFO     cocotb.regression                  ******************************************************************************************
+                                                        ** TEST                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************
+                                                        ** verification.check_spi.transport   PASS      154976.00           9.81      15802.83  **
+                                                        ******************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                 154976.00           9.81      15793.30  **
+                                                        ******************************************************************************************
+FST info: dumpfile build/phase27/transport/cocotb/pe512_mgmt_spi.fst opened for output.
+make[2]: Leaving directory '/workspace/phase3-check/prior'
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+test -s build/phase27/transport/transport.vcd && test -s build/phase27/transport/cocotb/pe512_mgmt_spi.fst
+python -c 'import xml.etree.ElementTree as ET; case, = ET.parse("build/phase27/transport/results.xml").iter("testcase"); assert __debug__ and case.get("name") == "transport" and len(case) == 0'
+python -u verification/run_spi.py integration
+edges 120544
+frames 99
+PASS case0 edges=42719 frames=20
+PASS case1 edges=42719 frames=20
+PASS case2 edges=10724 frames=20
+PASS case3 edges=10724 frames=20
+PASS case4 edges=7734 frames=13
+PASS case5 edges=3838 frames=2
+PASS case6 edges=1043 frames=2
+PASS case7 edges=1043 frames=2
+PASS reservations, duplicate/missing/status/tag/credit and abort
+PASS A/B/A, E7 dual timeout to E10 dual HIGH
+PASS real simultaneous PULL/PUSH, partial retries and unsafe repeat control
+PASS seeded 270512 Counter({'offered-yes': 71, 'half15-phase1': 59, 'half15-phase0': 56, 'polled-yes': 53, 'grants10': 36, 'grants11': 35, 'grants00': 19, 'grants01': 18, 'length': 15, 'half60-phase1': 8, 'field': 8, 'half60-phase0': 8, 'offered0-wraps': 5, 'offered1-wraps': 5, 'pulled1-wraps': 5, 'pushed1-wraps': 5, 'pulled0-wraps': 4, 'pushed0-wraps': 4, 'polled1-wraps': 4, 'offered3-wraps': 4, 'offered-no': 3, 'polled0-wraps': 3, 'offered2-wraps': 3, 'pulled2-wraps': 3, 'pushed2-wraps': 3, 'polled2-wraps': 3, 'pulled3-wraps': 3, 'pushed3-wraps': 3, 'polled-no': 2, 'polled3-wraps': 2})
+PASS service-540 61020 112 [11, 11] 63 1 [[2, 4, 0, 0], [0, 0, 0, 1], [1, 4, 0, 2], [2, 4, 0, 1]]
+PASS service-570 60960 106 [11, 11] 63 1 [[2, 4, 0, 0], [0, 0, 0, 1], [1, 4, 0, 2], [2, 4, 0, 1]]
+PASS service-vary 61004 109 [11, 11] 63 1 [[2, 4, 0, 0], [0, 0, 0, 1], [1, 4, 0, 2], [2, 4, 0, 1]]
+PASS service-570-nop 60960 106 [11, 11] 63 1 [[2, 4, 0, 0], [0, 0, 0, 1], [0, 4, 0, 2], [2, 4, 0, 1]]
+PASS 571-cycle host abort
+PASS raw-pin integration and service
+python verification/audit_spi.py
+PASS device replay 540 commit gaps 540 540 half cycles [7, 8, 30]
+PASS device replay 570 commit gaps 570 570 half cycles [7, 8, 30]
+PASS device replay vary commit gaps 540 570 half cycles [7, 8, 30]
+PASS device replay 570-nop commit gaps 570 570 half cycles [7, 8, 30]
+python -m unittest -v tests.test_regressions.Regression.test_explicit_epoch
+test_explicit_epoch (tests.test_regressions.Regression.test_explicit_epoch) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 7.433s
+
+OK

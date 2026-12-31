@@ -1,0 +1,5 @@
+mkdir -p build/phase24/synth
+rm -f build/phase24/synth/lane.json build/phase24/synth/summary.json
+/workspace/phase3-check/prior/.tools/yosys-env/bin/yowasp-yosys -s verification/lane_synth.ys > build/phase24/synth/yosys.log 2>&1 || { tail -40 build/phase24/synth/yosys.log; exit 1; }
+python verification/check_lane_synth.py
+PASS: generic lane synthesis {'clock': 'clk', 'edge': 'rising', 'flops': 95, 'cells': Counter({'$_AND_': 326, '$_OR_': 241, '$_MUX_': 174, '$_NOT_': 108, '$_SDFFE_PP0P_': 94, '$_XOR_': 87, '$scopeinfo': 2, '$_SDFFCE_PN0P_': 1}), 'latches': 0, 'combinational_loops': 0}

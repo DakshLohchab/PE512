@@ -1,0 +1,90 @@
+make lint TOP=pe512_fetch_bank SOURCES=rtl/pe512_fetch_bank.sv
+make[1]: Entering directory '/workspace/phase3-check/prior'
+verilator-cli --lint-only -Wall --assert --top-module pe512_fetch_bank rtl/pe512_fetch_bank.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.028 MB sources in 2 modules, into 0.022 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.015 s (elab=0.002, cvt=0.004, bld=0.000); cpu 0.015 s on 1 threads; alloced 9.027 MB
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+make lint TOP=pe512_fetch_pair SOURCES="rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv verification/pe512_fetch_pair.sv"
+make[1]: Entering directory '/workspace/phase3-check/prior'
+verilator-cli --lint-only -Wall --assert --top-module pe512_fetch_pair rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv verification/pe512_fetch_pair.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.059 MB sources in 4 modules, into 0.050 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.018 s (elab=0.003, cvt=0.009, bld=0.000); cpu 0.018 s on 1 threads; alloced 9.277 MB
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+verilator-cli --lint-only -Wall --assert --timing --top-module tb_pe512_fetch_pair rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv verification/pe512_fetch_pair.sv verification/tb_pe512_fetch_pair.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.086 MB sources in 5 modules, into 0.266 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.041 s (elab=0.003, cvt=0.024, bld=0.000); cpu 0.040 s on 1 threads; alloced 10.414 MB
+mkdir -p build/pe512_fetch_pair
+rm -f build/pe512_fetch_pair/fetch.vcd build/pe512_fetch_pair/results.xml build/pe512_fetch_pair/cocotb/pe512_fetch_pair.fst
+rm -f build/phase22/observed.csv build/phase22/controls.csv build/phase22/coverage.json
+make sim TOP=pe512_fetch_pair SOURCES="rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv verification/pe512_fetch_pair.sv" TB_TOP=tb_pe512_fetch_pair TB=verification/tb_pe512_fetch_pair.sv > build/pe512_fetch_pair/native.log 2>&1 || { cat build/pe512_fetch_pair/native.log; exit 1; }
+cat build/pe512_fetch_pair/native.log
+make[1]: Entering directory '/workspace/phase3-check/prior'
+mkdir -p build/pe512_fetch_pair
+iverilog -g2012 -Wall -s tb_pe512_fetch_pair -o build/pe512_fetch_pair/sim.vvp rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv verification/pe512_fetch_pair.sv verification/tb_pe512_fetch_pair.sv
+cd build/pe512_fetch_pair && timeout 60s vvp sim.vvp
+VCD info: dumpfile fetch.vcd opened for output.
+E0 en=00 addr=ffff valid=00 lanes=c words=70c31025
+E1 en=11 addr=0000 valid=00 lanes=c words=70c31025
+E2 en=11 addr=8080 valid=11 lanes=8 words=01001025
+E3 en=11 addr=0025 valid=11 lanes=d words=107fb000
+E4 en=11 addr=ff80 valid=11 lanes=8 words=0100605a
+E5 en=11 addr=0126 valid=11 lanes=d words=70c3b000
+E6 en=00 addr=8080 valid=00 lanes=8 words=xxxxxxxx
+E0 en=00 addr=ffff valid=00 lanes=8 words=xxxxxxxx
+E1 en=11 addr=0000 valid=00 lanes=8 words=xxxxxxxx
+E2 en=11 addr=8080 valid=11 lanes=8 words=01001025
+PASS: native fetch pair
+verification/tb_pe512_fetch_pair.sv:118: $finish called at 342653 (1ps)
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+grep -qx 'PASS: native fetch pair' build/pe512_fetch_pair/native.log
+make verify TOP=pe512_fetch_pair SOURCES="rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv verification/pe512_fetch_pair.sv" TEST_MODULE=verification.check_fetch > build/pe512_fetch_pair/verify.log 2>&1 || { cat build/pe512_fetch_pair/verify.log; exit 1; }
+cat build/pe512_fetch_pair/verify.log
+make[1]: Entering directory '/workspace/phase3-check/prior'
+python verification/vectors/make_fetch_vectors.py
+600 bank-edge rows 4b37c2b2a4324841ec4d1d20a711a9124e9f98e50e8278c333de6b4d573d3234
+python verification/vectors/fetch_rows.py
+PASS: 600 unique bank edges, 300 paired edges
+mkdir -p build/pe512_fetch_pair
+VERILOG_SOURCES="/workspace/phase3-check/prior/rtl/pe512_fetch_bank.sv /workspace/phase3-check/prior/verification/pe512_fetch_memory.sv /workspace/phase3-check/prior/verification/pe512_fetch_pair.sv" make -B -f "$(cocotb-config --makefiles)/Makefile.sim" SIM=icarus TOPLEVEL_LANG=verilog \
+	COCOTB_TOPLEVEL=pe512_fetch_pair \
+	COCOTB_TEST_MODULES=verification.check_fetch SIM_BUILD=build/pe512_fetch_pair/cocotb \
+	COCOTB_RESULTS_FILE=build/pe512_fetch_pair/results.xml WAVES=1 build/pe512_fetch_pair/results.xml
+make[2]: Entering directory '/workspace/phase3-check/prior'
+mkdir -p build/pe512_fetch_pair/cocotb
+/workspace/phase3-check/prior/.tools/usr/bin/iverilog -o build/pe512_fetch_pair/cocotb/sim.vvp -s pe512_fetch_pair -g2012 -f build/pe512_fetch_pair/cocotb/cmds.f -s cocotb_iverilog_dump  /workspace/phase3-check/prior/rtl/pe512_fetch_bank.sv /workspace/phase3-check/prior/verification/pe512_fetch_memory.sv /workspace/phase3-check/prior/verification/pe512_fetch_pair.sv build/pe512_fetch_pair/cocotb/cocotb_iverilog_dump.v
+rm -f build/pe512_fetch_pair/results.xml
+COCOTB_TEST_MODULES=verification.check_fetch COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=pe512_fetch_pair TOPLEVEL_LANG=verilog \
+         /workspace/phase3-check/prior/.tools/usr/bin/vvp -M /workspace/PE512/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   build/pe512_fetch_pair/cocotb/sim.vvp -fst  
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /workspace/PE512/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798648975
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /workspace/PE512/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running verification.check_fetch.fetch_pair (1/1)
+ 15807.70ns INFO     cocotb.pe512_fetch_pair            PASS: 600 reference rows, 300 paired edges, 15 masks
+ 85304.92ns INFO     cocotb.pe512_fetch_pair            PASS: 512 distinct locations, collisions, cancellation and restart
+251964.92ns INFO     cocotb.pe512_fetch_pair            coverage {'seed': 512, 'stress_edges': 10000, 'total_edges': 15118, 'banks': [{'bank': 0, 'addresses': 256, 'tags': 256, 'unwritten': 1, 'untrusted_slots': 1, 'readbacks': 1027, 'samples': 9960, 'hold': 2779, 'returns': 9940, 'sequential': 2737, 'branch': 2683, 'cancelled': 20, 'inactive': 1741}, {'bank': 1, 'addresses': 256, 'tags': 256, 'unwritten': 1, 'untrusted_slots': 2, 'readbacks': 1027, 'samples': 9960, 'sequential': 2833, 'returns': 9940, 'hold': 2785, 'branch': 2832, 'cancelled': 20, 'inactive': 1490}]}
+251964.92ns INFO     cocotb.pe512_fetch_pair            PASS: fetch pair stress=10000 seed=512
+251964.92ns INFO     cocotb.regression                  verification.check_fetch.fetch_pair passed
+251964.92ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** verification.check_fetch.fetch_pair   PASS      251964.92           5.79      43495.34  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                    251964.92           5.80      43465.22  **
+                                                        *********************************************************************************************
+FST info: dumpfile build/pe512_fetch_pair/cocotb/pe512_fetch_pair.fst opened for output.
+make[2]: Leaving directory '/workspace/phase3-check/prior'
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+grep -q 'PASS: fetch pair stress=10000 seed=512' build/pe512_fetch_pair/verify.log
+grep -Eq 'TESTS=1 +PASS=1 +FAIL=0 +SKIP=0' build/pe512_fetch_pair/verify.log
+test -s build/pe512_fetch_pair/fetch.vcd && test -s build/pe512_fetch_pair/cocotb/pe512_fetch_pair.fst
+test -s build/phase22/controls.csv && test -s build/phase22/coverage.json
+cmp build/phase22/fetch.csv build/phase22/observed.csv
+python -c 'import xml.etree.ElementTree as ET; case, = ET.parse("build/pe512_fetch_pair/results.xml").iter("testcase"); assert case.get("name") == "fetch_pair" and len(case) == 0'
+PASS: Phase 2.2 fetch checks

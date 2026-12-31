@@ -1,0 +1,102 @@
+make lint TOP=pe512_decode SOURCES=rtl/pe512_decode.sv
+make[1]: Entering directory '/workspace/phase3-check/prior'
+verilator-cli --lint-only -Wall --assert --top-module pe512_decode rtl/pe512_decode.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.027 MB sources in 2 modules, into 0.018 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.008 s (elab=0.000, cvt=0.003, bld=0.000); cpu 0.008 s on 1 threads; alloced 8.969 MB
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+make lint TOP=pe512_execute_comb SOURCES="rtl/pe512_decode.sv rtl/pe512_execute_comb.sv"
+make[1]: Entering directory '/workspace/phase3-check/prior'
+verilator-cli --lint-only -Wall --assert --top-module pe512_execute_comb rtl/pe512_decode.sv rtl/pe512_execute_comb.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.043 MB sources in 3 modules, into 0.029 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.017 s (elab=0.001, cvt=0.009, bld=0.000); cpu 0.016 s on 1 threads; alloced 9.324 MB
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+make lint TOP=pe512_decode_fixture SOURCES="rtl/pe512_decode.sv rtl/pe512_execute_comb.sv verification/pe512_decode_fixture.sv"
+make[1]: Entering directory '/workspace/phase3-check/prior'
+verilator-cli --lint-only -Wall --assert --top-module pe512_decode_fixture rtl/pe512_decode.sv rtl/pe512_execute_comb.sv verification/pe512_decode_fixture.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.062 MB sources in 4 modules, into 0.030 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.021 s (elab=0.002, cvt=0.011, bld=0.000); cpu 0.021 s on 1 threads; alloced 9.398 MB
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+verilator-cli --lint-only -Wall --assert --timing --top-module tb_pe512_decode rtl/pe512_decode.sv rtl/pe512_execute_comb.sv verification/pe512_decode_fixture.sv rtl/pe512_fifo.sv rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv verification/tb_pe512_decode.sv
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.167 MB sources in 8 modules, into 0.312 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.143 s (elab=0.009, cvt=0.091, bld=0.000); cpu 0.143 s on 1 threads; alloced 11.051 MB
+mkdir -p build/pe512_decode_fixture build/phase23
+rm -f build/pe512_decode_fixture/decode.vcd build/pe512_decode_fixture/integration.fst build/pe512_decode_fixture/results.xml \
+	build/pe512_decode_fixture/cocotb/pe512_decode_fixture.fst build/phase23/coverage.json
+python -m verification.vectors.decoder_cases > build/pe512_decode_fixture/reference.log
+cat build/pe512_decode_fixture/reference.log
+legal 24416 illegal 41120
+vectors 91328 Counter({0: 65536, 'commit': 48560, 'fault': 42320, 1: 24416, 'pin_write': 1920, 2: 1376, 'blocked': 448, 'timeout': 208, 'done': 32})
+digest 6d51e2b61be71e50b270d06ee154136ba17a974a5a5152e9bd8ae402716c4adf
+grep -qx 'digest 6d51e2b61be71e50b270d06ee154136ba17a974a5a5152e9bd8ae402716c4adf' build/pe512_decode_fixture/reference.log
+make sim TOP=pe512_decode_fixture SOURCES="rtl/pe512_decode.sv rtl/pe512_execute_comb.sv verification/pe512_decode_fixture.sv rtl/pe512_fifo.sv rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv" TB_TOP=tb_pe512_decode TB=verification/tb_pe512_decode.sv \
+	> build/pe512_decode_fixture/native.log 2>&1 || { cat build/pe512_decode_fixture/native.log; exit 1; }
+cat build/pe512_decode_fixture/native.log
+make[1]: Entering directory '/workspace/phase3-check/prior'
+mkdir -p build/pe512_decode_fixture
+iverilog -g2012 -Wall -s tb_pe512_decode -o build/pe512_decode_fixture/sim.vvp rtl/pe512_decode.sv rtl/pe512_execute_comb.sv verification/pe512_decode_fixture.sv rtl/pe512_fifo.sv rtl/pe512_fetch_bank.sv verification/pe512_fetch_memory.sv verification/tb_pe512_decode.sv
+cd build/pe512_decode_fixture && timeout 60s vvp sim.vvp
+VCD info: dumpfile decode.vcd opened for output.
+PASS: FIFO boundaries and retries
+E2 sample=128 lane=0 pc=0 word=1025 commit=1 blocked=0 next=37 x=12
+E3 sample=37 lane=1 pc=0 word=b000 commit=0 blocked=1 next=0 x=12
+E4 sample=128 lane=0 pc=37 word=605a commit=1 blocked=0 next=38 x=5a
+PASS: native decode integration
+verification/tb_pe512_decode.sv:229: $finish called at 399984 (1ps)
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+grep -qx 'PASS: FIFO boundaries and retries' build/pe512_decode_fixture/native.log
+grep -qx 'PASS: native decode integration' build/pe512_decode_fixture/native.log
+cd build/pe512_decode_fixture && timeout 60s vvp sim.vvp -fst +short_fst
+FST info: dumpfile integration.fst opened for output.
+PASS: FIFO boundaries and retries
+E2 sample=128 lane=0 pc=0 word=1025 commit=1 blocked=0 next=37 x=12
+E3 sample=37 lane=1 pc=0 word=b000 commit=0 blocked=1 next=0 x=12
+E4 sample=128 lane=0 pc=37 word=605a commit=1 blocked=0 next=38 x=5a
+PASS: native decode integration
+verification/tb_pe512_decode.sv:229: $finish called at 399984 (1ps)
+make verify TOP=pe512_decode_fixture SOURCES="rtl/pe512_decode.sv rtl/pe512_execute_comb.sv verification/pe512_decode_fixture.sv" TEST_MODULE=verification.check_decode \
+	> build/pe512_decode_fixture/verify.log 2>&1 || { cat build/pe512_decode_fixture/verify.log; exit 1; }
+cat build/pe512_decode_fixture/verify.log
+make[1]: Entering directory '/workspace/phase3-check/prior'
+mkdir -p build/pe512_decode_fixture
+VERILOG_SOURCES="/workspace/phase3-check/prior/rtl/pe512_decode.sv /workspace/phase3-check/prior/rtl/pe512_execute_comb.sv /workspace/phase3-check/prior/verification/pe512_decode_fixture.sv" make -B -f "$(cocotb-config --makefiles)/Makefile.sim" SIM=icarus TOPLEVEL_LANG=verilog \
+	COCOTB_TOPLEVEL=pe512_decode_fixture \
+	COCOTB_TEST_MODULES=verification.check_decode SIM_BUILD=build/pe512_decode_fixture/cocotb \
+	COCOTB_RESULTS_FILE=build/pe512_decode_fixture/results.xml WAVES=1 build/pe512_decode_fixture/results.xml
+make[2]: Entering directory '/workspace/phase3-check/prior'
+mkdir -p build/pe512_decode_fixture/cocotb
+/workspace/phase3-check/prior/.tools/usr/bin/iverilog -o build/pe512_decode_fixture/cocotb/sim.vvp -s pe512_decode_fixture -g2012 -f build/pe512_decode_fixture/cocotb/cmds.f -s cocotb_iverilog_dump  /workspace/phase3-check/prior/rtl/pe512_decode.sv /workspace/phase3-check/prior/rtl/pe512_execute_comb.sv /workspace/phase3-check/prior/verification/pe512_decode_fixture.sv build/pe512_decode_fixture/cocotb/cocotb_iverilog_dump.v
+rm -f build/pe512_decode_fixture/results.xml
+COCOTB_TEST_MODULES=verification.check_decode COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=pe512_decode_fixture TOPLEVEL_LANG=verilog \
+         /workspace/phase3-check/prior/.tools/usr/bin/vvp -M /workspace/PE512/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   build/pe512_decode_fixture/cocotb/sim.vvp -fst  
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at /workspace/PE512/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798648988
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /workspace/PE512/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running verification.check_decode.decode (1/1)
+ 91344.00ns INFO     cocotb.pe512_decode_fixture        PASS: 91328 reference attempts digest=6d51e2b61be71e50b270d06ee154136ba17a974a5a5152e9bd8ae402716c4adf
+101344.00ns INFO     cocotb.pe512_decode_fixture        PASS: decode directed=16 random=10000 seed=512
+101344.00ns INFO     cocotb.regression                  verification.check_decode.decode passed
+101344.00ns INFO     cocotb.regression                  ******************************************************************************************
+                                                        ** TEST                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************
+                                                        ** verification.check_decode.decode   PASS      101344.00         104.47        970.04  **
+                                                        ******************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                 101344.00         104.48        970.03  **
+                                                        ******************************************************************************************
+FST info: dumpfile build/pe512_decode_fixture/cocotb/pe512_decode_fixture.fst opened for output.
+make[2]: Leaving directory '/workspace/phase3-check/prior'
+make[1]: Leaving directory '/workspace/phase3-check/prior'
+grep -q 'PASS: 91328 reference attempts' build/pe512_decode_fixture/verify.log
+grep -q 'PASS: decode directed=16 random=10000 seed=512' build/pe512_decode_fixture/verify.log
+grep -Eq 'TESTS=1 +PASS=1 +FAIL=0 +SKIP=0' build/pe512_decode_fixture/verify.log
+test -s build/pe512_decode_fixture/decode.vcd && test -s build/pe512_decode_fixture/integration.fst
+test -s build/pe512_decode_fixture/cocotb/pe512_decode_fixture.fst && test -s build/phase23/coverage.json
+python -c 'import xml.etree.ElementTree as ET; case, = ET.parse("build/pe512_decode_fixture/results.xml").iter("testcase"); assert case.get("classname") == "verification.check_decode" and case.get("name") == "decode" and len(case) == 0'
+PASS: Phase 2.3 decode checks

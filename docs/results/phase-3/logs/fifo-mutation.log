@@ -1,0 +1,2 @@
+PASS: mutant rejected with make exit 2
+case=118 cycle=870 seed=512 valid=True request=D4480000 pull=False push=23235 reset=False flush=False/False old=()/(8705, 8706, 8707, 8708) pins expected={'tx_accepted': 0, 'rx_valid': 1, 'pull_accepted': 0, 'push_accepted': 0} observed={'tx_accepted': 0, 'rx_valid': 1, 'pull_accepted': 0, 'push_accepted': 1}

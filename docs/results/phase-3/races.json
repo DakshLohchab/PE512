@@ -1,0 +1,286 @@
+{
+  "priority": {
+    "CLEAR": {
+      "E0": 65194,
+      "age": [
+        269,
+        0
+      ],
+      "error": 1088,
+      "reply": "0x3000000"
+    },
+    "HALT": {
+      "E0": 65194,
+      "age": [
+        269,
+        0
+      ],
+      "error": 0,
+      "reply": "0x3000000"
+    },
+    "RCFG": {
+      "E0": 65194,
+      "age": [
+        269,
+        0
+      ],
+      "error": 1088,
+      "reply": "0x317010d"
+    }
+  },
+  "invalid": {
+    "denied": [
+      [
+        1489,
+        31,
+        "0xd4c8beef",
+        "0x10000000"
+      ],
+      [
+        2507,
+        33,
+        "0xd4c8beef",
+        "0x10000000"
+      ],
+      [
+        3510,
+        32,
+        "0x35420123",
+        "0x35420000"
+      ],
+      [
+        4513,
+        32,
+        "0x56041111",
+        "0x36040000"
+      ],
+      [
+        5516,
+        32,
+        "0x67040000",
+        "0x37040000"
+      ],
+      [
+        6519,
+        32,
+        "0x1802ffff",
+        "0x38020000"
+      ],
+      [
+        7522,
+        32,
+        "0x4aff0000",
+        "0x3aff0000"
+      ],
+      [
+        8525,
+        32,
+        "0xda400001",
+        "0x3a000000"
+      ],
+      [
+        9528,
+        32,
+        "0x9b010001",
+        "0x3b010000"
+      ]
+    ],
+    "disabled_tx1": 1,
+    "pad_error": 64
+  },
+  "case400": {
+    "e0": 130891,
+    "relative": {
+      "0": {
+        "slot": 0,
+        "commit": 0,
+        "offer_grant": 0,
+        "poll_grant": 0,
+        "pull_grant": 0,
+        "push_grant": 0,
+        "mem_en": 0,
+        "rx_data": 0,
+        "word": 1879048197,
+        "tx0": 4,
+        "rx2": 0,
+        "reply": 0,
+        "uo": 2
+      },
+      "1": {
+        "slot": 0,
+        "commit": 0,
+        "offer_grant": 0,
+        "poll_grant": 0,
+        "pull_grant": 0,
+        "push_grant": 0,
+        "mem_en": 3,
+        "rx_data": 0,
+        "word": 0,
+        "tx0": 4,
+        "rx2": 0,
+        "reply": 0,
+        "uo": 2
+      },
+      "2": {
+        "slot": 5,
+        "commit": 4,
+        "offer_grant": 0,
+        "poll_grant": 0,
+        "pull_grant": 0,
+        "push_grant": 0,
+        "mem_en": 3,
+        "rx_data": 0,
+        "word": 0,
+        "tx0": 4,
+        "rx2": 0,
+        "reply": 0,
+        "uo": 2
+      },
+      "34": {
+        "slot": 5,
+        "commit": 4,
+        "offer_grant": 0,
+        "poll_grant": 0,
+        "pull_grant": 0,
+        "push_grant": 4,
+        "mem_en": 3,
+        "rx_data": 0,
+        "word": 0,
+        "tx0": 4,
+        "rx2": 1,
+        "reply": 0,
+        "uo": 4
+      },
+      "500": {
+        "slot": 5,
+        "commit": 1,
+        "offer_grant": 0,
+        "poll_grant": 0,
+        "pull_grant": 0,
+        "push_grant": 0,
+        "mem_en": 3,
+        "rx_data": 0,
+        "word": 0,
+        "tx0": 4,
+        "rx2": 1,
+        "reply": 0,
+        "uo": 4
+      },
+      "501": {
+        "slot": 10,
+        "commit": 0,
+        "offer_grant": 0,
+        "poll_grant": 0,
+        "pull_grant": 0,
+        "push_grant": 0,
+        "mem_en": 3,
+        "rx_data": 0,
+        "word": 0,
+        "tx0": 4,
+        "rx2": 1,
+        "reply": 0,
+        "uo": 4
+      },
+      "502": {
+        "slot": 5,
+        "commit": 1,
+        "offer_grant": 0,
+        "poll_grant": 4,
+        "pull_grant": 1,
+        "push_grant": 0,
+        "mem_en": 3,
+        "rx_data": 8705,
+        "word": 3569925871,
+        "tx0": 3,
+        "rx2": 0,
+        "reply": 71836161,
+        "uo": 6
+      },
+      "503": {
+        "slot": 10,
+        "commit": 0,
+        "offer_grant": 0,
+        "poll_grant": 0,
+        "pull_grant": 0,
+        "push_grant": 0,
+        "mem_en": 3,
+        "rx_data": 0,
+        "word": 0,
+        "tx0": 3,
+        "rx2": 0,
+        "reply": 71836161,
+        "uo": 6
+      }
+    },
+    "retry": 92274688,
+    "osr0": 4369
+  },
+  "irq": [
+    {
+      "edge": 195084,
+      "sources": 0,
+      "irq": 0
+    },
+    {
+      "edge": 197592,
+      "sources": 1,
+      "irq": 1
+    },
+    {
+      "edge": 200099,
+      "sources": 2,
+      "irq": 1
+    },
+    {
+      "edge": 202607,
+      "sources": 3,
+      "irq": 1
+    },
+    {
+      "edge": 205616,
+      "sources": 4,
+      "irq": 1
+    },
+    {
+      "edge": 208625,
+      "sources": 5,
+      "irq": 1
+    },
+    {
+      "edge": 211634,
+      "sources": 6,
+      "irq": 1
+    },
+    {
+      "edge": 214643,
+      "sources": 7,
+      "irq": 1
+    }
+  ],
+  "ties": {
+    "tie-0-0": {
+      "edge": 65233,
+      "actions": 1077936197,
+      "counts": 262144,
+      "reply": 69206016
+    },
+    "tie-1-0": {
+      "edge": 67239,
+      "actions": 16842773,
+      "counts": 3,
+      "reply": 67633152
+    },
+    "tie-0-1": {
+      "edge": 65233,
+      "actions": 1077936197,
+      "counts": 262144,
+      "reply": 1409417216
+    },
+    "tie-1-1": {
+      "edge": 67239,
+      "actions": 16842773,
+      "counts": 3,
+      "reply": 1140850688
+    }
+  }
+}

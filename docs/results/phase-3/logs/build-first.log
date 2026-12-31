@@ -1,0 +1,15 @@
+%Warning-UNUSEDSIGNAL: verification/phase3/probe.sv:17:16: Signal is not used: 'commit'
+                                                         : ... note: In instance 'probe'
+   17 |     wire [3:0] commit;
+      |                ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=0.000
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: verification/phase3/probe.sv:18:16: Signal is not used: 'mem_en'
+                                                         : ... note: In instance 'probe'
+   18 |     wire [1:0] mem_en,mem_we;
+      |                ^~~~~~
+%Warning-UNUSEDSIGNAL: verification/phase3/probe.sv:18:23: Signal is not used: 'mem_we'
+                                                         : ... note: In instance 'probe'
+   18 |     wire [1:0] mem_en,mem_we;
+      |                       ^~~~~~
+%Error: Exiting due to 3 warning(s)

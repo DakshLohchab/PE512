@@ -1,0 +1,27 @@
+full-write {'status': 'PASS', 'exit': 0, 'goal': 'fault', 'options': '-seq 9 -prove good 1 -falsify', 'marker': 'model found: FAIL!'}
+smoke {'status': 'PASS', 'exit': 0, 'goal': 'proof', 'options': '-seq 9 -prove good 1 -verify', 'marker': 'no model found: SUCCESS!'}
+order {'status': 'PASS', 'exit': 0, 'goal': 'induction', 'options': '-seq 1 -tempinduct -maxsteps 5 -prove good 1 -verify', 'marker': 'Induction step proven: SUCCESS!'}
+wrap {'status': 'PASS', 'exit': 0, 'goal': 'cover', 'options': '-seq 10 -set-at 10 witness 1', 'marker': 'SAT solving finished - model found'}
+isolation {'status': 'PASS', 'exit': 0, 'goal': 'proof', 'options': '-seq 16 -set inject 0 -prove good 1 -verify', 'marker': 'no model found: SUCCESS!'}
+timeout {'status': 'PASS', 'exit': 0, 'goal': 'cover', 'options': '-seq 16 -set inject 0 -set-at 16 witness 1', 'marker': 'SAT solving finished - model found'}
+shared-stall {'status': 'PASS', 'exit': 0, 'goal': 'fault', 'options': '-seq 16 -set inject 1 -prove good 1 -falsify', 'marker': 'model found: FAIL!'}
+Traceback (most recent call last):
+  File "/workspace/PE512/verification/phase3/formal.py", line 57, in <module>
+    run('deeper',f'{fifo} {q}','queue','-seq 14 -prove good 1 -verify','proof')
+  File "/workspace/PE512/verification/phase3/formal.py", line 38, in run
+    proc=subprocess.run([tool,'-s',script],stdout=f,stderr=subprocess.STDOUT,timeout=350)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 2141, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 2045, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/workspace/PE512/.tools/yosys-env/bin/yowasp-yosys', '-s', PosixPath('build/phase3/formal/deeper.ys')]' timed out after 349.99998203299765 seconds

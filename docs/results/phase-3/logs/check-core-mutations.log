@@ -1,0 +1,17 @@
+python verification/run_core.py mutations
+44 1056 44 5883d9307b7a6396924805738b5b2d6ceea26eab6acbf3775eb31c5859947213
+exit 2 build/phase26/mutations/lose-bank-b/simulation.log
+REJECT case4 E2 fixed expected=5 observed=1
+exit 2 build/phase26/mutations/global-stop/simulation.log
+REJECT case27 E9 fixed expected=5 observed=0
+exit 2 build/phase26/mutations/early-input/simulation.log
+REJECT case19 E7 isr1 expected=0 observed=1
+exit 2 build/phase26/mutations/od-drives-high/simulation.log
+REJECT case19 E4 uio_out expected=0 observed=1
+exit 2 build/phase26/mutations/internal-read/simulation.log
+REJECT case19 E11 isr1 expected=1 observed=0
+exit 2 build/phase26/mutations/truncate-owner/simulation.log
+REJECT case7 E3 commit expected=8 observed=0
+exit 2 build/phase26/mutations/wrong-poll/simulation.log
+REJECT cross0 E28 rx_count expected=192 observed=256
+PASS seven functional core mutations

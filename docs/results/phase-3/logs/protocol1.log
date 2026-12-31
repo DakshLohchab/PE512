@@ -1,0 +1,9 @@
+PASS UART 11
+Traceback (most recent call last):
+  File "/workspace/PE512/verification/phase3/protocols.py", line 158, in <module>
+    try: func(b)
+         ^^^^^^^
+  File "/workspace/PE512/verification/phase3/protocols.py", line 103, in finite
+    assert all((pins(t)[0]^out)&32==0 and (pins(t)[1]^ui)&16==0 for t in range(launch+2,q,2))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

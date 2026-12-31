@@ -1,0 +1,5 @@
+python verification/vectors/check_decode_mutations.py
+PASS: jbit-isr rejected with exit 2 at jbit pc_next expected=37 observed=0 word=D0A5
+PASS: clear-blocked-push rejected with exit 2 at denied-push isr_next expected=16912 observed=0 word=CF00
+PASS: shift-before-owner rejected with exit 2 at denied-out osr_next expected=32769 observed=16384 word=9005
+PASS: three decode mutations rejected

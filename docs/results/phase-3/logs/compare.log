@@ -1,0 +1,12 @@
+Git blob IDs matched 214
+source 109 SHA-256 matched
+evidence 13 SHA-256 matched
+matched trace hashes 19 edges 25029900 frames 28754
+archive CRC OK 107
+run files matched after decompression 26
+matched synthesis 2
+matched mutations 14
+docs/results/phase-2-8/observed.csv 179f59554f80076b6d4c0d0fe9036403a3f6ec3858a06107541402a0f86d7cc4 1253
+build/phase28/model/controller.csv 179f59554f80076b6d4c0d0fe9036403a3f6ec3858a06107541402a0f86d7cc4 1253
+build/phase28/run/observed.csv 179f59554f80076b6d4c0d0fe9036403a3f6ec3858a06107541402a0f86d7cc4 1253
+build/preflight/controller.csv 179f59554f80076b6d4c0d0fe9036403a3f6ec3858a06107541402a0f86d7cc4 1253

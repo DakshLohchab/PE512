@@ -1,0 +1,6 @@
+read_verilog -sv rtl/pe512_decode.sv rtl/pe512_execute_comb.sv rtl/pe512_lane.sv rtl/pe512_fifo.sv rtl/pe512_fetch_bank.sv rtl/pe512_pair.sv verification/phase3/relation.sv
+prep -flatten -top relation
+memory_map
+opt
+check -assert
+sat -seq 16 -set inject 1 -prove good 1 -falsify -show-ports -timeout 160 -dump_vcd build/phase3/formal/shared-stall.vcd

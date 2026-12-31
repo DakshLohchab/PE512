@@ -1,0 +1,6 @@
+read_verilog -sv -DTAPS build/phase3/formal/taps.sv verification/phase3/queue.sv
+prep -flatten -top queue
+memory_map
+opt
+check -assert
+sat -seq 10 -set-at 10 witness 1 -show-ports -timeout 160 -dump_vcd build/phase3/formal/wrap.vcd

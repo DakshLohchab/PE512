@@ -1,0 +1,97 @@
+VCD info: dumpfile reset.vcd opened for output.
+mode=          1 frame=          0 cmd=21000000 MISO=00000000 known=xxxxxxxx IRQ=x
+mode=          1 frame=          1 cmd=00000000 MISO=X100xxxx known=xxxxxxxx IRQ=x
+PASS observed uninitialized KNOWN, reply and IRQ
+verification/phase3/startup.sv:70: $finish called at 19520000 (1ps)
+VCD info: dumpfile reset.vcd opened for output.
+mode=          0 frame=          0 cmd=21000000 MISO=00000000 known=00000000 IRQ=1
+mode=          0 frame=          1 cmd=00000000 MISO=71000000 known=00000000 IRQ=1
+mode=          0 frame=          2 cmd=1300a55a MISO=00000000 known=00000001 IRQ=1
+mode=          0 frame=          3 cmd=24000000 MISO=03000000 known=00000001 IRQ=1
+mode=          0 frame=          4 cmd=00000000 MISO=0400a55a known=00000001 IRQ=1
+mode=          0 frame=          5 cmd=25000000 MISO=00000000 known=00000001 IRQ=0
+mode=          0 frame=          6 cmd=00000000 MISO=0500a55a known=00000001 IRQ=0
+mode=          0 frame=          7 cmd=26000000 MISO=00000000 known=00000001 IRQ=0
+mode=          0 frame=          8 cmd=00000000 MISO=0600a55a known=00000001 IRQ=0
+mode=          0 frame=          9 cmd=21000000 MISO=00000000 known=00000001 IRQ=0
+PASS startup mode=0 frames=15
+verification/phase3/startup.sv:124: $finish called at 152672000 (1ps)
+VCD info: dumpfile reset.vcd opened for output.
+mode=          2 frame=          0 cmd=21000000 MISO=00000000 known=00000000 IRQ=1
+mode=          2 frame=          1 cmd=00000000 MISO=71000000 known=00000000 IRQ=1
+mode=          2 frame=          2 cmd=1300a55a MISO=00000000 known=00000001 IRQ=1
+mode=          2 frame=          3 cmd=24000000 MISO=03000000 known=00000001 IRQ=1
+mode=          2 frame=          4 cmd=00000000 MISO=0400a55a known=00000001 IRQ=1
+mode=          2 frame=          5 cmd=25000000 MISO=00000000 known=00000000 IRQ=1
+mode=          2 frame=          6 cmd=00000000 MISO=75000000 known=00000000 IRQ=1
+mode=          2 frame=          7 cmd=26000000 MISO=00000000 known=00000000 IRQ=1
+mode=          2 frame=          8 cmd=00000000 MISO=76000000 known=00000000 IRQ=1
+mode=          2 frame=          9 cmd=21000000 MISO=00000000 known=00000000 IRQ=0
+PASS startup mode=2 frames=1105
+verification/phase3/startup.sv:124: $finish called at 10686624000 (1ps)
+make: Entering directory '/workspace/phase3-check/quick/build/phase3/bridge'
+c++ --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0     -fPIC   -Os  -c -o bridge.o /workspace/phase3-check/quick/verification/phase3/bridge.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0     -fPIC   -c -o verilated.o /workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/verilated.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0     -fPIC   -c -o verilated_threads.o /workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/verilated_threads.cpp
+python /workspace/PE512/.venv/lib/python3.12/site-packages/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vprobe.cpp Vprobe___024root__DepSet_h9f899529__0.cpp Vprobe___024root__DepSet_hcf383321__0.cpp Vprobe__ConstPool_0.cpp Vprobe___024root__Slow.cpp Vprobe___024root__DepSet_h9f899529__0__Slow.cpp Vprobe___024root__DepSet_hcf383321__0__Slow.cpp Vprobe__Syms.cpp > Vprobe__ALL.cpp
+echo "" > Vprobe__ALL.verilator_deplist.tmp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0     -fPIC   -c -o Vprobe__ALL.o Vprobe__ALL.cpp
+c++    bridge.o verilated.o verilated_threads.o Vprobe__ALL.a   -shared     -o bridge.so
+rm Vprobe__ALL.verilator_deplist.tmp
+make: Leaving directory '/workspace/phase3-check/quick/build/phase3/bridge'
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.708 MB sources in 18 modules, into 1.115 MB in 8 C++ files needing 0.001 MB
+- Verilator: Walltime 45.721 s (elab=0.142, cvt=2.302, bld=42.748); cpu 2.031 s on 2 threads; alloced 20.730 MB
+make: Entering directory '/workspace/phase3-check/quick/build/phase3/native'
+c++ --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -Os  -c -o controller.o /workspace/phase3-check/quick/verification/controller.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -c -o verilated.o /workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/verilated.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -c -o verilated_threads.o /workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/verilated_threads.cpp
+python /workspace/PE512/.venv/lib/python3.12/site-packages/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vcontroller_fixture.cpp Vcontroller_fixture___024root__DepSet_h48912db7__0.cpp Vcontroller_fixture___024root__DepSet_h86ea18a4__0.cpp Vcontroller_fixture__ConstPool_0.cpp Vcontroller_fixture___024root__Slow.cpp Vcontroller_fixture___024root__DepSet_h48912db7__0__Slow.cpp Vcontroller_fixture___024root__DepSet_h86ea18a4__0__Slow.cpp Vcontroller_fixture__Syms.cpp > Vcontroller_fixture__ALL.cpp
+echo "" > Vcontroller_fixture__ALL.verilator_deplist.tmp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include -I/workspace/PE512/.venv/lib/python3.12/site-packages/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0       -c -o Vcontroller_fixture__ALL.o Vcontroller_fixture__ALL.cpp
+c++    controller.o verilated.o verilated_threads.o Vcontroller_fixture__ALL.a       -o Vcontroller_fixture
+rm Vcontroller_fixture__ALL.verilator_deplist.tmp
+make: Leaving directory '/workspace/phase3-check/quick/build/phase3/native'
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.650 MB sources in 17 modules, into 1.138 MB in 8 C++ files needing 0.001 MB
+- Verilator: Walltime 61.861 s (elab=0.031, cvt=0.395, bld=61.351); cpu 0.548 s on 2 threads; alloced 20.629 MB
+PASS NOP spacing 23 rejected, 24 accepted
+PASS fresh randomized lifetimes [{'seed': 53, 'initial_known': '0xc773b97e', 'initial_word': '0xfb52', 'masked': 8, 'traffic': {'edges': 61020, 'reports': 112, 'rx': [0, 11, 62, 2], 'spi': 63}}, {'seed': 191, 'initial_known': '0xc773b9f4', 'initial_word': '0xfbc8', 'masked': 8, 'traffic': {'edges': 61020, 'reports': 112, 'rx': [0, 11, 62, 2], 'spi': 63}}]
+PASS age-CLEAR 66237 132 c18610c59442c2ea20859c2adc1d84c67ee7a470c527b40c7a6088fb6b8a4a7f
+PASS age-HALT 66237 132 7609fca8f0605b77c459e60104e350d1bf8c0dac3acb04eb722e78edcc94a757
+PASS age-RCFG 66237 132 c1f4f12db069bb01bedcecddc640c752e27b3b96b85095f10c62c8c0ad4b1935
+PASS rejected 11034 22 7cbe2c614ed0362e464175812f4bdb28756a4ce6811d069bd2081edafe0bcc6b
+PASS fault-disabled 129889 259 962fedd9dc1e83fce08016be63d34016772768f550923f78e7d69e36e7e45c49
+PASS case400 132937 265 5537d4e237517c9c64b39b6267b4f334030caa1050c508ba1d12e613d7bbc6a1
+PASS irq 214643 428 c865dcb8e5f8ef5926191266246c8800d14eaf903334eec0f996e3c354779eff
+PASS tie-0-0 65736 131 b3c150bb0c51804d9a3f4dc686efa0ef2b42eb8aad77110cde043e1640f72fb4
+PASS tie-1-0 67742 135 a26ee5b811a087c7700bc1e5f8808cd5f559428c60ebee080df30c557e33b0ea
+PASS tie-0-1 65736 131 86201315a62a5b123221d1347e2c536e6ad1fd729a18ba72492dcba2d0482757
+PASS tie-1-1 67742 135 5ec4ae0df0d59d9c492950519496498163c795803efb261b32dbf7ef17e7bd1c
+PASS masks 439315 876 ec25e3a728dae6b656df2276124960a11c28947ea8b7b673aa00cc71b48caf09
+PASS UART 11
+PASS SPI [{'mode': 0, 'setup_q': 60, 'release_q': 20, 'tx': 16945, 'rx': 45962}, {'mode': 1, 'setup_q': 20, 'release_q': 60, 'tx': 16945, 'rx': 45962}, {'mode': 2, 'setup_q': 60, 'release_q': 20, 'tx': 16945, 'rx': 45962}, {'mode': 3, 'setup_q': 20, 'release_q': 60, 'tx': 16945, 'rx': 45962}]
+PASS I2C 46 {'threshold': ['rejected 563', 'accepted 564'], 'real': [(1122151, 1122826)], 'address': {'error': 512, 'events': ['S', (160, 1), 'P'], 'minima': {'low': 651, 'high': 589, 'setup': 560, 'period': 1240, 'free': None, 'sr_setup': None}, 'oe': 0}, 'data': {'error': 512, 'events': ['S', (160, 0), (90, 1), 'P'], 'minima': {'low': 651, 'high': 589, 'setup': 560, 'period': 1240, 'free': None, 'sr_setup': None}, 'oe': 0}, 'stuck': {'error': 8704, 'events': ['S'], 'minima': {'low': 651, 'high': 589, 'setup': 560, 'period': 1240, 'free': None, 'sr_setup': None}, 'oe': 0}}
+BEGIN 540
+PASS 540 2107679 1181 1f5872677acc9f535ab08dd6053a6472113183515b65ff95e96cd971c50a04ed
+PASS probes 540 61020 1f5872677acc9f535ab08dd6053a6472113183515b65ff95e96cd971c50a04ed None
+BEGIN 570
+PASS 570 2107619 1175 373bdfcb2ca84d04fc0dff64a7f5927433d3a89944b783b2fff3559d5e3603a5
+PASS probes 570 60960 373bdfcb2ca84d04fc0dff64a7f5927433d3a89944b783b2fff3559d5e3603a5 None
+BEGIN vary
+PASS vary 2107663 1178 03c7a8e1fa1152c9183dcdc4cb73ed9f47d2374eb4b8a3f128e23857d488adf6
+PASS probes vary 61004 03c7a8e1fa1152c9183dcdc4cb73ed9f47d2374eb4b8a3f128e23857d488adf6 None
+BEGIN nop
+PASS nop 2107619 1175 4510b65922a3e52e2464cd9f14ce2397b53bbdbcdffa310d38777d684cb9742c
+PASS probes nop 60960 4510b65922a3e52e2464cd9f14ce2397b53bbdbcdffa310d38777d684cb9742c None
+BEGIN margin
+PASS margin 2107472 1175 0827180df0e1fa8f4bd4430efeb0e699b307b5e903a2075288419c193da03c90
+PASS probes margin 60813 0827180df0e1fa8f4bd4430efeb0e699b307b5e903a2075288419c193da03c90 None
+BEGIN 571
+PASS 571 2046728 1068 2e748ab26eeea618a4aa579a57dc3501d5c337cccfe6ce69729ce4220f3e2fbd
+PASS wires 540 {'frames': 1181, 'uart': [11, 11], 'spi_samples': 1017, 'e0': 2046156, 'halt': 2107176, 'target_edges': 62023, 'i2c_ownership': (66, 26), 'i2c_q': {'low': 645, 'high': 595, 'setup': 525, 'period': 1240, 'free': 715, 'sr_setup': 675}, 'timeline': 'c83948ffa36be39288ccc20765e1b9aea63f450b329d39e5b60366e5882bd13c', 'reports': 112, 'gaps': [540, 540, 540], 'service_tx': 81, 'service_rx': 75}
+PASS wires 570 {'frames': 1175, 'uart': [11, 11], 'spi_samples': 1016, 'e0': 2046156, 'halt': 2107116, 'target_edges': 61963, 'i2c_ownership': (66, 25), 'i2c_q': {'low': 645, 'high': 595, 'setup': 525, 'period': 1240, 'free': 715, 'sr_setup': 675}, 'timeline': '478f89a1e4d2a4ec26955a8e72d8c8e4671fce7d027bc8e3f13fc07de59706b0', 'reports': 106, 'gaps': [570, 570, 570], 'service_tx': 80, 'service_rx': 75}
+PASS wires vary {'frames': 1178, 'uart': [11, 11], 'spi_samples': 1017, 'e0': 2046156, 'halt': 2107160, 'target_edges': 62007, 'i2c_ownership': (66, 26), 'i2c_q': {'low': 645, 'high': 595, 'setup': 525, 'period': 1240, 'free': 715, 'sr_setup': 675}, 'timeline': '805744125381434268f690a3bee77c7b8508ad9c9a7926162dfab40208472a4a', 'reports': 109, 'gaps': [540, 540, 570], 'service_tx': 81, 'service_rx': 75}
+PASS wires nop {'frames': 1175, 'uart': [11, 11], 'spi_samples': 1016, 'e0': 2046156, 'halt': 2107116, 'target_edges': 61963, 'i2c_ownership': (66, 25), 'i2c_q': {'low': 645, 'high': 595, 'setup': 525, 'period': 1240, 'free': 715, 'sr_setup': 675}, 'timeline': '478f89a1e4d2a4ec26955a8e72d8c8e4671fce7d027bc8e3f13fc07de59706b0', 'reports': 101, 'gaps': [570, 570, 570], 'service_tx': 79, 'service_rx': 75}
+PASS wires margin {'frames': 1175, 'uart': [11, 11], 'spi_samples': 1014, 'e0': 2046156, 'halt': 2106969, 'target_edges': 61816, 'i2c_ownership': (66, 25), 'i2c_q': {'low': 645, 'high': 595, 'setup': 525, 'period': 1240, 'free': 715, 'sr_setup': 675}, 'timeline': '22fc55771c87834aa84ad62157ecc6c6102bd9768028c297cb7ba7052a5601bb', 'reports': 105, 'gaps': [540, 540, 570], 'service_tx': 79, 'service_rx': 75}
+PASS Phase 3 quick

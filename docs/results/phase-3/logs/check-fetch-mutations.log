@@ -1,0 +1,3 @@
+python verification/vectors/check_fetch_mutations.py
+PASS: rejected live-lane exit=2 partial mask=1 E2 bank=0 slot_lane expected=0 observed=1 cycle=134 seed=512 op=step mask=1 turn=1 successors=(37, 0) host=None pending=[('slot', 0), ('slot', 0)]
+PASS: rejected stale-successor exit=2 partial mask=1 E2 bank=0 prime_addr expected=37 observed=127 cycle=134 seed=512 op=step mask=1 turn=1 successors=(37, 0) host=None pending=[('slot', 0), ('slot', 0)]

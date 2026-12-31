@@ -1,0 +1,18 @@
+python -u verification/run_spi.py mutations
+edges 120544
+frames 99
+REJECT early case2 E11 active expected=0 observed=1
+REJECT late case6 E502 request expected=3569925871 observed=-2
+REJECT wrap case4 E1554 count expected=33 observed=34
+REJECT bad-field case4 E4724 reply expected=973078528 observed=177733632
+REJECT bit31 case4 E11 miso expected=1 observed=0
+REJECT bank case6 E502 reply expected=71836161 observed=67633152
+REJECT pre-credit case2 E501 reply expected=9961472 observed=10485760
+REJECT coupled case2 E501 reply expected=9961472 observed=1572864
+REJECT stale case2 E501 reply expected=9961472 observed=0
+REJECT ready case5 E1917 ready expected=0 observed=1
+PASS case2 edges=10724 frames=20
+PASS case4 edges=7734 frames=13
+PASS case5 edges=3838 frames=2
+PASS case6 edges=1043 frames=2
+PASS ten independent mutations and clean controls

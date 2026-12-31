@@ -1,0 +1,1108 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -sv build/preflight/mutant.sv build/preflight/fifo_ref.sv; prep -top fifo_ref -flatten; memory_map; opt; sat -seq 9 -falsify -prove good 1 -show-ports -show count,level,wg,rg -timeout 100' --
+
+1. Executing Verilog-2005 frontend: build/preflight/mutant.sv
+Parsing SystemVerilog input from `build/preflight/mutant.sv' to AST representation.
+Generating RTLIL representation for module `\pe512_fifo'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: build/preflight/fifo_ref.sv
+Parsing SystemVerilog input from `build/preflight/fifo_ref.sv' to AST representation.
+Generating RTLIL representation for module `\fifo_ref'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \fifo_ref
+Used module:     \pe512_fifo
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \fifo_ref
+Used module:     \pe512_fifo
+Removed 0 unused modules.
+Mapping positional arguments of cell fifo_ref.dut (pe512_fifo).
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $build/preflight/fifo_ref.sv:17$proc$46 in module fifo_ref.
+Marked 2 switch rules as full_case in process $build/preflight/mutant.sv:35$proc$17 in module pe512_fifo.
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 7 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\fifo_ref.$build/preflight/fifo_ref.sv:3$proc$67'.
+  Set init value: \started = 1'0
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~5 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fifo_ref.$build/preflight/fifo_ref.sv:3$proc$67'.
+Creating decoders for process `\fifo_ref.$build/preflight/fifo_ref.sv:17$proc$46'.
+     1/1: $0\q[63:0]
+Creating decoders for process `\pe512_fifo.$build/preflight/mutant.sv:35$proc$17'.
+     1/8: $2$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$28
+     2/8: $2$memwr$\words$build/preflight/mutant.sv:42$1_DATA[15:0]$27
+     3/8: $2$memwr$\words$build/preflight/mutant.sv:42$1_ADDR[1:0]$26
+     4/8: $1$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$25
+     5/8: $1$memwr$\words$build/preflight/mutant.sv:42$1_DATA[15:0]$24
+     6/8: $1$memwr$\words$build/preflight/mutant.sv:42$1_ADDR[1:0]$23
+     7/8: $0\write_ptr[1:0]
+     8/8: $0\read_ptr[1:0]
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fifo_ref.\started' using process `\fifo_ref.$build/preflight/fifo_ref.sv:17$proc$46'.
+  created $dff cell `$procdff$114' with positive edge clock.
+Creating register for signal `\fifo_ref.\level' using process `\fifo_ref.$build/preflight/fifo_ref.sv:17$proc$46'.
+  created $dff cell `$procdff$115' with positive edge clock.
+Creating register for signal `\fifo_ref.\q' using process `\fifo_ref.$build/preflight/fifo_ref.sv:17$proc$46'.
+  created $dff cell `$procdff$116' with positive edge clock.
+Creating register for signal `\pe512_fifo.\count' using process `\pe512_fifo.$build/preflight/mutant.sv:35$proc$17'.
+  created $dff cell `$procdff$117' with positive edge clock.
+Creating register for signal `\pe512_fifo.\read_ptr' using process `\pe512_fifo.$build/preflight/mutant.sv:35$proc$17'.
+  created $dff cell `$procdff$118' with positive edge clock.
+Creating register for signal `\pe512_fifo.\write_ptr' using process `\pe512_fifo.$build/preflight/mutant.sv:35$proc$17'.
+  created $dff cell `$procdff$119' with positive edge clock.
+Creating register for signal `\pe512_fifo.$memwr$\words$build/preflight/mutant.sv:42$1_ADDR' using process `\pe512_fifo.$build/preflight/mutant.sv:35$proc$17'.
+  created $dff cell `$procdff$120' with positive edge clock.
+Creating register for signal `\pe512_fifo.$memwr$\words$build/preflight/mutant.sv:42$1_DATA' using process `\pe512_fifo.$build/preflight/mutant.sv:35$proc$17'.
+  created $dff cell `$procdff$121' with positive edge clock.
+Creating register for signal `\pe512_fifo.$memwr$\words$build/preflight/mutant.sv:42$1_EN' using process `\pe512_fifo.$build/preflight/mutant.sv:35$proc$17'.
+  created $dff cell `$procdff$122' with positive edge clock.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `fifo_ref.$build/preflight/fifo_ref.sv:3$proc$67'.
+Found and cleaned up 2 empty switches in `\fifo_ref.$build/preflight/fifo_ref.sv:17$proc$46'.
+Removing empty process `fifo_ref.$build/preflight/fifo_ref.sv:17$proc$46'.
+Found and cleaned up 3 empty switches in `\pe512_fifo.$build/preflight/mutant.sv:35$proc$17'.
+Removing empty process `pe512_fifo.$build/preflight/mutant.sv:35$proc$17'.
+Cleaned up 5 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+<suppressed ~3 debug messages>
+Optimizing module pe512_fifo.
+<suppressed ~1 debug messages>
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module fifo_ref...
+Checking module pe512_fifo...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module pe512_fifo.
+<suppressed ~1 debug messages>
+
+3.5. Executing FUTURE pass.
+
+3.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+
+3.7. Executing CHECK pass (checking for obvious problems).
+Checking module fifo_ref...
+Found and reported 0 problems.
+
+3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+Removed 3 unused cells and 48 unused wires.
+<suppressed ~4 debug messages>
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 80 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Computing hashes of 79 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Computing hashes of 78 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Computing hashes of 76 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_ref..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\dut.$procmux$80.
+    dead port 1/2 on $mux $flatten\dut.$procmux$86.
+    dead port 1/2 on $mux $flatten\dut.$procmux$92.
+Removed 3 multiplexer ports.
+<suppressed ~31 debug messages>
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_ref.
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$77:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.$procmux$77_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.$procmux$77_Y [0]
+      New connections: $flatten\dut.$procmux$77_Y [15:1] = { $flatten\dut.$procmux$77_Y [0] $flatten\dut.$procmux$77_Y [0] $flatten\dut.$procmux$77_Y [0] $flatten\dut.$procmux$77_Y [0] $flatten\dut.$procmux$77_Y [0] $flatten\dut.$procmux$77_Y [0] $flatten\dut.$procmux$77_Y [0] $flatten\dut.$procmux$77_Y [0] $flatten\dut.$procmux$77_Y [0] $flatten\dut.$procmux$77_Y [0] $flatten\dut.$procmux$77_Y [0] $flatten\dut.$procmux$77_Y [0] $flatten\dut.$procmux$77_Y [0] $flatten\dut.$procmux$77_Y [0] $flatten\dut.$procmux$77_Y [0] }
+  Optimizing cells in module \fifo_ref.
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$95:
+      Old ports: A=$flatten\dut.$2$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$28, B=16'0000000000000000, Y=$flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20
+      New ports: A=$flatten\dut.$procmux$77_Y [0], B=1'0, Y=$flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0]
+      New connections: $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [15:1] = { $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_EN[15:0]$20 [0] }
+  Optimizing cells in module \fifo_ref.
+Performed a total of 2 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 73 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Removed a total of 0 cells.
+
+3.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+
+3.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_ref..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+3.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_ref.
+Performed a total of 0 changes.
+
+3.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 73 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Removed a total of 0 cells.
+
+3.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+
+3.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+
+3.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 bits (of 32) from port B of cell fifo_ref.$build/preflight/fifo_ref.sv:12$lt$36 ($lt).
+Removed top 31 bits (of 32) from port B of cell fifo_ref.$build/preflight/fifo_ref.sv:13$gt$39 ($gt).
+Removed top 28 bits (of 32) from port Y of cell fifo_ref.$build/preflight/fifo_ref.sv:15$add$42 ($add).
+Removed top 29 bits (of 32) from mux cell fifo_ref.$build/preflight/fifo_ref.sv:15$ternary$43 ($mux).
+Removed top 29 bits (of 32) from port B of cell fifo_ref.$build/preflight/fifo_ref.sv:30$le$54 ($le).
+Removed top 1 bits (of 3) from port B of cell fifo_ref.$procmux$70_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell fifo_ref.$procmux$71_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell fifo_ref.$procmux$72_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell fifo_ref.$flatten\dut.$build/preflight/mutant.sv:46$add$30 ($add).
+Removed top 1 bits (of 2) from port B of cell fifo_ref.$flatten\dut.$build/preflight/mutant.sv:43$add$29 ($add).
+Removed top 2 bits (of 3) from port B of cell fifo_ref.$flatten\dut.$build/preflight/mutant.sv:32$sub$15 ($sub).
+Removed top 2 bits (of 3) from port B of cell fifo_ref.$flatten\dut.$build/preflight/mutant.sv:32$add$14 ($add).
+Removed top 1 bits (of 4) from port Y of cell fifo_ref.$build/preflight/fifo_ref.sv:15$add$42 ($add).
+Removed top 29 bits (of 32) from wire fifo_ref.$build/preflight/fifo_ref.sv:15$add$42_Y.
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 72 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Removed a total of 0 cells.
+
+3.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+
+3.13.4. Finished fast OPT passes.
+
+3.14. Executing SORT pass.
+
+3.15. Printing statistics.
+
+=== fifo_ref ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       91 wires
+      522 wire bits
+       40 public wires
+      242 public wire bits
+        7 ports
+       22 port bits
+       72 cells
+        4   $add
+        6   $dff
+       12   $eq
+        1   $gt
+        1   $le
+       15   $logic_and
+        9   $logic_not
+        4   $logic_or
+        1   $lt
+        1   $mem_v2
+       14   $mux
+        1   $pmux
+        1   $scopeinfo
+        2   $sub
+
+3.16. Executing CHECK pass (checking for obvious problems).
+Checking module fifo_ref...
+Found and reported 0 problems.
+
+4. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \dut.words in module \fifo_ref:
+  created 4 $dff cells and 0 static cells of width 16.
+  read interface: 0 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+<suppressed ~4 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 92 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Removed a total of 0 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_ref..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_ref.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 92 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$116 ($dff) from module fifo_ref (D = $0\q[63:0] [63:48], Q = \q [63:48]).
+Adding EN signal on $procdff$116 ($dff) from module fifo_ref (D = $0\q[63:0] [47:0], Q = \q [47:0]).
+Adding SRST signal on $flatten\dut.$procdff$119 ($dff) from module fifo_ref (D = $flatten\dut.$procmux$104_Y, Q = \dut.write_ptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$185 ($sdff) from module fifo_ref (D = $flatten\dut.$build/preflight/mutant.sv:43$add$29_Y, Q = \dut.write_ptr).
+Adding SRST signal on $flatten\dut.$procdff$118 ($dff) from module fifo_ref (D = $flatten\dut.$procmux$109_Y, Q = \dut.read_ptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$187 ($sdff) from module fifo_ref (D = $flatten\dut.$build/preflight/mutant.sv:46$add$30_Y, Q = \dut.read_ptr).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+Removed 4 unused cells and 13 unused wires.
+<suppressed ~5 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+<suppressed ~1 debug messages>
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_ref..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_ref.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 93 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Computing hashes of 92 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\dut.words[0]$126 ($dff) from module fifo_ref (D = $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_DATA[15:0]$19, Q = \dut.words[0]).
+Adding EN signal on $memory\dut.words[1]$128 ($dff) from module fifo_ref (D = $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_DATA[15:0]$19, Q = \dut.words[1]).
+Adding EN signal on $memory\dut.words[2]$130 ($dff) from module fifo_ref (D = $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_DATA[15:0]$19, Q = \dut.words[2]).
+Adding EN signal on $memory\dut.words[3]$132 ($dff) from module fifo_ref (D = $flatten\dut.$0$memwr$\words$build/preflight/mutant.sv:42$1_DATA[15:0]$19, Q = \dut.words[3]).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+Removed 4 unused cells and 5 unused wires.
+<suppressed ~5 debug messages>
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+
+5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_ref..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~26 debug messages>
+
+5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_ref.
+Performed a total of 0 changes.
+
+5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 88 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Removed a total of 0 cells.
+
+5.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+
+5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+
+5.23. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 88 cells to SAT database.
+Import set-constraint from init attribute: \started = 1'0
+Final init constraint equation: \started = 1'0
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 88 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 88 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 88 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 88 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 88 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 7:
+Final constraint equation: { } = { }
+Imported 88 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 8:
+Final constraint equation: { } = { }
+Imported 88 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 9:
+Final constraint equation: { } = { }
+Imported 88 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+Import show expression: { \count \level \wg \rg }
+Import show expression: \clear
+Import show expression: \clk
+Import show expression: \data
+Import show expression: \r
+Import show expression: \reset
+Import show expression: \w
+Import show expression: \good
+
+Solving problem with 33700 variables and 91741 clauses..
+SAT proof finished - model found: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Time Signal Name                 Dec       Hex                                                 Bin
+  ---- ------------------- ----------- --------- ---------------------------------------------------
+  init \dut.count                    0         0                                                 000
+  init \dut.read_ptr                 1         1                                                  01
+  init \dut.words[0]                16        10                                    0000000000010000
+  init \dut.words[1]             10372      2884                                    0010100010000100
+  init \dut.words[2]             63399      f7a7                                    1111011110100111
+  init \dut.words[3]             27626      6bea                                    0110101111101010
+  init \dut.write_ptr                3         3                                                  11
+  init \level                        4         4                                                 100
+  init \q [47:0]                    --        --    000000000000000000000000000000000000000000000001
+  init \q [63:48]                    0         0                                    0000000000000000
+  init \started                      0         0                                                   0
+  ---- ------------------- ----------- --------- ---------------------------------------------------
+     1 \clear                        1         1                                                   1
+     1 \clk                          0         0                                                   0
+     1 \count                        0         0                                                 000
+     1 \data                         0         0                                    0000000000000000
+     1 \good                         1         1                                                   1
+     1 \level                        4         4                                                 100
+     1 \r                            0         0                                                   0
+     1 \reset                        1         1                                                   1
+     1 \rg                           0         0                                                   0
+     1 \w                            0         0                                                   0
+     1 \wg                           0         0                                                   0
+  ---- ------------------- ----------- --------- ---------------------------------------------------
+     2 \clear                        0         0                                                   0
+     2 \clk                          0         0                                                   0
+     2 \count                        0         0                                                 000
+     2 \data                     36872      9008                                    1001000000001000
+     2 \good                         1         1                                                   1
+     2 \level                        0         0                                                 000
+     2 \r                            0         0                                                   0
+     2 \reset                        0         0                                                   0
+     2 \rg                           0         0                                                   0
+     2 \w                            1         1                                                   1
+     2 \wg                           1         1                                                   1
+  ---- ------------------- ----------- --------- ---------------------------------------------------
+     3 \clear                        0         0                                                   0
+     3 \clk                          0         0                                                   0
+     3 \count                        1         1                                                 001
+     3 \data                     53256      d008                                    1101000000001000
+     3 \good                         1         1                                                   1
+     3 \level                        1         1                                                 001
+     3 \r                            1         1                                                   1
+     3 \reset                        0         0                                                   0
+     3 \rg                           1         1                                                   1
+     3 \w                            1         1                                                   1
+     3 \wg                           1         1                                                   1
+  ---- ------------------- ----------- --------- ---------------------------------------------------
+     4 \clear                        0         0                                                   0
+     4 \clk                          0         0                                                   0
+     4 \count                        1         1                                                 001
+     4 \data                     63399      f7a7                                    1111011110100111
+     4 \good                         1         1                                                   1
+     4 \level                        1         1                                                 001
+     4 \r                            0         0                                                   0
+     4 \reset                        0         0                                                   0
+     4 \rg                           0         0                                                   0
+     4 \w                            0         0                                                   0
+     4 \wg                           0         0                                                   0
+  ---- ------------------- ----------- --------- ---------------------------------------------------
+     5 \clear                        0         0                                                   0
+     5 \clk                          0         0                                                   0
+     5 \count                        1         1                                                 001
+     5 \data                         0         0                                    0000000000000000
+     5 \good                         1         1                                                   1
+     5 \level                        1         1                                                 001
+     5 \r                            1         1                                                   1
+     5 \reset                        0         0                                                   0
+     5 \rg                           1         1                                                   1
+     5 \w                            1         1                                                   1
+     5 \wg                           1         1                                                   1
+  ---- ------------------- ----------- --------- ---------------------------------------------------
+     6 \clear                        0         0                                                   0
+     6 \clk                          0         0                                                   0
+     6 \count                        1         1                                                 001
+     6 \data                         0         0                                    0000000000000000
+     6 \good                         1         1                                                   1
+     6 \level                        1         1                                                 001
+     6 \r                            0         0                                                   0
+     6 \reset                        0         0                                                   0
+     6 \rg                           0         0                                                   0
+     6 \w                            1         1                                                   1
+     6 \wg                           1         1                                                   1
+  ---- ------------------- ----------- --------- ---------------------------------------------------
+     7 \clear                        0         0                                                   0
+     7 \clk                          0         0                                                   0
+     7 \count                        2         2                                                 010
+     7 \data                     24732      609c                                    0110000010011100
+     7 \good                         1         1                                                   1
+     7 \level                        2         2                                                 010
+     7 \r                            0         0                                                   0
+     7 \reset                        0         0                                                   0
+     7 \rg                           0         0                                                   0
+     7 \w                            1         1                                                   1
+     7 \wg                           1         1                                                   1
+  ---- ------------------- ----------- --------- ---------------------------------------------------
+     8 \clear                        0         0                                                   0
+     8 \clk                          0         0                                                   0
+     8 \count                        3         3                                                 011
+     8 \data                         0         0                                    0000000000000000
+     8 \good                         1         1                                                   1
+     8 \level                        3         3                                                 011
+     8 \r                            0         0                                                   0
+     8 \reset                        0         0                                                   0
+     8 \rg                           0         0                                                   0
+     8 \w                            1         1                                                   1
+     8 \wg                           1         1                                                   1
+  ---- ------------------- ----------- --------- ---------------------------------------------------
+     9 \clear                        0         0                                                   0
+     9 \clk                          0         0                                                   0
+     9 \count                        4         4                                                 100
+     9 \data                         0         0                                    0000000000000000
+     9 \good                         0         0                                                   0
+     9 \level                        4         4                                                 100
+     9 \r                            1         1                                                   1
+     9 \reset                        0         0                                                   0
+     9 \rg                           1         1                                                   1
+     9 \w                            1         1                                                   1
+     9 \wg                           1         1                                                   1
+
+End of script. Logfile hash: 9bdf00869e, time: 1.46s, user: 1.48s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 88% 1x sat (1 sec), 2% 10x opt_expr (0 sec), ...
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -sv rtl/pe512_fifo.sv build/preflight/fifo_ref.sv; prep -top fifo_ref -flatten; memory_map; opt; sat -seq 9 -verify -prove good 1 -show-ports -show count,level,wg,rg -timeout 100' --
+
+1. Executing Verilog-2005 frontend: rtl/pe512_fifo.sv
+Parsing SystemVerilog input from `rtl/pe512_fifo.sv' to AST representation.
+Generating RTLIL representation for module `\pe512_fifo'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: build/preflight/fifo_ref.sv
+Parsing SystemVerilog input from `build/preflight/fifo_ref.sv' to AST representation.
+Generating RTLIL representation for module `\fifo_ref'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \fifo_ref
+Used module:     \pe512_fifo
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \fifo_ref
+Used module:     \pe512_fifo
+Removed 0 unused modules.
+Mapping positional arguments of cell fifo_ref.dut (pe512_fifo).
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $build/preflight/fifo_ref.sv:17$proc$45 in module fifo_ref.
+Marked 2 switch rules as full_case in process $rtl/pe512_fifo.sv:35$proc$16 in module pe512_fifo.
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 7 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\fifo_ref.$build/preflight/fifo_ref.sv:3$proc$66'.
+  Set init value: \started = 1'0
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~5 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fifo_ref.$build/preflight/fifo_ref.sv:3$proc$66'.
+Creating decoders for process `\fifo_ref.$build/preflight/fifo_ref.sv:17$proc$45'.
+     1/1: $0\q[63:0]
+Creating decoders for process `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$16'.
+     1/8: $2$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$27
+     2/8: $2$memwr$\words$rtl/pe512_fifo.sv:42$1_DATA[15:0]$26
+     3/8: $2$memwr$\words$rtl/pe512_fifo.sv:42$1_ADDR[1:0]$25
+     4/8: $1$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$24
+     5/8: $1$memwr$\words$rtl/pe512_fifo.sv:42$1_DATA[15:0]$23
+     6/8: $1$memwr$\words$rtl/pe512_fifo.sv:42$1_ADDR[1:0]$22
+     7/8: $0\write_ptr[1:0]
+     8/8: $0\read_ptr[1:0]
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fifo_ref.\started' using process `\fifo_ref.$build/preflight/fifo_ref.sv:17$proc$45'.
+  created $dff cell `$procdff$113' with positive edge clock.
+Creating register for signal `\fifo_ref.\level' using process `\fifo_ref.$build/preflight/fifo_ref.sv:17$proc$45'.
+  created $dff cell `$procdff$114' with positive edge clock.
+Creating register for signal `\fifo_ref.\q' using process `\fifo_ref.$build/preflight/fifo_ref.sv:17$proc$45'.
+  created $dff cell `$procdff$115' with positive edge clock.
+Creating register for signal `\pe512_fifo.\count' using process `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$16'.
+  created $dff cell `$procdff$116' with positive edge clock.
+Creating register for signal `\pe512_fifo.\read_ptr' using process `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$16'.
+  created $dff cell `$procdff$117' with positive edge clock.
+Creating register for signal `\pe512_fifo.\write_ptr' using process `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$16'.
+  created $dff cell `$procdff$118' with positive edge clock.
+Creating register for signal `\pe512_fifo.$memwr$\words$rtl/pe512_fifo.sv:42$1_ADDR' using process `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$16'.
+  created $dff cell `$procdff$119' with positive edge clock.
+Creating register for signal `\pe512_fifo.$memwr$\words$rtl/pe512_fifo.sv:42$1_DATA' using process `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$16'.
+  created $dff cell `$procdff$120' with positive edge clock.
+Creating register for signal `\pe512_fifo.$memwr$\words$rtl/pe512_fifo.sv:42$1_EN' using process `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$16'.
+  created $dff cell `$procdff$121' with positive edge clock.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `fifo_ref.$build/preflight/fifo_ref.sv:3$proc$66'.
+Found and cleaned up 2 empty switches in `\fifo_ref.$build/preflight/fifo_ref.sv:17$proc$45'.
+Removing empty process `fifo_ref.$build/preflight/fifo_ref.sv:17$proc$45'.
+Found and cleaned up 3 empty switches in `\pe512_fifo.$rtl/pe512_fifo.sv:35$proc$16'.
+Removing empty process `pe512_fifo.$rtl/pe512_fifo.sv:35$proc$16'.
+Cleaned up 5 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+<suppressed ~3 debug messages>
+Optimizing module pe512_fifo.
+<suppressed ~1 debug messages>
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module fifo_ref...
+Checking module pe512_fifo...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module pe512_fifo.
+<suppressed ~1 debug messages>
+
+3.5. Executing FUTURE pass.
+
+3.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+
+3.7. Executing CHECK pass (checking for obvious problems).
+Checking module fifo_ref...
+Found and reported 0 problems.
+
+3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+Removed 3 unused cells and 48 unused wires.
+<suppressed ~4 debug messages>
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 79 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Computing hashes of 78 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Computing hashes of 77 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Computing hashes of 75 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_ref..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\dut.$procmux$79.
+    dead port 1/2 on $mux $flatten\dut.$procmux$85.
+    dead port 1/2 on $mux $flatten\dut.$procmux$91.
+Removed 3 multiplexer ports.
+<suppressed ~31 debug messages>
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_ref.
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$76:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.$procmux$76_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.$procmux$76_Y [0]
+      New connections: $flatten\dut.$procmux$76_Y [15:1] = { $flatten\dut.$procmux$76_Y [0] $flatten\dut.$procmux$76_Y [0] $flatten\dut.$procmux$76_Y [0] $flatten\dut.$procmux$76_Y [0] $flatten\dut.$procmux$76_Y [0] $flatten\dut.$procmux$76_Y [0] $flatten\dut.$procmux$76_Y [0] $flatten\dut.$procmux$76_Y [0] $flatten\dut.$procmux$76_Y [0] $flatten\dut.$procmux$76_Y [0] $flatten\dut.$procmux$76_Y [0] $flatten\dut.$procmux$76_Y [0] $flatten\dut.$procmux$76_Y [0] $flatten\dut.$procmux$76_Y [0] $flatten\dut.$procmux$76_Y [0] }
+  Optimizing cells in module \fifo_ref.
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$94:
+      Old ports: A=$flatten\dut.$2$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$27, B=16'0000000000000000, Y=$flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19
+      New ports: A=$flatten\dut.$procmux$76_Y [0], B=1'0, Y=$flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0]
+      New connections: $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [15:1] = { $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_EN[15:0]$19 [0] }
+  Optimizing cells in module \fifo_ref.
+Performed a total of 2 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 72 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Removed a total of 0 cells.
+
+3.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+
+3.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_ref..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+3.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_ref.
+Performed a total of 0 changes.
+
+3.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 72 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Removed a total of 0 cells.
+
+3.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+
+3.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+
+3.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 bits (of 32) from port B of cell fifo_ref.$build/preflight/fifo_ref.sv:12$lt$35 ($lt).
+Removed top 31 bits (of 32) from port B of cell fifo_ref.$build/preflight/fifo_ref.sv:13$gt$38 ($gt).
+Removed top 28 bits (of 32) from port Y of cell fifo_ref.$build/preflight/fifo_ref.sv:15$add$41 ($add).
+Removed top 29 bits (of 32) from mux cell fifo_ref.$build/preflight/fifo_ref.sv:15$ternary$42 ($mux).
+Removed top 29 bits (of 32) from port B of cell fifo_ref.$build/preflight/fifo_ref.sv:30$le$53 ($le).
+Removed top 1 bits (of 3) from port B of cell fifo_ref.$procmux$69_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell fifo_ref.$procmux$70_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell fifo_ref.$procmux$71_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell fifo_ref.$flatten\dut.$rtl/pe512_fifo.sv:46$add$29 ($add).
+Removed top 1 bits (of 2) from port B of cell fifo_ref.$flatten\dut.$rtl/pe512_fifo.sv:43$add$28 ($add).
+Removed top 2 bits (of 3) from port B of cell fifo_ref.$flatten\dut.$rtl/pe512_fifo.sv:32$sub$14 ($sub).
+Removed top 2 bits (of 3) from port B of cell fifo_ref.$flatten\dut.$rtl/pe512_fifo.sv:32$add$13 ($add).
+Removed top 1 bits (of 4) from port Y of cell fifo_ref.$build/preflight/fifo_ref.sv:15$add$41 ($add).
+Removed top 29 bits (of 32) from wire fifo_ref.$build/preflight/fifo_ref.sv:15$add$41_Y.
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 71 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Removed a total of 0 cells.
+
+3.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+
+3.13.4. Finished fast OPT passes.
+
+3.14. Executing SORT pass.
+
+3.15. Printing statistics.
+
+=== fifo_ref ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       90 wires
+      521 wire bits
+       40 public wires
+      242 public wire bits
+        7 ports
+       22 port bits
+       71 cells
+        4   $add
+        6   $dff
+       12   $eq
+        1   $gt
+        1   $le
+       15   $logic_and
+        9   $logic_not
+        3   $logic_or
+        1   $lt
+        1   $mem_v2
+       14   $mux
+        1   $pmux
+        1   $scopeinfo
+        2   $sub
+
+3.16. Executing CHECK pass (checking for obvious problems).
+Checking module fifo_ref...
+Found and reported 0 problems.
+
+4. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \dut.words in module \fifo_ref:
+  created 4 $dff cells and 0 static cells of width 16.
+  read interface: 0 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+<suppressed ~4 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 91 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Removed a total of 0 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_ref..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_ref.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 91 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$115 ($dff) from module fifo_ref (D = $0\q[63:0] [63:48], Q = \q [63:48]).
+Adding EN signal on $procdff$115 ($dff) from module fifo_ref (D = $0\q[63:0] [47:0], Q = \q [47:0]).
+Adding SRST signal on $flatten\dut.$procdff$118 ($dff) from module fifo_ref (D = $flatten\dut.$procmux$103_Y, Q = \dut.write_ptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$184 ($sdff) from module fifo_ref (D = $flatten\dut.$rtl/pe512_fifo.sv:43$add$28_Y, Q = \dut.write_ptr).
+Adding SRST signal on $flatten\dut.$procdff$117 ($dff) from module fifo_ref (D = $flatten\dut.$procmux$108_Y, Q = \dut.read_ptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$186 ($sdff) from module fifo_ref (D = $flatten\dut.$rtl/pe512_fifo.sv:46$add$29_Y, Q = \dut.read_ptr).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+Removed 4 unused cells and 13 unused wires.
+<suppressed ~5 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+<suppressed ~1 debug messages>
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_ref..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_ref.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 92 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Computing hashes of 91 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\dut.words[0]$125 ($dff) from module fifo_ref (D = $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_DATA[15:0]$18, Q = \dut.words[0]).
+Adding EN signal on $memory\dut.words[1]$127 ($dff) from module fifo_ref (D = $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_DATA[15:0]$18, Q = \dut.words[1]).
+Adding EN signal on $memory\dut.words[2]$129 ($dff) from module fifo_ref (D = $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_DATA[15:0]$18, Q = \dut.words[2]).
+Adding EN signal on $memory\dut.words[3]$131 ($dff) from module fifo_ref (D = $flatten\dut.$0$memwr$\words$rtl/pe512_fifo.sv:42$1_DATA[15:0]$18, Q = \dut.words[3]).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+Removed 4 unused cells and 5 unused wires.
+<suppressed ~5 debug messages>
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+
+5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fifo_ref..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~26 debug messages>
+
+5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fifo_ref.
+Performed a total of 0 changes.
+
+5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fifo_ref'.
+Computing hashes of 87 cells of `\fifo_ref'.
+Finding duplicate cells in `\fifo_ref'.
+Removed a total of 0 cells.
+
+5.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fifo_ref..
+
+5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fifo_ref.
+
+5.23. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 87 cells to SAT database.
+Import set-constraint from init attribute: \started = 1'0
+Final init constraint equation: \started = 1'0
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 87 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 87 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 4:
+Final constraint equation: { } = { }
+Imported 87 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 5:
+Final constraint equation: { } = { }
+Imported 87 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 6:
+Final constraint equation: { } = { }
+Imported 87 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 7:
+Final constraint equation: { } = { }
+Imported 87 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 8:
+Final constraint equation: { } = { }
+Imported 87 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+Setting up time step 9:
+Final constraint equation: { } = { }
+Imported 87 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+Import show expression: { \count \level \wg \rg }
+Import show expression: \clear
+Import show expression: \clk
+Import show expression: \data
+Import show expression: \r
+Import show expression: \reset
+Import show expression: \w
+Import show expression: \good
+
+Solving problem with 33655 variables and 91624 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 73a98ad49c, time: 2.84s, user: 2.85s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 97% 1x sat (2 sec), 0% 8x opt_clean (0 sec), ...

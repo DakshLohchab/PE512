@@ -1,0 +1,30 @@
+[
+  {
+    "mode": 0,
+    "setup_q": 60,
+    "release_q": 20,
+    "tx": 16945,
+    "rx": 45962
+  },
+  {
+    "mode": 1,
+    "setup_q": 20,
+    "release_q": 60,
+    "tx": 16945,
+    "rx": 45962
+  },
+  {
+    "mode": 2,
+    "setup_q": 60,
+    "release_q": 20,
+    "tx": 16945,
+    "rx": 45962
+  },
+  {
+    "mode": 3,
+    "setup_q": 20,
+    "release_q": 60,
+    "tx": 16945,
+    "rx": 45962
+  }
+]

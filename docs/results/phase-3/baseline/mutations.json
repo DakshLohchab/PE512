@@ -1,0 +1,16 @@
+{
+  "drop-tx": "DIFF E4011 actions 00000200 00000000",
+  "gap": "DIFF E1002 control 00000003 00000503",
+  "retention": "DIFF E2005 known 00000002 00000001",
+  "tag": "DIFF E2508 reply 05010002 00010002",
+  "immediate": "DIFF E2507 pins a0000004 20000006",
+  "side-effect": "DIFF E3010 reg2 00000000 00000001",
+  "partial": "DIFF E3510 control 00000003 00000007",
+  "flush": "DIFF E4513 control 00001003 0000f003",
+  "wrong-rx": "DIFF E69283 actions 0000100a 0000000a",
+  "load7": "DIFF E64193 reg11 00000001 00000000",
+  "halt": "DIFF E66737 actions 00000000 0000000a",
+  "clear": "DIFF E65734 pins 60000006 60000002",
+  "irq": "DIFF E66236 pins 60000002 60000006",
+  "snapshot": "DIFF E67779 reply 0617010d 06170000"
+}

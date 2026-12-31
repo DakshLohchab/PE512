@@ -1,0 +1,32 @@
+{
+  "frames": 2150,
+  "uart": [
+    115,
+    115
+  ],
+  "spi_samples": 10010,
+  "e0": 2046156,
+  "halt": 2646774,
+  "target_edges": 601621,
+  "i2c_ownership": [
+    17,
+    2
+  ],
+  "i2c_q": {
+    "low": 645,
+    "high": 595,
+    "setup": 560,
+    "period": 1240,
+    "free": null,
+    "sr_setup": null
+  },
+  "timeline": "83cf05e36704e8152959a410ad9ad459c6fbba04245d1c6ba61c522d74f8ec3b",
+  "reports": 1081,
+  "gaps": [
+    566,
+    540,
+    570
+  ],
+  "service_tx": 741,
+  "service_rx": 739
+}

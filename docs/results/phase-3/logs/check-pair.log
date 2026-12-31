@@ -1,0 +1,17 @@
+VERILATOR="verilator-cli" python verification/run_pair.py clean
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.209 MB sources in 9 modules, into 0.220 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.103 s (elab=0.007, cvt=0.070, bld=0.000); cpu 0.086 s on 1 threads; alloced 11.094 MB
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.209 MB sources in 9 modules, into 0.261 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.166 s (elab=0.014, cvt=0.095, bld=0.000); cpu 0.126 s on 1 threads; alloced 11.184 MB
+342 3da35f2e3c354496d0a7146a6445457d93b914139a16fefd3263eedd0e033292
+bank=0 exit=0 see build/phase25/clean/0/simulation.log
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.209 MB sources in 9 modules, into 0.220 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.186 s (elab=0.018, cvt=0.126, bld=0.000); cpu 0.182 s on 1 threads; alloced 11.086 MB
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.209 MB sources in 9 modules, into 0.261 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.106 s (elab=0.012, cvt=0.053, bld=0.000); cpu 0.105 s on 1 threads; alloced 11.184 MB
+bank=1 exit=0 see build/phase25/clean/1/simulation.log
+PASS pair both banks 342 rows 3da35f2e3c354496d0a7146a6445457d93b914139a16fefd3263eedd0e033292

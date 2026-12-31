@@ -1,0 +1,3 @@
+python verification/check_spi_synth.py "/workspace/phase3-check/prior/.tools/yosys-env/bin/yowasp-yosys"
+PASS pe512_mgmt_spi {'state_bits': 82, 'comb': 176, 'chains': 3, 'clock': 'posedge clk', 'reply_D': 8, 'reply_all': 8, 'miso': 6, 'ready': 9}
+PASS pe512_managed_core {'state_bits': 1131, 'comb': 5356, 'chains': 16, 'clock': 'posedge clk', 'reply_D': 36, 'reply_all': 36, 'miso': 6, 'ready': 13, 'delta_state': 82, 'delta_comb': 269, 'offered': 14, 'cs_to_offered': 12, 'offered_to_reply': 13, 'polled': 14, 'cs_to_polled': 12, 'polled_to_reply': 6, 'tx_credit': 33, 'cs_to_tx_credit': 22, 'tx_credit_to_reply': 3, 'cs_to_reply': 25, 'uo_out': {'D': 42, 'E': 41, 'R': 2}, 'uio_out': {'D': 40, 'E': 36, 'R': 40}, 'uio_oe': {'D': 41, 'E': 36, 'R': 40}}

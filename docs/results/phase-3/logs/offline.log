@@ -1,0 +1,10 @@
+540 UART TX/RX 11 11 SPI words 63 RX reported 62 I2C packets 1 Sr setup cycles [338, 338]
+control baseline UART TX/RX 11 11 SPI words 63 RX reported 62 I2C packets 1 Sr setup cycles [338, 338]
+REJECTED SPI TX mismatch
+REJECTED ('early repeated START', 18107, 17826)
+570 UART TX/RX 11 11 SPI words 63 RX reported 62 I2C packets 1 Sr setup cycles [338, 338]
+vary UART TX/RX 11 11 SPI words 63 RX reported 62 I2C packets 1 Sr setup cycles [338, 338]
+nop UART TX/RX 11 11 SPI words 63 RX reported 62 I2C packets 1 Sr setup cycles [338, 338]
+margin UART TX/RX 11 11 SPI words 63 RX reported 62 I2C packets 1 Sr setup cycles [338, 338]
+30ms-normal UART TX/RX 345 345 SPI words 1875 RX reported 1874 I2C packets 50 Sr setup cycles [338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338, 338]
+PASS wire bits 29985..30000 = 95B8, 11 partial bits, final serial read 95B8 then EMPTY

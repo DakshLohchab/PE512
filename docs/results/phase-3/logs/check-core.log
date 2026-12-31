@@ -1,0 +1,16 @@
+VERILATOR="verilator-cli" python verification/run_core.py clean
+44 1056 44 5883d9307b7a6396924805738b5b2d6ceea26eab6acbf3775eb31c5859947213
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.331 MB sources in 12 modules, into 0.014 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.023 s (elab=0.004, cvt=0.003, bld=0.000); cpu 0.022 s on 1 threads; alloced 10.637 MB
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.331 MB sources in 12 modules, into 0.059 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.068 s (elab=0.015, cvt=0.033, bld=0.000); cpu 0.068 s on 1 threads; alloced 11.105 MB
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.331 MB sources in 12 modules, into 0.671 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.650 s (elab=0.122, cvt=0.467, bld=0.000); cpu 0.573 s on 1 threads; alloced 14.059 MB
+- V e r i l a t i o n   R e p o r t:  rev UNKNOWN.REV
+- Verilator: Built from 0.331 MB sources in 12 modules, into 0.834 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 0.343 s (elab=0.022, cvt=0.275, bld=0.000); cpu 0.342 s on 1 threads; alloced 14.449 MB
+exit 0 build/phase26/clean/sim/simulation.log
+PASS core 1056 rows 44 columns 5883d9307b7a6396924805738b5b2d6ceea26eab6acbf3775eb31c5859947213

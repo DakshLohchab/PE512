@@ -1,0 +1,6 @@
+read_verilog -sv build/phase3/formal/bad.sv verification/phase3/queue.sv
+prep -flatten -top queue
+memory_map
+opt
+check -assert
+sat -seq 9 -prove good 1 -falsify -show-ports -timeout 160 -dump_vcd build/phase3/formal/full-write.vcd

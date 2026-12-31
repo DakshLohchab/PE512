@@ -1,0 +1,31 @@
+VCD info: dumpfile reset.vcd opened for output.
+mode=          1 frame=          0 cmd=21000000 MISO=00000000 known=xxxxxxxx IRQ=x
+mode=          1 frame=          1 cmd=00000000 MISO=X100xxxx known=xxxxxxxx IRQ=x
+PASS observed uninitialized KNOWN, reply and IRQ
+verification/phase3/startup.sv:70: $finish called at 19520000 (1ps)
+VCD info: dumpfile reset.vcd opened for output.
+mode=          0 frame=          0 cmd=21000000 MISO=00000000 known=00000000 IRQ=1
+mode=          0 frame=          1 cmd=00000000 MISO=71000000 known=00000000 IRQ=1
+mode=          0 frame=          2 cmd=1300a55a MISO=00000000 known=00000001 IRQ=1
+mode=          0 frame=          3 cmd=24000000 MISO=03000000 known=00000001 IRQ=1
+mode=          0 frame=          4 cmd=00000000 MISO=0400a55a known=00000001 IRQ=1
+mode=          0 frame=          5 cmd=25000000 MISO=00000000 known=00000001 IRQ=0
+mode=          0 frame=          6 cmd=00000000 MISO=0500a55a known=00000001 IRQ=0
+mode=          0 frame=          7 cmd=26000000 MISO=00000000 known=00000001 IRQ=0
+mode=          0 frame=          8 cmd=00000000 MISO=0600a55a known=00000001 IRQ=0
+mode=          0 frame=          9 cmd=21000000 MISO=00000000 known=00000001 IRQ=0
+PASS startup mode=0 frames=15
+verification/phase3/startup.sv:124: $finish called at 152672000 (1ps)
+VCD info: dumpfile reset.vcd opened for output.
+mode=          2 frame=          0 cmd=21000000 MISO=00000000 known=00000000 IRQ=1
+mode=          2 frame=          1 cmd=00000000 MISO=71000000 known=00000000 IRQ=1
+mode=          2 frame=          2 cmd=1300a55a MISO=00000000 known=00000001 IRQ=1
+mode=          2 frame=          3 cmd=24000000 MISO=03000000 known=00000001 IRQ=1
+mode=          2 frame=          4 cmd=00000000 MISO=0400a55a known=00000001 IRQ=1
+mode=          2 frame=          5 cmd=25000000 MISO=00000000 known=00000000 IRQ=1
+mode=          2 frame=          6 cmd=00000000 MISO=75000000 known=00000000 IRQ=1
+mode=          2 frame=          7 cmd=26000000 MISO=00000000 known=00000000 IRQ=1
+mode=          2 frame=          8 cmd=00000000 MISO=76000000 known=00000000 IRQ=1
+mode=          2 frame=          9 cmd=21000000 MISO=00000000 known=00000000 IRQ=0
+PASS startup mode=2 frames=1105
+verification/phase3/startup.sv:124: $finish called at 10686624000 (1ps)

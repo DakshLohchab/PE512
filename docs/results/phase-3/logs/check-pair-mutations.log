@@ -1,0 +1,35 @@
+python verification/run_pair.py mutations
+342 3da35f2e3c354496d0a7146a6445457d93b914139a16fefd3263eedd0e033292
+bank=0 exit=2 see build/phase25/mutations/sticky-freeze-0/simulation.log
+REJECT sticky-freeze case0 E8 slot_valid expected=1 observed=0
+bank=1 exit=2 see build/phase25/mutations/sticky-freeze-1/simulation.log
+REJECT sticky-freeze case0 E8 slot_valid expected=1 observed=0
+bank=0 exit=2 see build/phase25/mutations/late-jump-0/simulation.log
+REJECT late-jump case0 E8 successor expected=0 observed=2
+bank=1 exit=2 see build/phase25/mutations/late-jump-1/simulation.log
+REJECT late-jump case0 E8 successor expected=0 observed=2
+bank=0 exit=2 see build/phase25/mutations/wrong-tag-0/simulation.log
+REJECT wrong-tag case0 E2 successor expected=1 observed=0
+bank=1 exit=2 see build/phase25/mutations/wrong-tag-1/simulation.log
+REJECT wrong-tag case0 E2 successor expected=1 observed=0
+bank=0 exit=2 see build/phase25/mutations/stale-0/simulation.log
+REJECT stale case0 E2 successor expected=1 observed=0
+bank=1 exit=2 see build/phase25/mutations/stale-1/simulation.log
+REJECT stale case0 E2 successor expected=1 observed=0
+bank=0 exit=2 see build/phase25/mutations/block-stall-0/simulation.log
+REJECT block-stall case0 E4 slot_valid expected=1 observed=0
+bank=1 exit=2 see build/phase25/mutations/block-stall-1/simulation.log
+REJECT block-stall case0 E4 slot_valid expected=1 observed=0
+bank=0 exit=2 see build/phase25/mutations/early-sample-0/simulation.log
+REJECT early-sample case2 E7 commit expected=0 observed=2
+bank=1 exit=2 see build/phase25/mutations/early-sample-1/simulation.log
+REJECT early-sample case2 E7 commit expected=0 observed=2
+bank=0 exit=2 see build/phase25/mutations/reset-neighbor-0/simulation.log
+REJECT reset-neighbor case0 E8 slot expected=1 observed=0
+bank=1 exit=2 see build/phase25/mutations/reset-neighbor-1/simulation.log
+REJECT reset-neighbor case0 E8 slot expected=1 observed=0
+bank=0 exit=2 see build/phase25/mutations/borrow-space-0/simulation.log
+REJECT borrow-space collision0 E24 commit expected=0 observed=1
+bank=1 exit=2 see build/phase25/mutations/borrow-space-1/simulation.log
+REJECT borrow-space collision0 E24 commit expected=0 observed=1
+PASS 16 functional mutation detections

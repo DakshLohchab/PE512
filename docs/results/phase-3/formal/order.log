@@ -1,0 +1,514 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `build/phase3/formal/order.ys' --
+
+1. Executing Verilog-2005 frontend: build/phase3/formal/taps.sv
+Parsing SystemVerilog input from `build/phase3/formal/taps.sv' to AST representation.
+Generating RTLIL representation for module `\pe512_fifo'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: verification/phase3/queue.sv
+Parsing SystemVerilog input from `verification/phase3/queue.sv' to AST representation.
+Generating RTLIL representation for module `\queue'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \queue
+Used module:     \pe512_fifo
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \queue
+Used module:     \pe512_fifo
+Removed 0 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $verification/phase3/queue.sv:29$proc$49 in module queue.
+Marked 2 switch rules as full_case in process $build/phase3/formal/taps.sv:35$proc$16 in module pe512_fifo.
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 7 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\queue.$verification/phase3/queue.sv:5$proc$107'.
+  Set init value: \started = 1'0
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~6 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\queue.$verification/phase3/queue.sv:5$proc$107'.
+Creating decoders for process `\queue.$verification/phase3/queue.sv:29$proc$49'.
+     1/2: $0\seen[3:0]
+     2/2: $0\q[63:0]
+Creating decoders for process `\pe512_fifo.$build/phase3/formal/taps.sv:35$proc$16'.
+     1/8: $2$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$27
+     2/8: $2$memwr$\words$build/phase3/formal/taps.sv:42$1_DATA[15:0]$26
+     3/8: $2$memwr$\words$build/phase3/formal/taps.sv:42$1_ADDR[1:0]$25
+     4/8: $1$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$24
+     5/8: $1$memwr$\words$build/phase3/formal/taps.sv:42$1_DATA[15:0]$23
+     6/8: $1$memwr$\words$build/phase3/formal/taps.sv:42$1_ADDR[1:0]$22
+     7/8: $0\write_ptr[1:0]
+     8/8: $0\read_ptr[1:0]
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\queue.\started' using process `\queue.$verification/phase3/queue.sv:29$proc$49'.
+  created $dff cell `$procdff$157' with positive edge clock.
+Creating register for signal `\queue.\level' using process `\queue.$verification/phase3/queue.sv:29$proc$49'.
+  created $dff cell `$procdff$158' with positive edge clock.
+Creating register for signal `\queue.\q' using process `\queue.$verification/phase3/queue.sv:29$proc$49'.
+  created $dff cell `$procdff$159' with positive edge clock.
+Creating register for signal `\queue.\seen' using process `\queue.$verification/phase3/queue.sv:29$proc$49'.
+  created $dff cell `$procdff$160' with positive edge clock.
+Creating register for signal `\pe512_fifo.\count' using process `\pe512_fifo.$build/phase3/formal/taps.sv:35$proc$16'.
+  created $dff cell `$procdff$161' with positive edge clock.
+Creating register for signal `\pe512_fifo.\read_ptr' using process `\pe512_fifo.$build/phase3/formal/taps.sv:35$proc$16'.
+  created $dff cell `$procdff$162' with positive edge clock.
+Creating register for signal `\pe512_fifo.\write_ptr' using process `\pe512_fifo.$build/phase3/formal/taps.sv:35$proc$16'.
+  created $dff cell `$procdff$163' with positive edge clock.
+Creating register for signal `\pe512_fifo.$memwr$\words$build/phase3/formal/taps.sv:42$1_ADDR' using process `\pe512_fifo.$build/phase3/formal/taps.sv:35$proc$16'.
+  created $dff cell `$procdff$164' with positive edge clock.
+Creating register for signal `\pe512_fifo.$memwr$\words$build/phase3/formal/taps.sv:42$1_DATA' using process `\pe512_fifo.$build/phase3/formal/taps.sv:35$proc$16'.
+  created $dff cell `$procdff$165' with positive edge clock.
+Creating register for signal `\pe512_fifo.$memwr$\words$build/phase3/formal/taps.sv:42$1_EN' using process `\pe512_fifo.$build/phase3/formal/taps.sv:35$proc$16'.
+  created $dff cell `$procdff$166' with positive edge clock.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `queue.$verification/phase3/queue.sv:5$proc$107'.
+Found and cleaned up 3 empty switches in `\queue.$verification/phase3/queue.sv:29$proc$49'.
+Removing empty process `queue.$verification/phase3/queue.sv:29$proc$49'.
+Found and cleaned up 3 empty switches in `\pe512_fifo.$build/phase3/formal/taps.sv:35$proc$16'.
+Removing empty process `pe512_fifo.$build/phase3/formal/taps.sv:35$proc$16'.
+Cleaned up 6 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module queue.
+<suppressed ~8 debug messages>
+Optimizing module pe512_fifo.
+<suppressed ~1 debug messages>
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module queue...
+Checking module pe512_fifo...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module pe512_fifo.
+<suppressed ~1 debug messages>
+
+3.5. Executing FUTURE pass.
+
+3.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module queue.
+
+3.7. Executing CHECK pass (checking for obvious problems).
+Checking module queue...
+Found and reported 0 problems.
+
+3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \queue..
+Removed 5 unused cells and 60 unused wires.
+<suppressed ~6 debug messages>
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module queue.
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\queue'.
+Computing hashes of 119 cells of `\queue'.
+Finding duplicate cells in `\queue'.
+Computing hashes of 115 cells of `\queue'.
+Finding duplicate cells in `\queue'.
+Computing hashes of 114 cells of `\queue'.
+Finding duplicate cells in `\queue'.
+Computing hashes of 112 cells of `\queue'.
+Finding duplicate cells in `\queue'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \queue..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\dut.$procmux$123.
+    dead port 1/2 on $mux $flatten\dut.$procmux$129.
+    dead port 1/2 on $mux $flatten\dut.$procmux$135.
+Removed 3 multiplexer ports.
+<suppressed ~33 debug messages>
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \queue.
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$120:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$flatten\dut.$procmux$120_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.$procmux$120_Y [0]
+      New connections: $flatten\dut.$procmux$120_Y [15:1] = { $flatten\dut.$procmux$120_Y [0] $flatten\dut.$procmux$120_Y [0] $flatten\dut.$procmux$120_Y [0] $flatten\dut.$procmux$120_Y [0] $flatten\dut.$procmux$120_Y [0] $flatten\dut.$procmux$120_Y [0] $flatten\dut.$procmux$120_Y [0] $flatten\dut.$procmux$120_Y [0] $flatten\dut.$procmux$120_Y [0] $flatten\dut.$procmux$120_Y [0] $flatten\dut.$procmux$120_Y [0] $flatten\dut.$procmux$120_Y [0] $flatten\dut.$procmux$120_Y [0] $flatten\dut.$procmux$120_Y [0] $flatten\dut.$procmux$120_Y [0] }
+  Optimizing cells in module \queue.
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$138:
+      Old ports: A=$flatten\dut.$2$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$27, B=16'0000000000000000, Y=$flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19
+      New ports: A=$flatten\dut.$procmux$120_Y [0], B=1'0, Y=$flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0]
+      New connections: $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [15:1] = { $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_EN[15:0]$19 [0] }
+  Optimizing cells in module \queue.
+Performed a total of 2 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\queue'.
+Computing hashes of 109 cells of `\queue'.
+Finding duplicate cells in `\queue'.
+Removed a total of 0 cells.
+
+3.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \queue..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module queue.
+
+3.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \queue..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+3.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \queue.
+Performed a total of 0 changes.
+
+3.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\queue'.
+Computing hashes of 109 cells of `\queue'.
+Finding duplicate cells in `\queue'.
+Removed a total of 0 cells.
+
+3.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \queue..
+
+3.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module queue.
+
+3.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 30 address bits (of 32) from memory read port queue.$flatten\dut.$build/phase3/formal/taps.sv:52$memrd$30$\words (dut.words).
+Removed top 30 address bits (of 32) from memory read port queue.$flatten\dut.$build/phase3/formal/taps.sv:52$memrd$31$\words (dut.words).
+Removed top 30 address bits (of 32) from memory read port queue.$flatten\dut.$build/phase3/formal/taps.sv:52$memrd$32$\words (dut.words).
+Removed top 30 address bits (of 32) from memory read port queue.$flatten\dut.$build/phase3/formal/taps.sv:52$memrd$33$\words (dut.words).
+Removed top 28 bits (of 32) from port Y of cell queue.$verification/phase3/queue.sv:15$add$45 ($add).
+Removed top 29 bits (of 32) from mux cell queue.$verification/phase3/queue.sv:15$ternary$46 ($mux).
+Removed top 27 bits (of 32) from port A of cell queue.$verification/phase3/queue.sv:45$mul$56 ($mul).
+Removed top 25 bits (of 32) from port Y of cell queue.$verification/phase3/queue.sv:45$mul$56 ($mul).
+Removed top 25 bits (of 32) from port B of cell queue.$verification/phase3/queue.sv:45$shr$57 ($shr).
+Removed top 64 bits (of 128) from port Y of cell queue.$verification/phase3/queue.sv:45$shr$57 ($shr).
+Removed top 30 bits (of 32) from port Y of cell queue.$verification/phase3/queue.sv:46$add$58 ($add).
+Removed top 1 bits (of 3) from port B of cell queue.$verification/phase3/queue.sv:46$add$58 ($add).
+Removed top 31 bits (of 32) from port B of cell queue.$verification/phase3/queue.sv:47$lt$61 ($lt).
+Removed top 30 bits (of 32) from port B of cell queue.$verification/phase3/queue.sv:48$lt$65 ($lt).
+Removed top 30 bits (of 32) from port B of cell queue.$verification/phase3/queue.sv:49$lt$69 ($lt).
+Removed top 29 bits (of 32) from port B of cell queue.$verification/phase3/queue.sv:50$lt$73 ($lt).
+Removed top 29 bits (of 32) from port B of cell queue.$verification/phase3/queue.sv:58$le$92 ($le).
+Removed top 1 bits (of 3) from port B of cell queue.$procmux$112_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell queue.$procmux$113_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell queue.$procmux$114_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell queue.$flatten\dut.$build/phase3/formal/taps.sv:46$add$29 ($add).
+Removed top 1 bits (of 2) from port B of cell queue.$flatten\dut.$build/phase3/formal/taps.sv:43$add$28 ($add).
+Removed top 2 bits (of 3) from port B of cell queue.$flatten\dut.$build/phase3/formal/taps.sv:32$sub$14 ($sub).
+Removed top 2 bits (of 3) from port B of cell queue.$flatten\dut.$build/phase3/formal/taps.sv:32$add$13 ($add).
+Removed top 1 bits (of 4) from port Y of cell queue.$verification/phase3/queue.sv:15$add$45 ($add).
+Removed top 30 bits (of 32) from wire queue.$verification/phase3/queue.sv:46$add$58_Y.
+Removed top 25 bits (of 32) from wire queue.$verification/phase3/queue.sv:45$mul$56_Y.
+Removed top 29 bits (of 32) from wire queue.$verification/phase3/queue.sv:15$add$45_Y.
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \queue..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module queue.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\queue'.
+Computing hashes of 104 cells of `\queue'.
+Finding duplicate cells in `\queue'.
+Removed a total of 0 cells.
+
+3.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \queue..
+
+3.13.4. Finished fast OPT passes.
+
+3.14. Executing SORT pass.
+
+3.15. Printing statistics.
+
+=== queue ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      130 wires
+      827 wire bits
+       52 public wires
+      452 public wire bits
+       13 ports
+       45 port bits
+      104 cells
+        5   $add
+        7   $dff
+       18   $eq
+        1   $le
+       28   $logic_and
+        9   $logic_not
+        7   $logic_or
+        4   $lt
+        1   $mem_v2
+        1   $mul
+       15   $mux
+        1   $or
+        1   $pmux
+        1   $reduce_and
+        1   $reduce_bool
+        1   $scopeinfo
+        1   $shr
+        2   $sub
+
+3.16. Executing CHECK pass (checking for obvious problems).
+Checking module queue...
+Found and reported 0 problems.
+
+4. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \dut.words in module \queue:
+  created 4 $dff cells and 0 static cells of width 16.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 4 write mux blocks.
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module queue.
+<suppressed ~18 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\queue'.
+Computing hashes of 123 cells of `\queue'.
+Finding duplicate cells in `\queue'.
+Removed a total of 0 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \queue..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \queue.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\queue'.
+Computing hashes of 123 cells of `\queue'.
+Finding duplicate cells in `\queue'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$160 ($dff) from module queue (D = $verification/phase3/queue.sv:34$or$54_Y, Q = \seen, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$257 ($sdff) from module queue (D = 1'1, Q = \seen [0]).
+Adding EN signal on $auto$ff.cc:337:slice$257 ($sdff) from module queue (D = 1'1, Q = \seen [1]).
+Adding EN signal on $auto$ff.cc:337:slice$257 ($sdff) from module queue (D = 1'1, Q = \seen [2]).
+Adding EN signal on $auto$ff.cc:337:slice$257 ($sdff) from module queue (D = 1'1, Q = \seen [3]).
+Adding EN signal on $procdff$159 ($dff) from module queue (D = $0\q[63:0] [63:48], Q = \q [63:48]).
+Adding EN signal on $procdff$159 ($dff) from module queue (D = $0\q[63:0] [47:0], Q = \q [47:0]).
+Adding SRST signal on $flatten\dut.$procdff$163 ($dff) from module queue (D = $flatten\dut.$procmux$147_Y, Q = \dut.write_ptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$272 ($sdff) from module queue (D = $flatten\dut.$build/phase3/formal/taps.sv:43$add$28_Y, Q = \dut.write_ptr).
+Adding SRST signal on $flatten\dut.$procdff$162 ($dff) from module queue (D = $flatten\dut.$procmux$152_Y, Q = \dut.read_ptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$274 ($sdff) from module queue (D = $flatten\dut.$build/phase3/formal/taps.sv:46$add$29_Y, Q = \dut.read_ptr).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \queue..
+Removed 6 unused cells and 40 unused wires.
+<suppressed ~7 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module queue.
+<suppressed ~1 debug messages>
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \queue..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \queue.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\queue'.
+Computing hashes of 125 cells of `\queue'.
+Finding duplicate cells in `\queue'.
+Computing hashes of 124 cells of `\queue'.
+Finding duplicate cells in `\queue'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\dut.words[0]$172 ($dff) from module queue (D = $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_DATA[15:0]$18, Q = \dut.words[0]).
+Adding EN signal on $memory\dut.words[1]$174 ($dff) from module queue (D = $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_DATA[15:0]$18, Q = \dut.words[1]).
+Adding EN signal on $memory\dut.words[2]$176 ($dff) from module queue (D = $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_DATA[15:0]$18, Q = \dut.words[2]).
+Adding EN signal on $memory\dut.words[3]$178 ($dff) from module queue (D = $flatten\dut.$0$memwr$\words$build/phase3/formal/taps.sv:42$1_DATA[15:0]$18, Q = \dut.words[3]).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \queue..
+Removed 4 unused cells and 5 unused wires.
+<suppressed ~5 debug messages>
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module queue.
+
+5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \queue..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~26 debug messages>
+
+5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \queue.
+Performed a total of 0 changes.
+
+5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\queue'.
+Computing hashes of 120 cells of `\queue'.
+Finding duplicate cells in `\queue'.
+Removed a total of 0 cells.
+
+5.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \queue..
+
+5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module queue.
+
+5.23. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing CHECK pass (checking for obvious problems).
+Checking module queue...
+Found and reported 0 problems.
+
+7. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 120 cells to SAT database.
+Import set-constraint from init attribute: \started = 1'0
+Final init constraint equation: \started = 1'0
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 120 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+
+** Trying induction with length 1 **
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 120 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+Import show expression: \clk
+Import show expression: \data
+Import show expression: \flush
+Import show expression: \r
+Import show expression: \reset
+Import show expression: \w
+Import show expression: \full_read_fault
+Import show expression: \good
+Import show expression: \head
+Import show expression: \level_out
+Import show expression: \rg
+Import show expression: \wg
+Import show expression: \witness
+
+[base case 1] Solving problem with 9656 variables and 26248 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 120 cells to SAT database.
+Import proof-constraint: \good = 1'1
+Final proof equation: \good = 1'1
+Import show expression: \clk
+Import show expression: \data
+Import show expression: \flush
+Import show expression: \r
+Import show expression: \reset
+Import show expression: \w
+Import show expression: \full_read_fault
+Import show expression: \good
+Import show expression: \head
+Import show expression: \level_out
+Import show expression: \rg
+Import show expression: \wg
+Import show expression: \witness
+
+[induction step 1] Solving problem with 9656 variables and 26248 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 94795622f1, time: 1.96s, user: 1.97s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 83% 1x sat (1 sec), 3% 10x opt_expr (0 sec), ...
